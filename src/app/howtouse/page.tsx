@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import {
   Sparkles,
   Bot,
@@ -11,8 +12,12 @@ import {
   HelpCircle,
   Download,
   ChevronRight,
-  PenTool,
   Database,
+  Network,
+  ShieldCheck,
+  Wand2,
+  KeyRound,
+  Compass,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -25,45 +30,70 @@ import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title:
-    "Hướng Dẫn Sử Dụng QuizKen Từ A-Z: Tạo Đề AI, Soạn Thủ Công, Kho Kiến Thức & Flashcard",
+    "Hướng Dẫn Sử Dụng QuizKen AI Studio 3.0 Từ A-Z: Đa Nguồn, Mindmap Heatmap, Co-Editor & Live 3 Phần",
   description:
-    "Cẩm nang hướng dẫn sử dụng toàn diện QuizKen: Tạo đề thi AI, soạn đề thủ công, quản lý kho tài liệu Knowledge Base, học Flashcard SM-2, đấu trường Multiplayer và xuất PDF in ấn.",
+    "Cẩm nang hướng dẫn sử dụng QuizKen AI Studio 3.0: Tạo đề từ YouTube/Web/4 ảnh/PDF, Deep Verify, AI Mindmap Mastery Heatmap, AI Co-Editor, Đề tương đương, Live 3 phần GDPT 2018 & BYOK.",
   path: "/howtouse",
   keywords: [
     "hướng dẫn sử dụng QuizKen",
-    "cách tạo đề thi AI",
-    "soạn đề trắc nghiệm thủ công",
-    "kho kiến thức knowledge base",
-    "cách học flashcard QuizKen",
-    "hướng dẫn tổ chức thi online",
-    "xuất đề thi PDF QuizKen",
+    "QuizKen AI Studio 3.0",
+    "tạo sơ đồ tư duy AI Mastery Heatmap",
+    "AI Co-Editor QuizKen",
+    "Deep Verify kiểm định câu hỏi",
+    "đề tương đương đổi số liệu",
+    "tổ chức thi live 3 phần GDPT 2018",
+    "hạn mức free BYOK Gemini API key",
   ],
 });
 
-const steps = [
+type StepAction = {
+  title: string;
+  content: string;
+};
+
+type RelatedLink = {
+  label: string;
+  href: string;
+};
+
+type GuideStep = {
+  id: string;
+  number: string;
+  badge: string;
+  title: string;
+  description: string;
+  icon: typeof Sparkles;
+  actions: StepAction[];
+  ctaText: string;
+  ctaCampaign: string;
+  ctaLink: string;
+  relatedLinks?: RelatedLink[];
+};
+
+const steps: GuideStep[] = [
   {
     id: "create-quiz",
     number: "01",
-    badge: "Tính Năng Cốt Lõi",
-    title: "Tạo Đề Thi Trắc Nghiệm Tự Động Bằng AI",
+    badge: "Đa Nguồn & Deep Verify",
+    title: "Tạo Đề AI Từ Đa Nguồn & Kiểm Định Sâu (Deep Verify)",
     description:
-      "Chỉ mất 3 giây để chuyển đổi bất kỳ văn bản bài học, đề cương, file Word (.docx), PDF hoặc hình ảnh thành bộ câu hỏi trắc nghiệm chuẩn cấu trúc GDPT 2018.",
+      "Chuyển đổi văn bản, link YouTube, đường dẫn Web, tối đa 4 ảnh chụp đề cương hoặc 1 file PDF (tối đa 10MB) thành bộ đề 3 phần chuẩn GDPT 2018 (tối đa 30 câu/đề), kèm kiểm định 2 bước Deep Verify không tốn thêm quota.",
     icon: Sparkles,
     actions: [
       {
-        title: "Bước 1: Nhập dữ liệu hoặc tải tài liệu",
+        title: "Bước 1: Chọn nguồn đầu vào linh hoạt",
         content:
-          "Truy cập trang chủ QuizKen, dán văn bản bài học hoặc bấm nút 'Tải file' để tải lên tài liệu dạng PDF, Word (.docx) hoặc ảnh chụp sổ tay.",
+          "Nhập chủ đề, dán link video bài giảng YouTube, dán Web URL, tải tối đa 4 ảnh chụp tài liệu hoặc 1 file PDF (<= 10MB). Khách chưa đăng nhập vẫn có thể làm thử đề công khai và tự động lưu bài làm + câu sai ngay khi đăng nhập.",
       },
       {
-        title: "Bước 2: Tùy chỉnh cấu trúc đề thi",
+        title: "Bước 2: Cấu hình ma trận 3 phần & thang Bloom",
         content:
-          "Chọn số lượng câu hỏi (5 - 50 câu), mức độ nhận thức Bloom (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao) và dạng thức câu hỏi (Nhiều lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn).",
+          "Chọn số câu hỏi (tối đa 30 câu/đề), tỷ lệ 4 mức độ Bloom và cấu trúc 3 phần: Nhiều lựa chọn, Đúng/Sai 4 ý và Trả lời ngắn chuẩn GDPT 2018.",
       },
       {
-        title: "Bước 3: Nhận đề thi kèm giải thích chi tiết",
+        title: "Bước 3: Bật Kiểm định sâu (Deep Verify) — 0 quota phụ",
         content:
-          "AI phân tích trong 3 giây và xuất ra toàn bộ câu hỏi kèm đáp án chính xác, bảng giải thích phương pháp giải và ma trận đặc tả chuẩn Bộ GD&ĐT.",
+          "Kích hoạt Deep Verify để AI tự rà soát 2 vòng nhằm loại bỏ ảo giác, đối chiếu logic đáp án và gắn trích dẫn nguồn trực tiếp từ tài liệu mà không trừ thêm lượt quota nào.",
       },
     ],
     ctaText: "Thử tạo đề AI ngay",
@@ -73,30 +103,83 @@ const steps = [
       placement: "howtouse_cta",
       campaign: "howtouse_create_quiz",
     }),
+    relatedLinks: [
+      {
+        label: "Hướng dẫn tạo đề đa nguồn",
+        href: "/blog/tao-de-tu-da-nguon-youtube-web-anh-chup-de-cuong",
+      },
+      {
+        label: "Tìm hiểu Deep Verify 2 vòng",
+        href: "/blog/kiem-dinh-sau-deep-verify-chong-ao-giac-ai-tao-de",
+      },
+      {
+        label: "Kho đề chuẩn theo kỳ thi",
+        href: "/de-thi",
+      },
+    ],
+  },
+  {
+    id: "ai-mindmap",
+    number: "02",
+    badge: "Mindmap & Heatmap",
+    title: "Sơ Đồ Tư Duy AI & Bản Đồ Nhiệt Thành Thạo (Mastery Heatmap)",
+    description:
+      "Tự động dựng sơ đồ tư duy từ bộ Quiz, file PDF hoặc chủ đề bất kỳ; tô màu Mastery Heatmap theo tỷ lệ đúng/sai trên từng nhánh để nhận ra lỗ hổng và luyện tập ngay nhánh yếu.",
+    icon: Network,
+    actions: [
+      {
+        title: "Bước 1: Sinh Mindmap từ Quiz, PDF hoặc Chủ đề",
+        content:
+          "Trong trang kết quả hoặc trình tạo Mindmap, chọn nguồn từ bộ đề vừa làm, tài liệu PDF hoặc từ khóa ôn tập. Gói Free hỗ trợ 3 lượt tạo mindmap/ngày và lưu tối đa 10 mindmap.",
+      },
+      {
+        title: "Bước 2: Đọc bản đồ nhiệt Mastery Heatmap",
+        content:
+          "Hệ thống tự động đối chiếu lịch sử làm bài để tô màu từng nhánh kiến thức theo mức độ thành thạo. Bạn cũng có thể chỉnh sửa tên node hoặc sắp xếp lại ý ngay trên sơ đồ.",
+      },
+      {
+        title: "Bước 3: Luyện nhánh yếu & xuất PNG/SVG/MD",
+        content:
+          "Nhấp vào nhánh còn yếu để tạo ngay bài luyện tập tập trung cho đúng phần kiến thức đó, hoặc xuất sơ đồ ra file ảnh PNG, vector SVG và Markdown (.md) để lưu trữ.",
+      },
+    ],
+    ctaText: "Tạo Mindmap AI ngay",
+    ctaCampaign: "howtouse_mindmap",
+    ctaLink: buildConversionUrl({
+      path: "/",
+      placement: "howtouse_cta",
+      campaign: "howtouse_mindmap",
+    }),
+    relatedLinks: [
+      {
+        label: "Hướng dẫn Mindmap & Mastery Heatmap",
+        href: "/blog/so-do-tu-duy-ai-mastery-heatmap-on-thi-quizken",
+      },
+    ],
   },
   {
     id: "manual-editor",
-    number: "02",
-    badge: "Biên Soạn Chuyên Sâu",
-    title: "Soạn Thảo Đề Thi Thủ Công (Manual Quiz Editor)",
+    number: "03",
+    badge: "Co-Editor & Đổi Số Liệu",
+    title: "Soạn Thủ Công, AI Co-Editor & Đề Tương Đương (Isomorphic Variant)",
     description:
-      "Tự do sáng tạo và kiểm soát 100% nội dung với trình soạn thảo đề thi thủ công chuyên nghiệp, hỗ trợ công thức Toán LaTeX và chèn hình ảnh minh họa.",
-    icon: PenTool,
+      "Kết hợp trình soạn thủ công hỗ trợ LaTeX với AI Co-Editor để chuyển đổi định dạng câu hỏi, tăng/giảm mức Bloom, mở rộng 1–10 câu không trùng lặp và sinh đề tương đương đổi số liệu chống học vẹt.",
+    icon: Wand2,
     actions: [
       {
-        title: "Bước 1: Vào mục Tạo Đề Thủ Công",
+        title: "Bước 1: Chỉnh sửa bằng AI Co-Editor (quick_add)",
         content:
-          "Nhấp vào nút 'Tạo đề thủ công' trên trang tạo đề (/quiz/create) hoặc bấm 'Chỉnh sửa' trên bất kỳ đề thi có sẵn nào.",
+          "Trên từng câu hỏi, AI Co-Editor cho phép tạo lại câu mới, nâng/hạ mức Bloom, chuyển đổi qua lại Nhiều lựa chọn ↔ Đúng/Sai 4 ý ↔ Trả lời ngắn, tối ưu đáp án nhiễu, đào sâu giải thích và hoàn tác 1 bước (Undo).",
       },
       {
-        title: "Bước 2: Nhập nội dung câu hỏi & đáp án",
+        title: "Bước 2: Mở rộng 1–10 câu không trùng lặp & Soạn thủ công",
         content:
-          "Nhập câu hỏi, gắn các lựa chọn đáp án A, B, C, D, tích chọn đáp án đúng, phân loại độ khó Bloom và thêm lời giải thích chi tiết.",
+          "Bấm mở rộng để AI viết thêm 1–10 câu cùng chủ đề mà không lặp ý cũ (dùng quota quick_add = 10 lượt/ngày Free), hoặc mở trình soạn thủ công (/quiz/create) để tự gõ câu hỏi và công thức LaTeX ($...$).",
       },
       {
-        title: "Bước 3: Thêm công thức Toán & Lưu trữ",
+        title: "Bước 3: Tạo Đề tương đương đổi số liệu (Isomorphic Variant)",
         content:
-          "Hỗ trợ gõ công thức LaTeX ($...$) vector sắc nét. Sau khi hoàn tất, bấm 'Lưu đề thi' để đồng bộ vào thư viện cá nhân.",
+          "Giữ nguyên dạng bài, cấu trúc 3 phần và mức Bloom nhưng thay đổi số liệu và bối cảnh thực tế để học sinh rèn tư duy giải bài thay vì học thuộc đáp án A/B/C/D.",
       },
     ],
     ctaText: "Mở Trình Soạn Thảo",
@@ -107,30 +190,40 @@ const steps = [
       campaign: "howtouse_manual_editor",
       allowManualCreate: true,
     }),
+    relatedLinks: [
+      {
+        label: "Khám phá AI Co-Editor & mức Bloom",
+        href: "/blog/ai-co-editor-chuyen-doi-cau-hoi-va-nang-muc-bloom",
+      },
+      {
+        label: "Cách tạo đề tương đương đổi số liệu",
+        href: "/blog/tao-de-tuong-duong-doi-so-lieu-ai-chong-hoc-vet",
+      },
+    ],
   },
   {
     id: "knowledge-base",
-    number: "03",
-    badge: "RAG AI Cá Nhân Hóa",
-    title: "Quản Lý Kho Kiến Thức & Tải Lên Tài Liệu (Knowledge Base)",
+    number: "04",
+    badge: "RAG & Sổ Tay Lỗ Hổng",
+    title: "Kho Kiến Thức (Knowledge Base) & Sổ Tay Bù Lỗ Hổng (Weakness Profiler)",
     description:
-      "Tải lên giáo trình, tài liệu nội bộ (PDF/TXT/DOCX) vào kho lưu trữ thông minh để AI tạo đề bám sát 100% tài liệu mà không lo bịa thông tin.",
+      "Lưu trữ tài liệu gốc trong Knowledge Base (tối đa 3 tài liệu trên gói Free) để AI tạo đề bám sát giáo trình, kết hợp Weakness Profiler tự động gom câu sai và đề xuất bài ôn bù lỗ hổng.",
     icon: Database,
     actions: [
       {
-        title: "Bước 1: Mở Bảng Kho Kiến Thức (Knowledge Base)",
+        title: "Bước 1: Tải tài liệu vào Knowledge Base",
         content:
-          "Trong trình tạo đề hoặc cài đặt AI, mở bảng 'Kho Kiến Thức' để xem danh sách tài liệu cá nhân đã lưu trữ.",
+          "Tải lên file PDF/DOCX/TXT (tối đa 10MB/file, lưu tối đa 3 tài liệu trên gói Free). Khi sinh đề từ kho kiến thức, AI ưu tiên trích xuất chính xác từ tài liệu của bạn.",
       },
       {
-        title: "Bước 2: Tải lên tài liệu giáo trình",
+        title: "Bước 2: Gom lỗi sai tự động vào Sổ tay bù lỗ hổng",
         content:
-          "Bấm 'Thêm tài liệu mới' và chọn tệp PDF, TXT hoặc Word từ máy tính. Hệ thống tự động phân tách và trích xuất nội dung.",
+          "Mọi câu trả lời sai trong chế độ tự luyện hoặc Đấu trường Live đều được Weakness Profiler ghi nhận theo chuyên đề (kể cả bài làm của Guest được đồng bộ khi đăng nhập).",
       },
       {
-        title: "Bước 3: Chọn tài liệu tham chiếu khi sinh đề",
+        title: "Bước 3: Luyện lại & xem giải thích AI chi tiết",
         content:
-          "Tích chọn các tài liệu muốn áp dụng. Khi bấm tạo đề, AI sẽ ưu tiên trích xuất câu hỏi trực tiếp từ các đoạn văn bản trong tài liệu đã chọn.",
+          "Bấm giải thích chi tiết (5 lượt/ngày trên gói Free) để hiểu rõ bẫy sai và tạo đề ôn tập bù đúng các mảng kiến thức còn hổng.",
       },
     ],
     ctaText: "Quản lý Kho Tài Liệu",
@@ -140,30 +233,40 @@ const steps = [
       placement: "howtouse_cta",
       campaign: "howtouse_knowledge_base",
     }),
+    relatedLinks: [
+      {
+        label: "Khám phá Kho đề cộng đồng",
+        href: "/kho-de",
+      },
+      {
+        label: "Bộ công cụ học tập miễn phí",
+        href: "/cong-cu",
+      },
+    ],
   },
   {
     id: "flashcard",
-    number: "04",
+    number: "05",
     badge: "Ghi Nhớ Khoa Học",
-    title: "Học Flashcard Spaced Repetition (Thuật Toán SM-2)",
+    title: "Học Flashcard Spaced Repetition (SM-2) & English Hub",
     description:
-      "Ghi nhớ từ vựng tiếng Anh, công thức toán lý hóa và khái niệm chuyên ngành dài hạn nhờ thuật toán lặp lại ngắt quãng SM-2 và hệ thống hộp Leitner.",
+      "Ghi nhớ từ vựng tiếng Anh theo khung CEFR, công thức Toán Lý Hóa và thuật ngữ chuyên ngành dài hạn nhờ thuật toán lặp lại ngắt quãng SM-2.",
     icon: Layers,
     actions: [
       {
-        title: "Bước 1: Tạo bộ thẻ tự động",
+        title: "Bước 1: Tạo bộ thẻ hoặc chọn bộ từ vựng sẵn",
         content:
-          "Chọn 'Tạo Flashcard từ văn bản' hoặc khám phá kho thẻ từ vựng CEFR (A1 - C2), TOEIC, IELTS có sẵn trên QuizKen English Hub.",
+          "Tạo Flashcard trực tiếp từ tài liệu ôn tập hoặc truy cập QuizKen English Hub để học từ vựng theo cấp độ A1–C2, TOEIC, IELTS, VSTEP.",
       },
       {
-        title: "Bước 2: Lật thẻ và tự đánh giá",
+        title: "Bước 2: Lật thẻ gợi nhớ chủ động (Active Recall)",
         content:
-          "Xem câu hỏi ở mặt trước, thử tự nhớ lại câu trả lời (Active Recall) rồi lật mặt sau để kiểm tra và đánh giá mức độ ghi nhớ từ 1 đến 5 sao.",
+          "Đọc gợi ý mặt trước, tự nhớ lại đáp án trước khi lật mặt sau và đánh giá mức độ nhớ để thuật toán SM-2 điều chỉnh lịch lặp lại.",
       },
       {
-        title: "Bước 3: Ôn tập theo thông báo hàng ngày",
+        title: "Bước 3: Ôn tập đúng điểm rơi quên",
         content:
-          "Thuật toán AI tự động tính toán hệ số dễ (EF) và lên lịch ôn tập ngắt quãng (sau 1 ngày, 3 ngày, 7 ngày, 14 ngày), giúp bạn nhớ vĩnh viễn với thời gian học ít nhất.",
+          "Hệ thống tự lên lịch ôn thẻ sắp quên hàng ngày, giảm tối đa thời gian học thuộc mà vẫn giữ trí nhớ bền vững trước kỳ thi.",
       },
     ],
     ctaText: "Khám phá English Hub",
@@ -176,27 +279,27 @@ const steps = [
   },
   {
     id: "multiplayer",
-    number: "05",
-    badge: "Tương Tác Lớp Học",
-    title: "Tổ Chức Đấu Trường Trực Tiếp (Multiplayer Arena)",
+    number: "06",
+    badge: "Live 3 Phần & 1v1",
+    title: "Đấu Trường Live 3 Phần GDPT 2018 & Thách Đấu 1v1",
     description:
-      "Biến tiết ôn tập khô khan thành trò chơi thi đua trực tiếp kịch tính cho cả lớp mà không cần cài đặt phần mềm, hỗ trợ hàng trăm học sinh cùng lúc.",
+      "Tổ chức thi trực tiếp hỗ trợ đủ 3 dạng câu hỏi GDPT 2018 qua mã PIN/QR, cho phép vào muộn (Late Join), tự khôi phục phiên trong 4 giờ nếu mất kết nối và hỗ trợ chế độ thách đấu 1v1.",
     icon: Users,
     actions: [
       {
-        title: "Bước 1: Giáo viên tạo phòng chơi (Host Game)",
+        title: "Bước 1: Mở phòng Live bằng mã PIN & QR Code",
         content:
-          "Chọn một bộ Quiz trong thư viện, bấm nút 'Tổ chức thi đấu trực tiếp' để nhận Mã PIN phòng chơi (Game PIN) và mã QR.",
+          "Chọn bộ đề gồm Nhiều lựa chọn, Đúng/Sai 4 ý hoặc Trả lời ngắn rồi bấm mở phòng Live. Học sinh quét mã QR hoặc nhập mã PIN tại Game Lobby để vào thi ngay.",
       },
       {
-        title: "Bước 2: Học sinh tham gia tức thì",
+        title: "Bước 2: Late Join & Khôi phục phiên trong 4 giờ",
         content:
-          "Học sinh dùng điện thoại hoặc máy tính truy cập trang Game Lobby, nhập mã PIN và họ tên để bước vào phòng chờ.",
+          "Học sinh vào lớp trễ vẫn có thể tham gia ngang trận (Late Join) mà không cần tạo lại phòng. Nếu rớt mạng hay tải lại trang, hệ thống tự khôi phục phiên thi trong vòng 4 giờ.",
       },
       {
-        title: "Bước 3: Bắt đầu trận đấu & Theo dõi bảng xếp hạng",
+        title: "Bước 3: Thách đấu 1v1 & Đồng bộ lỗ hổng",
         content:
-          "Giáo viên bấm 'Bắt đầu'. Hệ thống tính điểm dựa trên độ chính xác và tốc độ trả lời, tự động cập nhật bảng xếp hạng vinh danh Top 3 cuối trận.",
+          "Ngoài đấu trường lớp học, người học có thể tạo kèo thách đấu 1v1 gay cấn với bạn bè. Các câu làm sai sau trận đấu được đồng bộ về Sổ tay bù lỗ hổng để ôn lại.",
       },
     ],
     ctaText: "Vào sảnh Game Lobby",
@@ -206,30 +309,36 @@ const steps = [
       placement: "howtouse_cta",
       campaign: "howtouse_multiplayer",
     }),
+    relatedLinks: [
+      {
+        label: "Hướng dẫn thi Live 3 phần & 1v1",
+        href: "/blog/to-chuc-thi-live-3-phan-gdpt-2018-va-thach-dau-1v1",
+      },
+    ],
   },
   {
     id: "export-print",
-    number: "06",
-    badge: "Tiện Ích Giáo Viên",
-    title: "Xuất File PDF In Ấn Chuẩn Bộ & Xuất Chuẩn LMS (Moodle/Canvas)",
+    number: "07",
+    badge: "In Ấn & LMS",
+    title: "Xuất File PDF/Word In Ấn Chuẩn Bộ & Xuất Chuẩn LMS",
     description:
-      "Tự động xáo trộn 4-8 mã đề thi khác nhau, tạo phiếu trả lời trắc nghiệm chuẩn chỉnh hoặc xuất file QTI/GIFT để nhập trực tiếp vào hệ thống LMS nhà trường.",
+      "Trộn nhiều mã đề khác nhau, xuất phiếu trả lời trắc nghiệm in ấn khổ A4 hoặc xuất file tương thích Moodle/Canvas cho giáo viên.",
     icon: Download,
     actions: [
       {
-        title: "Bước 1: Chọn bộ đề cần xuất",
+        title: "Bước 1: Chọn bộ đề trong thư viện cá nhân",
         content:
-          "Mở đề thi trong kho cá nhân của bạn, bấm vào menu 'Xuất Đề & In Ấn'.",
+          "Mở đề thi đã kiểm định xong (gói Free lưu tối đa 20 đề thi và 10 mindmap) rồi chọn menu Xuất đề & In ấn.",
       },
       {
-        title: "Bước 2: Chọn định dạng mong muốn",
+        title: "Bước 2: Chọn PDF in ấn hoặc gói LMS",
         content:
-          "Chọn 'Xuất PDF in ấn' (hỗ trợ trộn 4 mã đề kèm bảng đáp án và phiếu tô trắc nghiệm) hoặc 'Xuất LMS' (Canvas QTI, Moodle XML, GIFT, Aiken format).",
+          "Hỗ trợ xuất PDF căn lề chuẩn A4 kèm bảng đáp án, giữ sắc nét công thức Toán/Lý/Hóa KaTeX hoặc xuất định dạng nhập Moodle/Canvas.",
       },
       {
-        title: "Bước 3: Tải về và sử dụng ngay",
+        title: "Bước 3: Kết hợp thêm bộ công cụ tiện ích",
         content:
-          "File PDF được căn chỉnh lề chuẩn khổ giấy A4 sẵn sàng in ấn; file LMS có thể nhập vào Moodle hoặc Canvas chỉ trong 5 giây.",
+          "Bạn có thể kết hợp thêm các tiện ích miễn phí trên QuizKen như Trộn đề online, Tạo phiếu tô đáp án 2027 và Tạo ma trận Công văn 7991.",
       },
     ],
     ctaText: "Xem thư viện đề mẫu",
@@ -239,30 +348,40 @@ const steps = [
       placement: "howtouse_cta",
       campaign: "howtouse_export_print",
     }),
+    relatedLinks: [
+      {
+        label: "Mở bộ 33+ Công cụ miễn phí",
+        href: "/cong-cu",
+      },
+      {
+        label: "Kho đề thi mẫu các môn",
+        href: "/de-thi",
+      },
+    ],
   },
   {
     id: "ai-tutor",
-    number: "07",
-    badge: "Bot Trợ Lý Chat",
-    title: "Tương Tác Với Trợ Lý AI Quít Quít Trong Phòng Chat",
+    number: "08",
+    badge: "Quít Quít, Quota & BYOK",
+    title: "Trợ Lý AI Quít Quít, Hạn Mức Free Hàng Ngày & Chế Độ BYOK",
     description:
-      "Trò chuyện trực tiếp, hỏi bài tập, giải thích kiến thức và tạo quiz tức thì cùng trợ lý AI Quít Quít trong Phòng Chat Chung cộng đồng và phòng riêng 'Chat với Quít Quít' mà không cần tag.",
+      "Hỏi bài và tạo quiz nhanh cùng trợ lý Quít Quít (10 lượt chat/ngày trên Free), nắm rõ hạn mức reset mỗi ngày lúc 00:00 (UTC+7) và cách gắn Gemini API Key cá nhân (BYOK).",
     icon: Bot,
     actions: [
       {
-        title: "Bước 1: Vào mục Chat trên thanh điều hướng",
+        title: "Bước 1: Chat cùng Quít Quít không cần tag @",
         content:
-          "Truy cập trang Chat (/chat), chọn 'Phòng Chat Chung' hoặc phòng riêng 'Chat với Quít Quít' để bắt đầu trò chuyện.",
+          "Truy cập /chat để hỏi bài tập, nhờ giải thích khái niệm hoặc tạo nhanh bộ quiz. Gói Free cấp sẵn 10 lượt chat AI mỗi ngày và tự động làm mới lúc 00:00 giờ Việt Nam (UTC+7).",
       },
       {
-        title: "Bước 2: Nhắn tin trực tiếp (không cần tag @)",
+        title: "Bước 2: Nắm rõ hạn mức Free hàng ngày",
         content:
-          "Trong Phòng Chat Chung hoặc phòng riêng, chỉ cần gõ trực tiếp câu hỏi, yêu cầu giải thích bài tập hay tạo quiz nhanh để Quít Quít tự động trả lời tức thì (vẫn hỗ trợ tag @quitquit hoặc @quít quít khi muốn).",
+          "Mỗi ngày gói Free có: 5 quiz, 3 file_quiz, 10 quick_add (Co-Editor/mở rộng câu), 5 giải thích AI, 5 kiểm tra nội dung, 3 web_search (Pro = 10), 10 chat, 3 mindmap. Lưu tối đa 20 đề, 10 mindmap và 3 tài liệu Knowledge Base.",
       },
       {
-        title: "Bước 3: Nhận phản hồi & Thảo luận cùng cộng đồng",
+        title: "Bước 3: Gắn Gemini API Key cá nhân (BYOK)",
         content:
-          "Quít Quít sẽ phân tích câu hỏi, gợi ý hướng giải và trò chuyện tiếp nối tự nhiên ngay trong luồng chat để mọi thành viên cùng thảo luận và học hỏi.",
+          "Khi nhập Gemini API Key cá nhân, bạn mở khóa không giới hạn lượt tạo quiz, file_quiz, quick_add, giải thích AI, kiểm tra nội dung và mindmap (dung lượng lưu trữ, web_search và chat giữ nguyên theo gói hiện tại).",
       },
     ],
     ctaText: "Vào phòng Chat Quít Quít",
@@ -272,48 +391,144 @@ const steps = [
       placement: "howtouse_cta",
       campaign: "howtouse_ai_tutor",
     }),
+    relatedLinks: [
+      {
+        label: "So sánh QuizKen vs NotebookLM & ChatGPT",
+        href: "/blog/so-sanh-quizken-ai-studio-3-vs-notebooklm-chatgpt-on-thi",
+      },
+    ],
   },
 ];
 
 const quickHighlights = [
   {
     icon: Zap,
-    label: "Tạo Đề Trong 3 Giây",
-    desc: "AI quét tài liệu hoặc soạn thủ công",
+    label: "Đa Nguồn & Deep Verify",
+    desc: "YouTube, Web, 4 ảnh, PDF <= 10MB; kiểm định 0 quota",
   },
   {
-    icon: Database,
-    label: "Kho Kiến Thức RAG",
-    desc: "Tải file PDF/Word nội bộ không bịa",
+    icon: Network,
+    label: "AI Mindmap & Heatmap",
+    desc: "Đo độ thành thạo từng nhánh & xuất PNG/SVG/MD",
   },
   {
-    icon: Users,
-    label: "Đấu Trường Multiplayer",
-    desc: "Không giới hạn số người chơi",
+    icon: Wand2,
+    label: "Co-Editor & Đổi Số Liệu",
+    desc: "Đổi dạng câu, chỉnh Bloom & tạo đề tương đương",
   },
   {
-    icon: Download,
-    label: "Xuất File Chuẩn In Ấn",
-    desc: "Trộn 4 mã đề PDF & Moodle/Canvas",
+    icon: KeyRound,
+    label: "Live 3 Phần & BYOK",
+    desc: "Thi Live Late Join, 1v1 & dùng Gemini Key riêng",
+  },
+];
+
+const freeQuotaRows = [
+  {
+    feature: "Tạo đề AI từ chủ đề / văn bản (quiz)",
+    freeLimit: "5 lượt / ngày",
+    withByok: "Không giới hạn",
+  },
+  {
+    feature: "Tạo đề từ PDF / 4 ảnh / tài liệu (file_quiz)",
+    freeLimit: "3 lượt / ngày (<= 10MB/file)",
+    withByok: "Không giới hạn",
+  },
+  {
+    feature: "AI Co-Editor & Mở rộng 1–10 câu (quick_add)",
+    freeLimit: "10 lượt / ngày",
+    withByok: "Không giới hạn",
+  },
+  {
+    feature: "AI Mindmap (Quiz / PDF / Chủ đề)",
+    freeLimit: "3 lượt / ngày (lưu 10 mindmap)",
+    withByok: "Không giới hạn lượt (lưu theo gói)",
+  },
+  {
+    feature: "Giải thích AI & Kiểm tra nội dung",
+    freeLimit: "5 + 5 lượt / ngày",
+    withByok: "Không giới hạn",
+  },
+  {
+    feature: "Deep Verify (Kiểm định sâu + trích dẫn)",
+    freeLimit: "0 quota phụ",
+    withByok: "0 quota phụ",
+  },
+  {
+    feature: "Tìm kiếm Web (web_search) & Chat Quít Quít",
+    freeLimit: "3 web_search (Pro: 10) • 10 chat / ngày",
+    withByok: "Theo hạng gói hiện tại",
+  },
+  {
+    feature: "Dung lượng lưu trữ (Đề thi / Knowledge Base)",
+    freeLimit: "20 đề thi • 3 tài liệu KB • 30 câu/đề",
+    withByok: "Theo hạng gói hiện tại",
+  },
+];
+
+const resourceLinks = [
+  {
+    title: "Sơ đồ tư duy AI & Mastery Heatmap",
+    desc: "Cách đọc bản đồ nhiệt theo nhánh kiến thức và luyện tập đúng phần còn yếu.",
+    href: "/blog/so-do-tu-duy-ai-mastery-heatmap-on-thi-quizken",
+    badge: "Hướng dẫn Mindmap",
+  },
+  {
+    title: "Tạo đề tương đương đổi số liệu",
+    desc: "Sinh biến thể đẳng cấu giữ nguyên mức Bloom giúp học sinh thoát học vẹt.",
+    href: "/blog/tao-de-tuong-duong-doi-so-lieu-ai-chong-hoc-vet",
+    badge: "Chống học vẹt",
+  },
+  {
+    title: "AI Co-Editor & Nâng/hạ mức Bloom",
+    desc: "Chuyển đổi Nhiều lựa chọn ↔ Đúng/Sai 4 ý ↔ Trả lời ngắn chỉ với 1 bấm.",
+    href: "/blog/ai-co-editor-chuyen-doi-cau-hoi-va-nang-muc-bloom",
+    badge: "AI Co-Editor",
+  },
+  {
+    title: "Kiểm định sâu Deep Verify chống ảo giác",
+    desc: "Cơ chế AI tự phản biện 2 vòng và gắn trích dẫn nguồn không tốn quota phụ.",
+    href: "/blog/kiem-dinh-sau-deep-verify-chong-ao-giac-ai-tao-de",
+    badge: "Deep Verify",
+  },
+  {
+    title: "Tổ chức thi Live 3 phần GDPT 2018 & 1v1",
+    desc: "Hướng dẫn mở phòng PIN/QR, Late Join, khôi phục phiên 4 giờ và kèo 1v1.",
+    href: "/blog/to-chuc-thi-live-3-phan-gdpt-2018-va-thach-dau-1v1",
+    badge: "Live Arena",
+  },
+  {
+    title: "Tạo đề đa nguồn: YouTube, Web, 4 Ảnh & PDF",
+    desc: "Quy trình biến video bài giảng, trang web và ảnh đề cương thành đề thi chuẩn.",
+    href: "/blog/tao-de-tu-da-nguon-youtube-web-anh-chup-de-cuong",
+    badge: "Đa nguồn + BYOK",
   },
 ];
 
 const faqs = [
   {
-    q: "QuizKen có hỗ trợ tải file tài liệu của tôi lên để AI tạo đề không?",
-    a: "Có! Tính năng Kho Kiến Thức (Knowledge Base) cho phép bạn tải lên các tài liệu PDF, DOCX, TXT. AI sẽ đọc trực tiếp nội dung trong tài liệu của bạn để trích xuất câu hỏi chuẩn xác 100%, không lo bịa thông tin.",
+    q: "Hạn mức miễn phí (Free) mỗi ngày trên QuizKen là bao nhiêu và khi nào được làm mới?",
+    a: "Tài khoản Free được cấp lại quota mỗi ngày vào 00:00 giờ Việt Nam (UTC+7): 5 lượt tạo đề quiz, 3 lượt tạo đề từ file/ảnh (file_quiz), 10 lượt quick_add (AI Co-Editor & mở rộng 1–10 câu), 5 lượt giải thích AI, 5 lượt kiểm tra nội dung, 3 lượt web_search (gói Pro là 10), 10 lượt chat với Quít Quít và 3 lượt tạo mindmap. Mỗi đề tối đa 30 câu, file tối đa 10MB, kho Knowledge Base lưu 3 tài liệu, cùng tối đa 20 đề thi và 10 mindmap.",
   },
   {
-    q: "Tôi có thể tự tay tạo câu hỏi hoặc chỉnh sửa đề thi sau khi AI tạo không?",
-    a: "Hoàn toàn được. Bạn có thể sử dụng Trình Soạn Thảo Đề Thi Thủ Công (Manual Quiz Editor) để thêm câu hỏi mới, sửa nội dung, thay đổi đáp án đúng, thêm công thức Toán LaTeX hoặc chèn ảnh minh họa.",
+    q: "Gắn Gemini API Key cá nhân (BYOK) mở khóa được những tính năng nào?",
+    a: "Khi sử dụng Gemini API Key cá nhân (BYOK), bạn được mở khóa không giới hạn lượt sử dụng cho quiz, file_quiz, quick_add (AI Co-Editor), explanation, check_content và mindmap. Các giới hạn về dung lượng lưu trữ (20 đề, 10 mindmap, 3 tài liệu KB trên Free) cũng như lượt web_search và chat vẫn áp dụng theo hạng gói của tài khoản.",
   },
   {
-    q: "Học sinh vào làm bài kiểm tra có cần đăng ký tài khoản không?",
-    a: "Không bắt buộc. Học sinh chỉ cần nhập mã PIN phòng thi hoặc nhấp vào liên kết do giáo viên chia sẻ là có thể làm bài ngay lập tức.",
+    q: "Kiểm định sâu (Deep Verify) có tốn thêm quota không và hoạt động thế nào?",
+    a: "Không, Deep Verify tốn 0 quota phụ. Đây là cơ chế AI tự kiểm định 2 giai đoạn kết hợp gắn trích dẫn nguồn từ tài liệu gốc để phát hiện câu hỏi mơ hồ, sai đáp án hoặc suy diễn ngoài bài học trước khi bạn lưu hay giao bài cho lớp.",
   },
   {
-    q: "QuizKen có hỗ trợ công thức Toán, Lý, Hóa phức tạp không?",
-    a: "Hoàn toàn hỗ trợ! Hệ thống tích hợp chuẩn KaTeX/LaTeX vector sắc nét, hiển thị hoàn hảo mọi công thức phân số, tích phân, căn thức và phương trình hóa học trên cả máy tính lẫn điện thoại.",
+    q: "Đề tương đương (Isomorphic Variant) và AI Co-Editor giúp ích gì cho việc ôn thi?",
+    a: "AI Co-Editor cho phép chỉnh từng câu hỏi bằng cách tạo lại câu mới, nâng hoặc hạ mức Bloom, chuyển đổi qua lại giữa Nhiều lựa chọn ↔ Đúng/Sai 4 ý ↔ Trả lời ngắn, tối ưu đáp án nhiễu, mở rộng thêm 1–10 câu không trùng lặp và hoàn tác 1 bước. Trong khi đó, Đề tương đương giữ nguyên cấu trúc dạng bài và mức độ nhưng đổi số liệu/ngữ cảnh để chống học vẹt đáp án.",
+  },
+  {
+    q: "Học sinh hoặc khách vãng lai làm bài khi chưa đăng nhập có bị mất kết quả không?",
+    a: "Không. Khách chưa đăng nhập (Guest) có thể làm bài và chấm điểm ngay trên các đề công khai hoặc đề mẫu. Khi bấm đăng nhập ngay sau khi xem điểm, hệ thống tự động bàn giao và lưu lại bài làm cùng danh sách câu sai vào tài khoản (và Sổ tay bù lỗ hổng).",
+  },
+  {
+    q: "Đấu trường Live Arena có hỗ trợ đề 3 phần GDPT 2018 và xử lý rớt mạng ra sao?",
+    a: "Có. Live Arena hỗ trợ đầy đủ cả 3 dạng câu hỏi chuẩn GDPT 2018 (Nhiều lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn), tham gia bằng mã PIN hoặc QR Code, hỗ trợ vào muộn (Late Join), tự khôi phục phiên thi trong vòng 4 giờ nếu rớt mạng và tích hợp chế độ Thách đấu 1v1.",
   },
 ];
 
@@ -331,9 +546,9 @@ export default function HowToUsePage() {
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "Hướng dẫn sử dụng nền tảng tạo đề thi và học tập thông minh QuizKen",
+    name: "Hướng dẫn sử dụng nền tảng tạo đề thi và học tập thông minh QuizKen AI Studio 3.0",
     description:
-      "Quy trình từng bước để sử dụng QuizKen: Tạo đề trắc nghiệm bằng AI, soạn đề thủ công, quản lý kho kiến thức, học flashcard, tổ chức thi trực tuyến và xuất file in ấn.",
+      "Quy trình từng bước sử dụng QuizKen AI Studio 3.0: tạo đề AI đa nguồn, Deep Verify, AI Mindmap Mastery Heatmap, AI Co-Editor, Đề tương đương, Knowledge Base, Live 3 phần GDPT 2018, 1v1 Duel và BYOK.",
     step: steps.map((s, i) => ({
       "@type": "HowToStep",
       position: i + 1,
@@ -359,15 +574,16 @@ export default function HowToUsePage() {
             <div className="mx-auto max-w-3xl space-y-5">
               <Badge>
                 <BookOpen className="h-3.5 w-3.5" />
-                Cẩm Nang Toàn Diện 2026
+                Cẩm Nang QuizKen AI Studio 3.0
               </Badge>
               <h1 className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Hướng Dẫn Sử Dụng QuizKen Từ A-Z
               </h1>
               <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Khám phá trọn bộ tính năng đột phá của QuizKen: Tạo đề thi AI,
-                soạn đề thủ công, kho tài liệu Knowledge Base, học Flashcard
-                Spaced Repetition và đấu trường lớp học kịch tính.
+                Làm chủ trọn bộ tính năng mới trên QuizKen: Tạo đề đa nguồn
+                (YouTube, Web, 4 ảnh, PDF), kiểm định 2 bước Deep Verify, AI
+                Mindmap + Mastery Heatmap, AI Co-Editor, Đề tương đương đổi số
+                liệu, Live 3 phần GDPT 2018 và chế độ BYOK.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -390,6 +606,14 @@ export default function HowToUsePage() {
                   className="h-10 rounded-xl border-0 shadow-none"
                 >
                   Xem Chi Tiết Từng Bước
+                </Button>
+                <Button
+                  href="/de-thi"
+                  variant="outline"
+                  size="md"
+                  className="h-10 rounded-xl border-0 shadow-none"
+                >
+                  Kho Đề Mẫu 2027
                 </Button>
               </div>
             </div>
@@ -487,9 +711,138 @@ export default function HowToUsePage() {
                       </div>
                     ))}
                   </div>
+
+                  {step.relatedLinks && step.relatedLinks.length > 0 && (
+                    <div className="mt-4 flex flex-wrap items-center gap-2 pt-1">
+                      <span className="text-xs font-medium text-muted-foreground">
+                        Xem thêm:
+                      </span>
+                      {step.relatedLinks.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          className="inline-flex items-center gap-1 rounded-lg bg-foreground/[0.04] px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-foreground/[0.08] dark:bg-foreground/[0.06]"
+                        >
+                          <span>{link.label}</span>
+                          <ChevronRight className="h-3 w-3" />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
               );
             })}
+          </Container>
+        </section>
+
+        {/* Quota & BYOK Summary + Deep-dive Guides */}
+        <section id="quota-byok" className="py-6 sm:py-10">
+          <Container className="space-y-8">
+            <div className="rounded-2xl border border-border/70 bg-card/85 p-6 shadow-none backdrop-blur-none sm:p-8">
+              <div className="space-y-2">
+                <Badge>
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  Minh Bạch Hạn Mức • Reset 00:00 (UTC+7)
+                </Badge>
+                <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  Bảng Hạn Mức Gói Miễn Phí (Free) &amp; Chế Độ BYOK
+                </h2>
+                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  Mọi tài khoản Free đều được làm mới quota hàng ngày lúc 00:00
+                  giờ Việt Nam (UTC+7). Nếu có Gemini API Key cá nhân (BYOK),
+                  bạn có thể gắn để dùng không giới hạn các tác vụ AI cốt lõi.
+                </p>
+              </div>
+
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-border/70 text-xs uppercase tracking-wide text-muted-foreground">
+                      <th className="py-3 pr-4 font-semibold">Tính năng</th>
+                      <th className="py-3 pr-4 font-semibold">Gói Free</th>
+                      <th className="py-3 font-semibold">
+                        Khi dùng Gemini Key cá nhân (BYOK)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/50">
+                    {freeQuotaRows.map((row) => (
+                      <tr key={row.feature}>
+                        <td className="py-3 pr-4 font-medium text-foreground">
+                          {row.feature}
+                        </td>
+                        <td className="py-3 pr-4 text-muted-foreground">
+                          {row.freeLimit}
+                        </td>
+                        <td className="py-3 font-medium text-primary">
+                          {row.withByok}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-border/70 bg-card/85 p-6 shadow-none backdrop-blur-none sm:p-8">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="space-y-2">
+                  <Badge>
+                    <Compass className="h-3.5 w-3.5" />
+                    Tài Nguyên Chuyên Sâu
+                  </Badge>
+                  <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                    Đọc Hướng Dẫn Từng Tính Năng &amp; Khám Phá Hệ Sinh Thái
+                  </h2>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    href="/de-thi"
+                    className="inline-flex items-center gap-1 rounded-xl bg-foreground/[0.05] px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:text-primary"
+                  >
+                    Đề thi (/de-thi)
+                  </Link>
+                  <Link
+                    href="/kho-de"
+                    className="inline-flex items-center gap-1 rounded-xl bg-foreground/[0.05] px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:text-primary"
+                  >
+                    Kho đề (/kho-de)
+                  </Link>
+                  <Link
+                    href="/cong-cu"
+                    className="inline-flex items-center gap-1 rounded-xl bg-foreground/[0.05] px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:text-primary"
+                  >
+                    Công cụ (/cong-cu)
+                  </Link>
+                </div>
+              </div>
+
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {resourceLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="group flex flex-col justify-between rounded-xl border-0 bg-foreground/[0.04] p-4 shadow-none transition-colors hover:bg-foreground/[0.07] dark:bg-foreground/[0.06]"
+                  >
+                    <div className="space-y-2">
+                      <span className="inline-block rounded-md bg-foreground/[0.06] px-2 py-0.5 text-[11px] font-semibold text-primary">
+                        {item.badge}
+                      </span>
+                      <h3 className="font-heading text-sm font-bold text-foreground group-hover:text-primary sm:text-base">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        {item.desc}
+                      </p>
+                    </div>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                      Đọc bài hướng dẫn
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </Container>
         </section>
 
@@ -549,11 +902,12 @@ export default function HowToUsePage() {
             <div className="rounded-2xl border border-border/70 bg-card/85 p-8 text-center shadow-none backdrop-blur-none sm:p-12">
               <div className="mx-auto max-w-2xl space-y-5">
                 <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  Sẵn Sàng Bứt Phá Hiệu Suất Giảng Dạy & Học Tập?
+                  Sẵn Sàng Trải Nghiệm QuizKen AI Studio 3.0?
                 </h2>
                 <p className="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Tham gia cùng hàng nghìn giáo viên và học sinh đang đổi mới
-                  phương pháp kiểm tra đánh giá với QuizKen AI ngay hôm nay.
+                  Tạo đề từ PDF, ảnh chụp, YouTube hoặc Web URL, vẽ AI Mindmap
+                  kèm Mastery Heatmap và tổ chức thi Live 3 phần miễn phí ngay
+                  hôm nay.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <TrackedAppButton
@@ -569,12 +923,12 @@ export default function HowToUsePage() {
                     <ArrowRight className="h-4 w-4" />
                   </TrackedAppButton>
                   <Button
-                    href="/blog"
+                    href="/blog/quizken-cap-nhat-moi"
                     variant="secondary"
                     size="md"
                     className="h-10 rounded-xl border-0 shadow-none"
                   >
-                    Đọc Bài Viết Hướng Dẫn
+                    Xem Ghi Chú Phát Hành 3.0
                   </Button>
                 </div>
               </div>

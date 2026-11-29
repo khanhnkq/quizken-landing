@@ -1,41 +1,127 @@
 ---
-title: "QuizKen ra mắt phiên bản mới: Cải tiến AI và tính năng mới"
-description: "Cập nhật các tính năng mới nhất trên QuizKen: nâng cấp AI tạo đề thông minh, giao diện English Hub mượt mà và tối ưu hóa xuất PDF."
+title: "QuizKen AI Studio 3.0 & Mindmap Heatmap: Bản Cập Nhật Toàn Diện 2026–2027"
+description: "Khám phá QuizKen AI Studio 3.0: tạo đề đa nguồn, Deep Verify 0 quota, AI Mindmap Mastery Heatmap, AI Co-Editor, đề đổi số liệu, Live 3 phần & BYOK."
 date: 2026-07-12
+updated: 2026-11-29
 slug: quizken-cap-nhat-moi
 category: tin-tuc
 cover: /images/blog/cover_quizken_guide.png
 tags:
   - QuizKen cập nhật
+  - QuizKen AI Studio 3.0
+  - AI Mindmap Mastery Heatmap
   - tính năng mới QuizKen
-  - thông báo sản phẩm
   - EdTech Việt Nam
 author: QuizKen Team
 ---
 
-Chúng tôi không ngừng nỗ lực để mang lại trải nghiệm tạo đề và học tập tốt nhất cho người dùng Việt Nam. Trong bản **QuizKen cập nhật** mới nhất lần này, đội ngũ phát triển xin giới thiệu các cải tiến đột phá và tính năng mới đầy hứa hẹn.
+Bản nâng cấp **QuizKen AI Studio 3.0** đánh dấu bước chuyển mình từ công cụ tạo trắc nghiệm đơn thuần thành một hệ sinh thái ôn thi và giảng dạy khép kín chuẩn GDPT 2018. Dù bạn là giáo viên soạn đề 3 phần hay học sinh ôn thi THPT/Đại học, mọi quy trình từ nhập liệu, kiểm định, biên tập tới luyện nhánh yếu đều được tự động hóa liền mạch.
 
-## 1. Nâng cấp AI tạo đề thông minh hơn
+> **Tóm tắt nhanh (TL;DR):** QuizKen AI Studio 3.0 nâng cấp toàn diện từ khâu tạo đề đa nguồn (YouTube, Web URL, 4 ảnh, PDF), kiểm định 2 bước Deep Verify (0 quota phụ), AI Co-Editor chuyển dạng câu và nâng mức Bloom, Đề tương đương đổi số liệu, tới AI Mindmap kèm Mastery Heatmap, Live 3 phần GDPT 2018 và hỗ trợ BYOK.
 
-Chúng tôi đã tối ưu hóa mô hình AI Gemini mới nhất để cải thiện chất lượng câu hỏi kiểm tra:
-- **Đáp án nhiễu logic hơn:** AI thiết lập các phương án sai có độ nhiễu cao, đòi hỏi học sinh phải suy luận sâu sắc chứ không thể chọn ngẫu nhiên.
-- **Hỗ trợ ma trận đề thi:** Giáo viên có thể tùy chọn tỷ lệ phân bổ các câu hỏi Nhận biết, Thông hiểu, Vận dụng và Vận dụng cao.
-- **Tốc độ tạo đề vượt trội:** Giảm thời gian xử lý trung bình xuống còn 25 giây cho bộ đề 30 câu hỏi.
+👉 **[Trải nghiệm ngay QuizKen AI Studio 3.0 miễn phí](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=quizken_studio_3_release)** hoặc xem chi tiết từng bước tại [Cẩm nang hướng dẫn sử dụng QuizKen](/howtouse).
 
-## 2. Giao diện English Hub mượt mà hơn
-Hệ thống học tiếng Anh English Hub đã được khoác lên mình một diện mạo mới:
-- **Trải nghiệm lật thẻ Flashcard mượt mà:** Tương thích hoàn hảo với mọi thiết bị di động, thao tác vuốt chạm nhanh nhạy.
-- **Bổ sung hình ảnh minh họa chất lượng cao:** Hơn 2.000 hình ảnh 3D minh họa trực quan sinh động mới cho các từ vựng khó.
-- **Tính năng chấm điểm phát âm AI chính xác hơn:** Giúp học sinh tự sửa lỗi phát âm tiếng Anh chuẩn xác tại nhà.
+## Bảng tổng hợp nâng cấp QuizKen AI Studio 3.0 & Hạn mức minh bạch
 
-## 3. Tối ưu hóa tính năng xuất bản PDF
-Lắng nghe phản hồi từ hàng nghìn giáo viên, tính năng xuất bản PDF đã được nâng cấp đáng kể:
-- **Căn lề tự động thông minh:** Đảm bảo đề thi in ra không bị thừa trang giấy trống hay chia cắt câu hỏi sang trang sau một cách bất hợp lý.
-- **Hỗ trợ thêm các công thức phức tạp:** Xuất bản mượt mà các công thức Toán học, Vật lý và Hóa học có ký hiệu đặc biệt.
-- **Giao diện bảng đáp án đẹp mắt:** Giúp giáo viên đối chiếu nhanh chóng khi chấm bài thi giấy.
+| Nhóm tính năng | Điểm mới nổi bật trong bản 3.0 | Hạn mức Free (Reset 00:00 UTC+7) & BYOK |
+| :--- | :--- | :--- |
+| **Tạo đề AI đa nguồn** | Chủ đề, link YouTube, Web URL, tối đa 4 ảnh hoặc 1 PDF (<= 10MB), tối đa 30 câu/đề | `quiz`: 5/ngày • `file_quiz`: 3/ngày • `web_search`: 3/ngày (Pro: 10) • BYOK mở khóa không giới hạn `quiz`, `file_quiz` |
+| **Deep Verify (Kiểm định sâu)** | AI tự phản biện 2 giai đoạn, lọc câu mơ hồ và gắn trích dẫn nguồn gốc | **0 quota phụ** (miễn phí kèm theo lượt tạo đề) |
+| **AI Mindmap & Mastery Heatmap** | Dựng mindmap từ Quiz/PDF/Chủ đề, tô màu độ thành thạo từng nhánh, luyện nhánh yếu, xuất PNG/SVG/MD | `mindmap`: 3/ngày • Lưu tối đa 10 mindmap trên Free • BYOK mở khóa không giới hạn lượt |
+| **AI Co-Editor & Đề tương đương** | Đổi dạng Nhiều lựa chọn ↔ Đúng/Sai 4 ý ↔ Trả lời ngắn, tăng/giảm Bloom, mở rộng 1–10 câu, đổi số liệu | `quick_add`: 10/ngày • `check_content`: 5/ngày • `explanation`: 5/ngày • BYOK mở khóa không giới hạn |
+| **Knowledge Base & Sổ tay lỗ hổng** | Kho tài liệu RAG giảm bịa thông tin + Weakness Profiler gom câu sai tự động | Free lưu tối đa 3 tài liệu KB, 20 đề thi • Đồng bộ từ cả phiên làm bài của Guest |
+| **Live Arena & Thách đấu 1v1** | Hỗ trợ đủ 3 phần GDPT 2018, PIN/QR, Late Join, khôi phục phiên 4 giờ, kèo 1v1 | Mở phòng trực tiếp không giới hạn người tham gia • Chat Quít Quít: 10 lượt/ngày |
 
-## 4. Sửa các lỗi tồn đọng
-- Khắc phục lỗi hiển thị tiếng Việt bị lỗi font trên một số trình duyệt di động cũ.
-- Tối ưu hóa dung lượng truyền tải giúp trang web load nhanh hơn 40% ngay cả khi kết nối mạng yếu.
+---
 
-Đội ngũ phát triển QuizKen xin chân thành cảm ơn sự đồng hành và những góp ý quý báu của các thầy cô giáo và các bạn học sinh. Hãy truy cập [app.quizken.com](https://app.quizken.com) để trải nghiệm những tính năng cập nhật mới nhất ngay hôm nay!
+## 1. AI Mindmap & Mastery Heatmap: Nhìn thấu lỗ hổng theo từng nhánh
+
+Thay vì vẽ sơ đồ tư duy tĩnh chỉ để đọc lại, **AI Mindmap** trên QuizKen cho phép khởi tạo trực tiếp từ bộ Quiz vừa làm, file PDF tài liệu hoặc chủ đề ôn tập. Điểm đột phá nằm ở lớp **Mastery Heatmap**: mỗi nhánh trên sơ đồ tự động hiển thị mức độ thành thạo dựa trên lịch sử làm bài thực tế của bạn.
+
+* **Chỉnh sửa & tương tác trực tiếp:** Bạn có thể sửa nội dung từng node, thu gọn hoặc mở rộng nhánh bài học ngay trên trình duyệt.
+* **Luyện ngay nhánh yếu:** Chỉ cần nhấp vào nhánh đang báo yếu trên bản đồ nhiệt để sinh bài kiểm tra tập trung đúng chuyên đề đó.
+* **Xuất đa định dạng:** Tải về ngay dưới dạng ảnh **PNG**, vector **SVG** hoặc tệp **Markdown (.md)** để chèn vào giáo án hay Notion.
+
+📖 Đọc bài hướng dẫn chi tiết: [Sơ đồ tư duy AI & Mastery Heatmap: Cách ôn thi trúng điểm yếu trên QuizKen](/blog/so-do-tu-duy-ai-mastery-heatmap-on-thi-quizken).
+
+---
+
+## 2. Tạo đề đa nguồn (YouTube, Web, 4 Ảnh, PDF) & Guest Auto-Save
+
+Học sinh và giáo viên không còn phải ngồi gõ lại đề cương giấy hay chép tay nội dung từ video bài giảng. Trong phiên bản 3.0, trình tạo đề hỗ trợ:
+
+* **Đầu vào đa dạng:** Nhập văn bản/chủ đề, dán đường dẫn **YouTube** bài giảng, dán **Web URL**, tải lên tối đa **4 ảnh chụp đề cương** hoặc **1 file PDF (<= 10MB)** với giới hạn lên tới **30 câu/đề**.
+* **Trải nghiệm Guest không rào cản:** Người dùng chưa đăng nhập vẫn có thể vào làm và chấm điểm ngay các đề công khai từ [Kho đề cộng đồng](/kho-de) hoặc [Kho đề chuẩn theo kỳ thi](/de-thi). Khi bấm đăng nhập ngay sau khi xem kết quả, hệ thống tự động lưu lại bài làm và câu sai vào tài khoản (Guest-to-Account handoff).
+* **Linh hoạt hạn mức với BYOK:** Ngoài quota Free hàng ngày tự làm mới lúc **00:00 giờ Việt Nam (UTC+7)**, người dùng có Gemini API Key cá nhân có thể bật **BYOK** để sử dụng không giới hạn `quiz`, `file_quiz`, `quick_add`, `explanation`, `check_content` và `mindmap` (dung lượng lưu trữ và lượt `web_search`/`chat` áp dụng theo hạng gói).
+
+📖 Xem quy trình chi tiết: [Cách tạo đề thi từ đa nguồn: YouTube, Web URL, Ảnh chụp đề cương & BYOK](/blog/tao-de-tu-da-nguon-youtube-web-anh-chup-de-cuong).
+
+---
+
+## 3. Deep Verify 2 giai đoạn: Chống ảo giác AI với 0 quota phụ
+
+Nỗi lo lớn nhất của giáo viên khi dùng AI soạn đề là câu hỏi bị lệch kiến thức sách giáo khoa hoặc đáp án nhiễu gây tranh cãi. Tính năng **Kiểm định sâu (Deep Verify)** giải quyết triệt để vấn đề này bằng cơ chế tự rà soát 2 bước:
+
+1. **Đối chiếu ngữ cảnh & trích dẫn nguồn:** AI kiểm tra lại từng câu hỏi với tài liệu đầu vào hoặc tài liệu trong Knowledge Base (tối đa 3 tài liệu trên gói Free) và đính kèm trích dẫn nguồn minh bạch.
+2. **Phản biện logic đáp án:** Loại bỏ các câu hỏi có 2 phương án đúng hoặc dữ kiện thiếu chặt chẽ trước khi bạn xuất đề.
+3. **Chi phí bằng 0:** Deep Verify **tốn 0 quota phụ**, giúp bạn yên tâm bật kiểm định cho mọi đề kiểm tra quan trọng.
+
+📖 Tìm hiểu cơ chế kỹ thuật: [Kiểm định sâu Deep Verify: Cách QuizKen chống ảo giác AI khi tạo đề](/blog/kiem-dinh-sau-deep-verify-chong-ao-giac-ai-tao-de).
+
+---
+
+## 4. AI Co-Editor & Đề tương đương đổi số liệu (Isomorphic Variant)
+
+Biên tập lại đề thi sau khi AI sinh ra giờ nhanh hơn gấp nhiều lần nhờ hai công cụ chuyên biệt cho giáo viên và học sinh luyện kỹ năng:
+
+* **AI Co-Editor (dùng quota `quick_add` — 10 lượt/ngày trên Free):** Cho phép tạo lại riêng từng câu hỏi, nâng hoặc hạ cấp độ nhận thức Bloom, **chuyển đổi qua lại giữa Nhiều lựa chọn ↔ Đúng/Sai 4 ý ↔ Trả lời ngắn**, tối ưu hóa các phương án nhiễu, đào sâu lời giải, hoàn tác 1 bước (Undo) và **mở rộng thêm 1–10 câu không trùng lặp** vào đề hiện có.
+* **Đề tương đương (Isomorphic Variant):** Tạo phiên bản đề mới giữ nguyên cấu trúc 3 phần, dạng toán/bài tập và mức độ Bloom nhưng **thay đổi số liệu và bối cảnh**, giúp học sinh thực sự hiểu bản chất thay vì học vẹt đáp án.
+* **Sổ tay bù lỗ hổng (Weakness Profiler):** Tổng hợp toàn bộ các câu làm sai theo từng mảng kiến thức để người học ôn lại đúng chỗ hổng.
+
+📖 Khám phá sâu hơn qua 2 bài viết:
+* [AI Co-Editor: Chuyển đổi định dạng câu hỏi và nâng/hạ mức Bloom chỉ với 1 bấm](/blog/ai-co-editor-chuyen-doi-cau-hoi-va-nang-muc-bloom)
+* [Tạo đề tương đương đổi số liệu bằng AI: Bí quyết chống học vẹt hiệu quả](/blog/tao-de-tuong-duong-doi-so-lieu-ai-chong-hoc-vet)
+
+---
+
+## 5. Đấu trường Live 3 phần GDPT 2018 & Thách đấu 1v1
+
+Không chỉ dừng lại ở các câu trắc nghiệm 4 lựa chọn A/B/C/D kiểu cũ, **Live Arena** trên QuizKen nay hỗ trợ trọn vẹn bộ đề **3 phần chuẩn GDPT 2018** (Nhiều lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn):
+
+* **Tham gia siêu tốc:** Chia sẻ mã PIN hoặc mã QR để cả lớp vào sảnh Game Lobby ngay trên điện thoại.
+* **Late Join & Khôi phục phiên 4 giờ:** Học sinh vào trễ vẫn có thể tham gia ngang trận; nếu mất kết nối hoặc lỡ tắt trình duyệt, phiên làm bài được bảo toàn và khôi phục trong vòng **4 giờ**.
+* **Thách đấu 1v1:** Tạo phòng đấu tay đôi với bạn bè để tăng động lực ôn tập mỗi ngày, đồng thời đồng bộ các câu sai về Sổ tay bù lỗ hổng.
+
+📖 Xem hướng dẫn tổ chức lớp học: [Tổ chức thi Live 3 phần GDPT 2018 và Thách đấu 1v1 trên QuizKen](/blog/to-chuc-thi-live-3-phan-gdpt-2018-va-thach-dau-1v1).
+
+---
+
+## 6. QuizKen AI Studio 3.0 khác gì NotebookLM và ChatGPT?
+
+Nếu bạn đang phân vân giữa việc dùng chatbot đa năng như ChatGPT, công cụ đọc tài liệu như NotebookLM hay nền tảng chuyên biệt cho kiểm tra – ôn thi Việt Nam, hãy xem bài phân tích chi tiết tại: [So sánh QuizKen AI Studio 3.0 vs NotebookLM vs ChatGPT khi ôn thi](/blog/so-sanh-quizken-ai-studio-3-vs-notebooklm-chatgpt-on-thi).
+
+Ngoài ra, đừng quên kết hợp cùng [Bộ 33+ Công cụ học tập & giáo viên miễn phí](/cong-cu) (như tạo ma trận Công văn 7991, trộn đề online, tạo phiếu tô đáp án 2027) để tối ưu trọn vẹn quy trình dạy và học.
+
+---
+
+## Câu hỏi thường gặp (FAQ)
+
+### QuizKen AI Studio 3.0 có miễn phí không và hạn mức mỗi ngày là bao nhiêu?
+
+Có, gói Free hoàn toàn miễn phí và tự động làm mới hạn mức vào 00:00 giờ Việt Nam (UTC+7). Mỗi ngày bạn nhận được 5 lượt tạo đề quiz, 3 lượt file_quiz, 10 lượt quick_add (AI Co-Editor & mở rộng 1–10 câu), 5 lượt giải thích AI, 5 lượt kiểm tra nội dung, 3 lượt web_search (gói Pro là 10), 10 lượt chat với Quít Quít và 3 lượt tạo AI Mindmap, với giới hạn tối đa 30 câu/đề, 10MB/file, 3 tài liệu Knowledge Base, 20 đề thi và 10 mindmap lưu trữ.
+
+### Chế độ BYOK (Gemini API Key cá nhân) mở khóa được những giới hạn nào?
+
+Khi gắn Gemini API Key cá nhân (BYOK), bạn sẽ được mở khóa không giới hạn lượt sử dụng cho quiz, file_quiz, quick_add, explanation, check_content và mindmap. Các giới hạn về dung lượng lưu trữ (20 đề, 10 mindmap, 3 tài liệu KB trên Free) cũng như lượt web_search và chat vẫn áp dụng theo hạng gói hiện tại của tài khoản.
+
+### Bật kiểm định sâu Deep Verify có làm hao hụt quota tạo đề không?
+
+Không. Deep Verify tiêu tốn đúng 0 quota phụ trên tài khoản của bạn. Tính năng này tự động chạy kiểm định 2 giai đoạn và gắn trích dẫn nguồn từ tài liệu để đảm bảo câu hỏi và đáp án chính xác trước khi lưu hoặc giao cho học sinh.
+
+### Tôi có thể chuyển câu hỏi trắc nghiệm 4 lựa chọn sang Đúng/Sai 4 ý bằng AI Co-Editor không?
+
+Hoàn toàn được. AI Co-Editor hỗ trợ chuyển đổi qua lại giữa ba định dạng chuẩn GDPT 2018 gồm Nhiều lựa chọn, Đúng/Sai 4 ý và Trả lời ngắn, đồng thời cho phép nâng/hạ mức Bloom, tối ưu đáp án nhiễu, tạo lại câu mới, mở rộng 1–10 câu không trùng lặp và hoàn tác 1 bước.
+
+### Học sinh chưa có tài khoản làm đề công khai xong mới đăng nhập thì có lưu được điểm không?
+
+Có. Khách vãng lai (Guest) có thể làm bài và xem điểm chấm tự động ngay lập tức trên các đề công khai hoặc đề mẫu. Ngay khi bạn đăng nhập sau lúc chấm bài, hệ thống tự động bàn giao kết quả và đồng bộ các câu làm sai vào tài khoản cá nhân để ôn tập tiếp.
