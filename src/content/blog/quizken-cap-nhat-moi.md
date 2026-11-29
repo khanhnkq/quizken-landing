@@ -104,6 +104,19 @@ Ngoài ra, đừng quên kết hợp cùng [Bộ 33+ Công cụ học tập & gi
 
 ---
 
+## 7. Khám phá thêm hướng dẫn chuyên sâu trong hệ sinh thái QuizKen AI Studio 3.0
+
+Để khai thác tối đa từng quy trình từ chuyển đổi đề thi, thiết kế sơ đồ trực quan đến luyện nhóm và gắn BYOK, bạn có thể tham khảo thêm 6 bài hướng dẫn chi tiết sau:
+
+* [Chuyển đề cũ 4 lựa chọn sang chuẩn Công văn 7991 bằng AI](/blog/chuyen-de-cu-4-lua-chon-sang-chuan-cong-van-7991-bang-ai) — Tối ưu hóa quy trình chuyển đổi ngân hàng câu hỏi cũ sang cấu trúc 3 phần chuẩn Bộ GD&ĐT.
+* [Hướng dẫn tạo sơ đồ minh họa Timeline & Compare trong đề thi AI](/blog/huong-dan-tao-so-do-minh-hoa-timeline-compare-trong-de-thi-ai) — Tích hợp sơ đồ dòng thời gian và bảng so sánh trực quan ngay trong câu hỏi trắc nghiệm.
+* [Top công cụ miễn phí hỗ trợ giáo viên và sinh viên mùa thi HK1 2026](/blog/top-cong-cu-mien-phi-ho-tro-giao-vien-va-sinh-vien-mua-thi-hk1-2026) — Bộ tiện ích tính điểm, trộn đề, in phiếu tô A4 và đồng hồ phòng thi miễn phí trên trình duyệt.
+* [Sổ tay câu sai AI và lộ trình bù lỗ hổng ôn thi HK1](/blog/so-tay-cau-sai-ai-va-lo-trinh-bu-lo-hong-on-thi-hk1) — Cách biến mọi lỗi sai khi làm bài thành kế hoạch ôn tập cá nhân hóa với Weakness Profiler.
+* [Cách gắn Gemini API Key (BYOK) tạo đề AI không giới hạn](/blog/cach-gan-gemini-api-key-byok-tao-de-ai-khong-gioi-han) — Hướng dẫn từng bước thiết lập khóa Gemini cá nhân an toàn để mở khóa quota AI.
+* [Học nhóm và thách đấu trắc nghiệm 1v1 tăng tốc ôn thi](/blog/hoc-nhom-va-thach-dau-trac-nghiem-1v1-tang-toc-on-thi) — Kinh nghiệm học cặp đôi, đấu trường 1v1 cùng bạn bè và đồng bộ câu sai sau trận đấu.
+
+---
+
 ## Câu hỏi thường gặp (FAQ)
 
 ### QuizKen AI Studio 3.0 có miễn phí không và hạn mức mỗi ngày là bao nhiêu?
