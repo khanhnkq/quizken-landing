@@ -5,7 +5,7 @@ import { Sparkles, Brain, Zap, Layout, CheckCircle, Play } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { appLink } from "@/lib/site";
+import { buildConversionUrl, trackConversionClick } from "@/lib/conversion";
 import MascotCard from "@/components/mascot-3d/MascotCard";
 import type { ExpressionId } from "@/components/mascot-3d/cat/expressions";
 
@@ -45,6 +45,11 @@ const FEATURE_EMOTION_MAP: Record<number, ExpressionId> = {
 export function Hero() {
   const [activeFeature, setActiveFeature] = useState(FEATURES[0]);
   const [pokeKey, setPokeKey] = useState(0);
+  const primaryCtaHref = buildConversionUrl({
+    path: "/",
+    placement: "home_hero",
+    campaign: "home_hero",
+  });
 
   const heroRef = useRef<HTMLElement>(null);
   const pointerRef = useRef<{ x: number; y: number; inside: boolean }>({
@@ -103,9 +108,17 @@ export function Hero() {
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
               <Button
-                href={appLink("/")}
+                href={primaryCtaHref}
                 size="lg"
                 className="w-full sm:w-auto h-11 rounded-xl border-0 shadow-none font-bold"
+                onClick={() =>
+                  trackConversionClick({
+                    placement: "home_hero",
+                    campaign: "home_hero",
+                    targetUrl: primaryCtaHref,
+                    label: "Tạo Quiz Ngay",
+                  })
+                }
               >
                 <span>Tạo Quiz Ngay</span>
                 <Zap className="w-4 h-4" />

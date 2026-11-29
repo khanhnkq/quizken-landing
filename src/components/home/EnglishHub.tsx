@@ -5,7 +5,7 @@ import { BookOpen, Flame, Gem, Target, Trophy, Sparkles, ArrowRight } from "luci
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { appLink } from "@/lib/site";
+import { buildConversionUrl, trackConversionClick } from "@/lib/conversion";
 
 const HIGHLIGHTS = [
   { icon: BookOpen, label: "Lộ trình CEFR & TOEIC", desc: "Từ A1 đến C2, bài học chuẩn hóa quốc tế." },
@@ -15,6 +15,12 @@ const HIGHLIGHTS = [
 ];
 
 export function EnglishHub() {
+  const ctaHref = buildConversionUrl({
+    path: "/english",
+    placement: "home_english_hub",
+    campaign: "language_hub",
+  });
+
   return (
     <section id="english-hub" className="py-16 sm:py-24 bg-background">
       <Container>
@@ -93,7 +99,19 @@ export function EnglishHub() {
             </div>
 
             <div className="pt-2">
-              <Button href={appLink("/english")} size="lg" className="h-11 rounded-xl border-0 shadow-none font-bold">
+              <Button
+                href={ctaHref}
+                size="lg"
+                className="h-11 rounded-xl border-0 shadow-none font-bold"
+                onClick={() =>
+                  trackConversionClick({
+                    placement: "home_english_hub",
+                    campaign: "language_hub",
+                    targetUrl: ctaHref,
+                    label: "Khám Phá English Hub",
+                  })
+                }
+              >
                 <span>Khám Phá English Hub</span>
                 <ArrowRight className="h-4 w-4" />
               </Button>

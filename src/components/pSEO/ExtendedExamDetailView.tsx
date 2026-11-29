@@ -17,7 +17,7 @@ import {
   Building2,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { Badge } from "@/components/ui/Badge";
 import { JsonLd } from "@/components/JsonLd";
 import { InteractiveQuizWidget } from "@/components/pSEO/InteractiveQuizWidget";
@@ -27,7 +27,8 @@ import {
   getExamsByHub,
   type ExtendedExamEntry,
 } from "@/lib/pseoExtended";
-import { appLink, buildAbsoluteUrl } from "@/lib/site";
+import { buildAbsoluteUrl } from "@/lib/site";
+import { buildConversionUrl } from "@/lib/conversion";
 import { breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 export function ExtendedExamDetailView({
@@ -37,7 +38,11 @@ export function ExtendedExamDetailView({
 }) {
   const hubMeta = EXTENDED_HUBS[entry.hub];
   const path = `/de-thi/${entry.hub}/${entry.slug}`;
-  const ctaUrl = appLink(`/?topic=${encodeURIComponent(entry.name)}`);
+  const ctaUrl = buildConversionUrl({
+    path: `/?topic=${encodeURIComponent(entry.name)}`,
+    placement: "pseo_detail_cta",
+    campaign: entry.slug,
+  });
 
   const siblingExams = getExamsByHub(entry.hub).filter(
     (item) => item.slug !== entry.slug
@@ -637,14 +642,17 @@ export function ExtendedExamDetailView({
                   </li>
                 </ul>
                 <div className="mt-6">
-                  <Button
+                  <TrackedAppButton
                     href={ctaUrl}
+                    placement="pseo_detail_cta"
+                    campaign={entry.slug}
+                    trackingLabel="Tạo đề bằng AI ngay"
                     className="group w-full justify-center"
                     size="md"
                   >
                     Tạo đề bằng AI ngay
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Button>
+                  </TrackedAppButton>
                 </div>
               </div>
 
@@ -662,15 +670,18 @@ export function ExtendedExamDetailView({
                   nghiệm A4 chuẩn Bộ GD&amp;ĐT miễn phí.
                 </p>
                 <div className="mt-4 flex flex-col gap-2">
-                  <Button
+                  <TrackedAppButton
                     href={ctaUrl}
+                    placement="pseo_detail_cta"
+                    campaign={entry.slug}
+                    trackingLabel="Mở trên QuizKen App"
                     variant="secondary"
                     size="md"
                     className="w-full justify-center gap-2"
                   >
                     <Download className="h-4 w-4" />
                     Mở trên QuizKen App
-                  </Button>
+                  </TrackedAppButton>
                 </div>
               </div>
             </aside>

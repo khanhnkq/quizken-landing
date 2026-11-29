@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Sparkles, ArrowRight, Facebook, Youtube, Github, Mail } from "lucide-react";
 import { SITE, appLink } from "@/lib/site";
+import { buildConversionUrl, trackConversionClick } from "@/lib/conversion";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
@@ -45,6 +46,11 @@ const footerNav: { title: string; links: { label: string; href: string; external
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const footerCtaHref = buildConversionUrl({
+    path: "/",
+    placement: "footer_cta",
+    campaign: "footer",
+  });
 
   return (
     <footer id="footer" className="relative pt-16 pb-12 bg-background border-t border-border/70">
@@ -65,7 +71,19 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <Button href={appLink("/")} size="lg" className="h-11 px-6 rounded-xl font-bold border-0 shadow-none">
+            <Button
+              href={footerCtaHref}
+              size="lg"
+              className="h-11 px-6 rounded-xl font-bold border-0 shadow-none"
+              onClick={() =>
+                trackConversionClick({
+                  placement: "footer_cta",
+                  campaign: "footer",
+                  targetUrl: footerCtaHref,
+                  label: "Tạo Quiz Ngay",
+                })
+              }
+            >
               <span>Tạo Quiz Ngay</span>
               <ArrowRight className="w-4 h-4" />
             </Button>

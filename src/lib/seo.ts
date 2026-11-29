@@ -136,10 +136,17 @@ export function webPageSchema(title: string, description: string, path: string) 
 export function faqSchema(
   faqs: Array<{ question: string; answer: string }>,
 ) {
+  const validFaqs = faqs
+    .map((f) => ({
+      question: f.question.trim(),
+      answer: f.answer.trim(),
+    }))
+    .filter((f) => f.question.length > 0 && f.answer.length > 0);
+
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
+    mainEntity: validFaqs.map((f) => ({
       "@type": "Question",
       name: f.question,
       acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -195,7 +202,7 @@ export function articleSchema(opts: {
     inLanguage: "vi-VN",
     author: {
       "@type": "Person",
-      name: opts.author || "QuizKen Team",
+      name: opts.author?.trim() || "QuizKen Team",
     },
     publisher: {
       "@type": "Organization",

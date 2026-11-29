@@ -9,6 +9,7 @@ import {
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import {
   breadcrumbSchema,
@@ -61,10 +62,10 @@ export function ToolPageShell({
       })()
     : ctaHref.startsWith("/")
       ? ctaHref
-      : "/quiz/create";
+      : "/";
   const resolvedCtaHref = buildConversionUrl({
     path: bridgePath,
-    placement: "tool_action_toast",
+    placement: "tool_page_cta",
     campaign: tool.slug,
   });
 
@@ -143,10 +144,18 @@ export function ToolPageShell({
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Button href={resolvedCtaHref} variant="primary" size="lg" className="min-h-11">
+                <TrackedAppButton
+                  href={resolvedCtaHref}
+                  placement="tool_page_cta"
+                  campaign={tool.slug}
+                  trackingLabel={ctaLabel}
+                  variant="primary"
+                  size="lg"
+                  className="min-h-11"
+                >
                   <span>{ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" />
-                </Button>
+                </TrackedAppButton>
                 <Button
                   href={secondaryCtaHref}
                   variant="secondary"

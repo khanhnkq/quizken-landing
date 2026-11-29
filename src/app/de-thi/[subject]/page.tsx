@@ -15,6 +15,7 @@ import {
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import {
   SUBJECTS,
@@ -22,7 +23,7 @@ import {
   getQuestionsForSubjectGrade,
 } from "@/lib/pSEO";
 import { buildMetadata, breadcrumbSchema, collectionPageSchema } from "@/lib/seo";
-import { appLink } from "@/lib/site";
+import { buildConversionUrl } from "@/lib/conversion";
 
 type RouteParams = {
   subject: string;
@@ -77,7 +78,11 @@ export default async function SubjectHubPage(props: {
 
   const icon = SUBJECT_ICONS[subData.slug] || "📚";
   const otherSubjects = SUBJECTS.filter((s) => s.slug !== subject);
-  const ctaUrl = appLink(`/?subject=${subject}`);
+  const ctaUrl = buildConversionUrl({
+    path: `/?subject=${subject}`,
+    placement: "pseo_hub_cta",
+    campaign: `de_thi_${subject}`,
+  });
 
   return (
     <>
@@ -167,10 +172,17 @@ export default async function SubjectHubPage(props: {
                 Nhập chủ đề, tài liệu PDF hoặc chọn ma trận chương trình GDPT 2018 để AI tự động biên soạn đề thi {subData.name} kèm đáp án chi tiết và xuất PDF A4.
               </p>
               <div className="space-y-2.5">
-                <Button href={ctaUrl} size="md" className="w-full justify-center rounded-xl font-bold">
+                <TrackedAppButton
+                  href={ctaUrl}
+                  placement="pseo_hub_cta"
+                  campaign={`de_thi_${subject}`}
+                  trackingLabel={`Tạo đề ${subData.name} ngay`}
+                  size="md"
+                  className="w-full justify-center rounded-xl font-bold"
+                >
                   <span>Tạo đề {subData.name} ngay</span>
                   <ArrowRight className="h-4 w-4" />
-                </Button>
+                </TrackedAppButton>
                 <Button
                   href="/kho-de"
                   variant="secondary"

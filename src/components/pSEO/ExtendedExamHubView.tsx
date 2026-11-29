@@ -12,17 +12,23 @@ import {
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import {
   EXTENDED_HUBS,
   getExamsByHub,
   type ExtendedExamHubKey,
 } from "@/lib/pseoExtended";
-import { appLink } from "@/lib/site";
+import { buildConversionUrl } from "@/lib/conversion";
 import { breadcrumbSchema, collectionPageSchema } from "@/lib/seo";
 
 export function ExtendedExamHubView({ hubKey }: { hubKey: ExtendedExamHubKey }) {
   const hub = EXTENDED_HUBS[hubKey];
+  const ctaUrl = buildConversionUrl({
+    path: `/?topic=${encodeURIComponent(hub.shortTitle)}`,
+    placement: "pseo_hub_cta",
+    campaign: hub.key,
+  });
   const entries = getExamsByHub(hubKey);
   const otherHubs = Object.values(EXTENDED_HUBS).filter(
     (h) => h.key !== hubKey
@@ -90,15 +96,18 @@ export function ExtendedExamHubView({ hubKey }: { hubKey: ExtendedExamHubKey }) 
               </div>
 
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-                <Button
-                  href={appLink(`/?topic=${encodeURIComponent(hub.shortTitle)}`)}
+                <TrackedAppButton
+                  href={ctaUrl}
+                  placement="pseo_hub_cta"
+                  campaign={hub.key}
+                  trackingLabel="Tạo đề AI miễn phí"
                   size="lg"
                   className="gap-2"
                 >
                   <Sparkles className="h-4 w-4" />
                   Tạo đề AI miễn phí
                   <ArrowRight className="h-4 w-4" />
-                </Button>
+                </TrackedAppButton>
                 <Button
                   href="/kho-de"
                   variant="secondary"

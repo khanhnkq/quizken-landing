@@ -15,10 +15,11 @@ import {
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import { SUBJECTS, GRADES } from "@/lib/pSEO";
 import { buildMetadata, breadcrumbSchema, collectionPageSchema } from "@/lib/seo";
-import { appLink } from "@/lib/site";
+import { buildConversionUrl } from "@/lib/conversion";
 
 export const metadata = buildMetadata({
   title: "Kho Đề Thi Trắc Nghiệm 2026: THPT, ĐGNL, Đại Học, Vào 10 & Chứng Chỉ",
@@ -83,6 +84,12 @@ const EXTENDED_HUBS = [
 ];
 
 export default function ExamHubPage() {
+  const ctaUrl = buildConversionUrl({
+    path: "/",
+    placement: "pseo_hub_cta",
+    campaign: "de_thi_hub",
+  });
+
   return (
     <>
       <JsonLd
@@ -133,10 +140,17 @@ export default function ExamHubPage() {
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
-              <Button href={appLink("/")} size="lg" className="h-11 rounded-xl font-heading font-bold">
+              <TrackedAppButton
+                href={ctaUrl}
+                placement="pseo_hub_cta"
+                campaign="de_thi_hub"
+                trackingLabel="Tạo Đề Thi AI Mới"
+                size="lg"
+                className="h-11 rounded-xl font-heading font-bold"
+              >
                 <span>Tạo Đề Thi AI Mới</span>
                 <ArrowRight className="h-4 w-4" />
-              </Button>
+              </TrackedAppButton>
               <Button
                 href="/kho-de"
                 variant="secondary"

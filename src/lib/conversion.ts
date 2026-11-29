@@ -13,7 +13,18 @@ export type ConversionPlacement =
   | "blog_sticky_sidebar"
   | "blog_inline_cta"
   | "tool_action_toast"
-  | "pseo_quiz_result";
+  | "pseo_quiz_result"
+  | "home_hero"
+  | "navbar_cta"
+  | "home_final_cta"
+  | "home_english_hub"
+  | "footer_cta"
+  | "tool_page_cta"
+  | "pseo_hub_cta"
+  | "pseo_detail_cta"
+  | "kho_de_cta"
+  | "faq_cta"
+  | "howtouse_cta";
 
 export type ContextualAdCreative = {
   id: string;
@@ -39,7 +50,7 @@ const CREATIVES: Record<
     description:
       "AI tự tạo đề 3 phần chuẩn Công văn 7991, trộn mã đề tự động, xuất Word/PDF có đáp án và mở Live Game cho cả lớp.",
     ctaLabel: "Tạo Đề Cho Lớp Ngay",
-    targetPath: "/quiz/create",
+    targetPath: "/",
     bullets: [
       "Chuẩn 3 phần: Nhiều lựa chọn, Đúng/Sai, Trả lời ngắn",
       "Xuất file Word (.docx) & PDF sắc nét kèm ma trận",
@@ -59,7 +70,7 @@ const CREATIVES: Record<
     description:
       "Sinh đề thi thử bám sát cấu trúc THPT 2027, ĐGNL HSA/V-ACT/TSA, chấm điểm tức thì và giải thích chi tiết từng câu.",
     ctaLabel: "Luyện Đề AI Miễn Phí",
-    targetPath: "/quiz/create",
+    targetPath: "/",
     bullets: [
       "Đúng chuẩn 3 phần mới & cấu trúc ĐGNL 2026–2027",
       "Gia sư AI giải thích từng ý Đúng/Sai khi làm nhầm",
@@ -99,7 +110,7 @@ const CREATIVES: Record<
     description:
       "Nhập tên học phần hoặc dán slide bài giảng để AI tạo ngay ngân hàng trắc nghiệm sát đề cuối kỳ và giải thích từng câu.",
     ctaLabel: "Tạo Đề Ôn Cuối Kỳ",
-    targetPath: "/quiz/create",
+    targetPath: "/",
     bullets: [
       "Triết học, Pháp luật đại cương, Kinh tế chính trị",
       "Tạo quiz trực tiếp từ file PDF, Word hoặc ghi chú",
@@ -119,7 +130,7 @@ const CREATIVES: Record<
     description:
       "Chỉ cần gõ chủ đề hoặc dán tài liệu — AI tự động tạo câu hỏi, đáp án chuẩn, lời giải chi tiết và xuất file miễn phí.",
     ctaLabel: "Tạo Quiz AI Miễn Phí",
-    targetPath: "/quiz/create",
+    targetPath: "/",
     bullets: [
       "Hỗ trợ 100+ môn học & kỳ thi tại Việt Nam",
       "Tự động chấm điểm & giải thích chi tiết bằng AI",
@@ -275,10 +286,22 @@ export function buildConversionUrl(opts: {
   placement: ConversionPlacement;
   campaign?: string;
   prompt?: string;
+  allowManualCreate?: boolean;
 }): string {
-  const rawPath = opts.path?.trim() || "/quiz/create";
+  const rawPath = opts.path?.trim() || "/";
   const cleanPath = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
   const url = new URL(cleanPath, SITE.appUrl);
+
+  if (
+    !opts.allowManualCreate &&
+    (url.pathname === "/quiz/create" || url.pathname === "/quiz/create/")
+  ) {
+    url.pathname = "/";
+  }
+
+  if (url.pathname === "/" && !url.searchParams.has("scrollTo")) {
+    url.searchParams.set("scrollTo", "generator");
+  }
 
   url.searchParams.set("utm_source", "quizken_landing");
   url.searchParams.set("utm_medium", opts.placement);

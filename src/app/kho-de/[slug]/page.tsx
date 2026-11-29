@@ -14,10 +14,11 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
-import { appLink, buildAbsoluteUrl } from "@/lib/site";
+import { buildAbsoluteUrl } from "@/lib/site";
+import { buildConversionUrl } from "@/lib/conversion";
 import { fetchPublicQuizBySlug } from "@/lib/publicQuizzes";
 import { PublicQuizPreview } from "@/components/kho-de/PublicQuizPreview";
 
@@ -71,8 +72,16 @@ export default async function PublicQuizDetailPage(props: {
   }
 
   const previewQuestions = quiz.questions.slice(0, Math.min(quiz.questions.length, 8));
-  const playUrl = appLink(`/quiz/play/${quiz.id}`);
-  const examUrl = appLink(`/quiz/exam/${quiz.id}`);
+  const playUrl = buildConversionUrl({
+    path: `/quiz/play/${quiz.id}`,
+    placement: "kho_de_cta",
+    campaign: quiz.id,
+  });
+  const examUrl = buildConversionUrl({
+    path: `/quiz/exam/${quiz.id}`,
+    placement: "kho_de_cta",
+    campaign: quiz.id,
+  });
   const canonicalUrl = buildAbsoluteUrl(`/kho-de/${quiz.slug}`);
 
   const quizSchemaQuestions = previewQuestions.map((q, idx) => {
@@ -228,20 +237,30 @@ export default async function PublicQuizDetailPage(props: {
                 )}
 
                 <div className="flex flex-wrap gap-3 pt-2">
-                  <Button href={playUrl} size="lg" className="gap-2">
+                  <TrackedAppButton
+                    href={playUrl}
+                    placement="kho_de_cta"
+                    campaign={quiz.id}
+                    trackingLabel="Làm full đề + giải thích AI"
+                    size="lg"
+                    className="gap-2"
+                  >
                     <Sparkles className="h-4 w-4" />
                     Làm full đề + giải thích AI
                     <ArrowRight className="h-4 w-4" />
-                  </Button>
-                  <Button
+                  </TrackedAppButton>
+                  <TrackedAppButton
                     href={examUrl}
+                    placement="kho_de_cta"
+                    campaign={quiz.id}
+                    trackingLabel="Vào phòng thi thử đếm ngược"
                     variant="secondary"
                     size="lg"
                     className="gap-2"
                   >
                     <Timer className="h-4 w-4" />
                     Vào phòng thi thử đếm ngược
-                  </Button>
+                  </TrackedAppButton>
                 </div>
               </header>
 
@@ -427,23 +446,29 @@ export default async function PublicQuizDetailPage(props: {
                 </div>
 
                 <div className="mt-5 space-y-2.5">
-                  <Button
+                  <TrackedAppButton
                     href={playUrl}
+                    placement="kho_de_cta"
+                    campaign={quiz.id}
+                    trackingLabel="Làm full đề + giải thích AI"
                     className="w-full justify-center gap-2"
                     size="md"
                   >
                     <Sparkles className="h-4 w-4" />
                     Làm full đề + giải thích AI
-                  </Button>
-                  <Button
+                  </TrackedAppButton>
+                  <TrackedAppButton
                     href={examUrl}
+                    placement="kho_de_cta"
+                    campaign={quiz.id}
+                    trackingLabel="Vào phòng thi thử đếm ngược"
                     variant="secondary"
                     className="w-full justify-center gap-2"
                     size="md"
                   >
                     <Timer className="h-4 w-4" />
                     Vào phòng thi thử đếm ngược
-                  </Button>
+                  </TrackedAppButton>
                 </div>
               </div>
 

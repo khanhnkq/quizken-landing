@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, RefreshCw } from "lucide-react";
 import { getAllSlugs, getPost, extractHeadings, getRelatedPosts, extractFaqs } from "@/lib/blog";
 import { buildMetadata, articleSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { buildAbsoluteUrl } from "@/lib/site";
@@ -16,6 +16,20 @@ import { BlogCta } from "@/components/blog/BlogCta";
 import { StickySidebarAd } from "@/components/ads/StickySidebarAd";
 import { NewsletterCta } from "@/components/blog/NewsletterCta";
 import { JsonLd } from "@/components/JsonLd";
+
+function formatDateTimeAttr(value: string | Date): string {
+  if (typeof value === "string") return value;
+  return Number.isNaN(value.getTime()) ? String(value) : value.toISOString().slice(0, 10);
+}
+
+function datesDiffer(a: string | Date, b: string | Date): boolean {
+  const timeA = new Date(a).getTime();
+  const timeB = new Date(b).getTime();
+  if (!Number.isNaN(timeA) && !Number.isNaN(timeB)) {
+    return timeA !== timeB;
+  }
+  return formatDateTimeAttr(a) !== formatDateTimeAttr(b);
+}
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -36,8 +50,10 @@ export async function generateMetadata({
     path: `/blog/${slug}`,
     image: post.frontmatter.cover,
     keywords: post.frontmatter.tags,
-    publishedTime: post.frontmatter.date,
-    modifiedTime: post.frontmatter.updated,
+    publishedTime: formatDateTimeAttr(post.frontmatter.date),
+    modifiedTime: post.frontmatter.updated
+      ? formatDateTimeAttr(post.frontmatter.updated)
+      : undefined,
     authors: [post.frontmatter.author || "QuizKen Team"],
     type: "article",
   });
@@ -55,7 +71,15 @@ export default async function BlogPostPage({
   const headings = extractHeadings(post.content);
   const relatedPosts = getRelatedPosts(slug, 3);
   const postUrl = buildAbsoluteUrl(`/blog/${slug}`);
-  const faqs = extractFaqs(post.content);
+  const faqs = extractFaqs(post.content).filter(
+    (f) => f.question.trim().length > 0 && f.answer.trim().length > 0,
+  );
+  const publishedDateTime = formatDateTimeAttr(post.frontmatter.date);
+  const updatedDateTime =
+    post.frontmatter.updated &&
+    datesDiffer(post.frontmatter.updated, post.frontmatter.date)
+      ? formatDateTimeAttr(post.frontmatter.updated)
+      : null;
 
   const schemas: unknown[] = [
     articleSchema({
@@ -63,8 +87,10 @@ export default async function BlogPostPage({
       description: post.frontmatter.description,
       path: `/blog/${slug}`,
       image: post.frontmatter.cover,
-      datePublished: post.frontmatter.date,
-      dateModified: post.frontmatter.updated,
+      datePublished: publishedDateTime,
+      dateModified: post.frontmatter.updated
+        ? formatDateTimeAttr(post.frontmatter.updated)
+        : undefined,
       author: post.frontmatter.author,
     }),
     breadcrumbSchema([
@@ -111,7 +137,7 @@ export default async function BlogPostPage({
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-muted-foreground font-medium border-0 shadow-none">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-4 w-4 text-muted-foreground" />
-                <time dateTime={post.frontmatter.date}>
+                <time dateTime={publishedDateTime}>
                   {new Date(post.frontmatter.date).toLocaleDateString("vi-VN", {
                     year: "numeric",
                     month: "long",
@@ -119,6 +145,21 @@ export default async function BlogPostPage({
                   })}
                 </time>
               </span>
+              {updatedDateTime && post.frontmatter.updated && (
+                <span className="inline-flex items-center gap-1.5">
+                  <RefreshCw className="h-4 w-4 text-muted-foreground" />
+                  <span>
+                    Cập nhật:{" "}
+                    <time dateTime={updatedDateTime}>
+                      {new Date(post.frontmatter.updated).toLocaleDateString("vi-VN", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </time>
+                  </span>
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-4 w-4 text-muted-foreground" />
                 {post.readingTime}

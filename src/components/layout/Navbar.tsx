@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, Zap } from "lucide-react";
-import { NAV_LINKS, appLink } from "@/lib/site";
+import { NAV_LINKS } from "@/lib/site";
+import { buildConversionUrl, trackConversionClick } from "@/lib/conversion";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
@@ -13,6 +14,11 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const navbarCtaHref = buildConversionUrl({
+    path: "/",
+    placement: "navbar_cta",
+    campaign: "navbar",
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -53,9 +59,17 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Button
-            href={appLink("/")}
+            href={navbarCtaHref}
             size="md"
             className="hidden sm:inline-flex h-10 rounded-xl px-4 font-heading font-bold border-0 shadow-none"
+            onClick={() =>
+              trackConversionClick({
+                placement: "navbar_cta",
+                campaign: "navbar",
+                targetUrl: navbarCtaHref,
+                label: "Tạo Quiz Ngay",
+              })
+            }
           >
             <Zap className="h-4 w-4 fill-current" />
             Tạo Quiz Ngay
@@ -87,10 +101,18 @@ export function Navbar() {
               </Link>
             ))}
             <Button
-              href={appLink("/")}
+              href={navbarCtaHref}
               size="md"
               className="mt-2 w-full h-10 rounded-xl font-heading font-bold border-0 shadow-none"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                trackConversionClick({
+                  placement: "navbar_cta",
+                  campaign: "navbar",
+                  targetUrl: navbarCtaHref,
+                  label: "Tạo Quiz Ngay",
+                });
+                setOpen(false);
+              }}
             >
               <Zap className="h-4 w-4 fill-current" />
               Tạo Quiz Ngay

@@ -19,7 +19,7 @@ import {
   Award,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { Badge } from "@/components/ui/Badge";
 import {
   SUBJECTS,
@@ -30,7 +30,8 @@ import {
   isShortAnswer,
 } from "@/lib/pSEO";
 import { JsonLd } from "@/components/JsonLd";
-import { appLink, buildAbsoluteUrl } from "@/lib/site";
+import { buildAbsoluteUrl } from "@/lib/site";
+import { buildConversionUrl } from "@/lib/conversion";
 import { InteractiveQuizWidget } from "@/components/pSEO/InteractiveQuizWidget";
 
 type RouteParams = {
@@ -118,7 +119,11 @@ export default async function PseoPage(props: {
   }
 
   const title = `Đề Thi Trắc Nghiệm ${subData.name} ${grData.name} Chuẩn Format 2026 Có Đáp Án`;
-  const ctaUrl = appLink(`/?subject=${subject}&grade=${grade}`);
+  const ctaUrl = buildConversionUrl({
+    path: `/?subject=${subject}&grade=${grade}`,
+    placement: "pseo_detail_cta",
+    campaign: `de_thi_${subject}_${grade}`,
+  });
   const questions = getQuestionsForSubjectGrade(subData, grade);
 
   // Dynamic FAQs for user knowledge & Schema.org FAQPage
@@ -861,14 +866,17 @@ export default async function PseoPage(props: {
                 </ul>
 
                 <div className="mt-6">
-                  <Button
+                  <TrackedAppButton
                     href={ctaUrl}
+                    placement="pseo_detail_cta"
+                    campaign={`de_thi_${subject}_${grade}`}
+                    trackingLabel="Tạo đề bằng AI ngay"
                     className="group w-full justify-center"
                     size="md"
                   >
                     Tạo đề bằng AI ngay
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Button>
+                  </TrackedAppButton>
                 </div>
               </div>
 
@@ -889,15 +897,18 @@ export default async function PseoPage(props: {
                 </p>
 
                 <div className="mt-4">
-                  <Button
+                  <TrackedAppButton
                     href={ctaUrl}
+                    placement="pseo_detail_cta"
+                    campaign={`de_thi_${subject}_${grade}`}
+                    trackingLabel="Tải file PDF & Đáp án"
                     variant="secondary"
                     size="md"
                     className="w-full justify-center gap-2"
                   >
                     <Download className="h-4 w-4" />
                     Tải file PDF &amp; Đáp án
-                  </Button>
+                  </TrackedAppButton>
                 </div>
               </div>
 

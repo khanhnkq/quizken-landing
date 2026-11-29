@@ -5,11 +5,21 @@ import { Zap, Sparkles, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { appLink } from "@/lib/site";
+import { buildConversionUrl, trackConversionClick } from "@/lib/conversion";
 import MascotCard from "@/components/mascot-3d/MascotCard";
 
 export function FinalCta() {
   const [pokeKey, setPokeKey] = useState(0);
+  const primaryCtaHref = buildConversionUrl({
+    path: "/",
+    placement: "home_final_cta",
+    campaign: "home_final_cta",
+  });
+  const englishCtaHref = buildConversionUrl({
+    path: "/english",
+    placement: "home_final_cta",
+    campaign: "home_final_english",
+  });
 
   return (
     <section className="py-16 sm:py-24 bg-background">
@@ -50,19 +60,35 @@ export function FinalCta() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
                 <Button
-                  href={appLink("/")}
+                  href={primaryCtaHref}
                   size="lg"
                   className="w-full sm:w-auto h-11 rounded-xl border-0 shadow-none font-bold"
+                  onClick={() =>
+                    trackConversionClick({
+                      placement: "home_final_cta",
+                      campaign: "home_final_cta",
+                      targetUrl: primaryCtaHref,
+                      label: "Tạo Quiz Ngay Trực Tiếp",
+                    })
+                  }
                 >
                   <span>Tạo Quiz Ngay Trực Tiếp</span>
                   <Zap className="w-4 h-4" />
                 </Button>
 
                 <Button
-                  href={appLink("/english")}
+                  href={englishCtaHref}
                   variant="secondary"
                   size="lg"
                   className="w-full sm:w-auto h-11 rounded-xl border-0 shadow-none"
+                  onClick={() =>
+                    trackConversionClick({
+                      placement: "home_final_cta",
+                      campaign: "home_final_english",
+                      targetUrl: englishCtaHref,
+                      label: "Góc Học Tiếng Anh",
+                    })
+                  }
                 >
                   <span>Góc Học Tiếng Anh</span>
                   <ArrowRight className="w-4 h-4" />

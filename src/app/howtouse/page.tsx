@@ -16,9 +16,11 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { Badge } from "@/components/ui/Badge";
 import { JsonLd } from "@/components/JsonLd";
-import { appLink, buildAbsoluteUrl } from "@/lib/site";
+import { buildAbsoluteUrl } from "@/lib/site";
+import { buildConversionUrl } from "@/lib/conversion";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -65,7 +67,12 @@ const steps = [
       },
     ],
     ctaText: "Thử tạo đề AI ngay",
-    ctaLink: appLink("/"),
+    ctaCampaign: "howtouse_create_quiz",
+    ctaLink: buildConversionUrl({
+      path: "/",
+      placement: "howtouse_cta",
+      campaign: "howtouse_create_quiz",
+    }),
   },
   {
     id: "manual-editor",
@@ -93,7 +100,13 @@ const steps = [
       },
     ],
     ctaText: "Mở Trình Soạn Thảo",
-    ctaLink: appLink("/quiz/create"),
+    ctaCampaign: "howtouse_manual_editor",
+    ctaLink: buildConversionUrl({
+      path: "/quiz/create",
+      placement: "howtouse_cta",
+      campaign: "howtouse_manual_editor",
+      allowManualCreate: true,
+    }),
   },
   {
     id: "knowledge-base",
@@ -121,7 +134,12 @@ const steps = [
       },
     ],
     ctaText: "Quản lý Kho Tài Liệu",
-    ctaLink: appLink("/"),
+    ctaCampaign: "howtouse_knowledge_base",
+    ctaLink: buildConversionUrl({
+      path: "/",
+      placement: "howtouse_cta",
+      campaign: "howtouse_knowledge_base",
+    }),
   },
   {
     id: "flashcard",
@@ -149,7 +167,12 @@ const steps = [
       },
     ],
     ctaText: "Khám phá English Hub",
-    ctaLink: appLink("/english"),
+    ctaCampaign: "howtouse_flashcard",
+    ctaLink: buildConversionUrl({
+      path: "/english",
+      placement: "howtouse_cta",
+      campaign: "howtouse_flashcard",
+    }),
   },
   {
     id: "multiplayer",
@@ -177,7 +200,12 @@ const steps = [
       },
     ],
     ctaText: "Vào sảnh Game Lobby",
-    ctaLink: appLink("/game/lobby"),
+    ctaCampaign: "howtouse_multiplayer",
+    ctaLink: buildConversionUrl({
+      path: "/game/lobby",
+      placement: "howtouse_cta",
+      campaign: "howtouse_multiplayer",
+    }),
   },
   {
     id: "export-print",
@@ -205,7 +233,12 @@ const steps = [
       },
     ],
     ctaText: "Xem thư viện đề mẫu",
-    ctaLink: appLink("/quiz/library"),
+    ctaCampaign: "howtouse_export_print",
+    ctaLink: buildConversionUrl({
+      path: "/quiz/library",
+      placement: "howtouse_cta",
+      campaign: "howtouse_export_print",
+    }),
   },
   {
     id: "ai-tutor",
@@ -233,7 +266,12 @@ const steps = [
       },
     ],
     ctaText: "Vào phòng Chat Quít Quít",
-    ctaLink: appLink("/chat"),
+    ctaCampaign: "howtouse_ai_tutor",
+    ctaLink: buildConversionUrl({
+      path: "/chat",
+      placement: "howtouse_cta",
+      campaign: "howtouse_ai_tutor",
+    }),
   },
 ];
 
@@ -280,6 +318,16 @@ const faqs = [
 ];
 
 export default function HowToUsePage() {
+  const heroCtaUrl = buildConversionUrl({
+    path: "/",
+    placement: "howtouse_cta",
+    campaign: "howtouse_hero",
+  });
+  const bottomCtaUrl = buildConversionUrl({
+    path: "/",
+    placement: "howtouse_cta",
+    campaign: "howtouse_bottom",
+  });
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -323,15 +371,18 @@ export default function HowToUsePage() {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <Button
-                  href={appLink("/")}
+                <TrackedAppButton
+                  href={heroCtaUrl}
+                  placement="howtouse_cta"
+                  campaign="howtouse_hero"
+                  trackingLabel="Bắt Đầu Tạo Quiz Ngay"
                   variant="primary"
                   size="md"
                   className="h-10 rounded-xl border-0 shadow-none"
                 >
                   Bắt Đầu Tạo Quiz Ngay
                   <ArrowRight className="h-4 w-4" />
-                </Button>
+                </TrackedAppButton>
                 <Button
                   href="#steps-guide"
                   variant="secondary"
@@ -401,15 +452,18 @@ export default function HowToUsePage() {
                       </div>
                     </div>
                     <div className="flex shrink-0">
-                      <Button
+                      <TrackedAppButton
                         href={step.ctaLink}
+                        placement="howtouse_cta"
+                        campaign={step.ctaCampaign}
+                        trackingLabel={step.ctaText}
                         variant="secondary"
                         size="sm"
                         className="h-9 rounded-xl border-0 shadow-none"
                       >
                         {step.ctaText}
                         <ChevronRight className="h-4 w-4" />
-                      </Button>
+                      </TrackedAppButton>
                     </div>
                   </div>
 
@@ -502,15 +556,18 @@ export default function HowToUsePage() {
                   phương pháp kiểm tra đánh giá với QuizKen AI ngay hôm nay.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                  <Button
-                    href={appLink("/")}
+                  <TrackedAppButton
+                    href={bottomCtaUrl}
+                    placement="howtouse_cta"
+                    campaign="howtouse_bottom"
+                    trackingLabel="Tạo Bài Kiểm Tra Miễn Phí"
                     variant="primary"
                     size="md"
                     className="h-10 rounded-xl border-0 shadow-none"
                   >
                     Tạo Bài Kiểm Tra Miễn Phí
                     <ArrowRight className="h-4 w-4" />
-                  </Button>
+                  </TrackedAppButton>
                   <Button
                     href="/blog"
                     variant="secondary"

@@ -2,7 +2,7 @@
 title: "Các Cấp Độ Từ Vựng Tiếng Anh Chuẩn CEFR Từ A1 Đến C2 [2026] - Test Miễn Phí"
 description: "Bảng phân loại các cấp độ từ vựng tiếng Anh chuẩn CEFR & VSTEP từ A1 đến C2 mới nhất 2026. Hướng dẫn test trình độ và lộ trình học từ vựng AI miễn phí (free)."
 date: 2026-06-25
-updated: 2026-09-20
+updated: 2026-11-29
 slug: tu-vung-tieng-anh-theo-cap-do-cefr
 category: tieng-anh
 cover: /images/blog/cover_english.png
@@ -22,7 +22,7 @@ author: QuizKen Team
 
 ## 1. Khung CEFR Là Gì? Vì Sao Cần Phân Biệt Các Cấp Độ Từ Vựng Tiếng Anh?
 
-**CEFR** (Common European Framework of Reference for Languages) hay Khung tham chiếu trình độ ngôn ngữ chung Châu Âu là tiêu chuẩn toàn cầu được sử dụng để đánh giá năng lực ngoại ngữ. Tại Việt Nam, Bộ GD&ĐT đã cụ thể hóa khung này thành **Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam (VSTEP)** theo Thông tư 01/2014/TT-BGDĐT.
+**CEFR** (Common European Framework of Reference for Languages) hay Khung tham chiếu trình độ ngôn ngữ chung Châu Âu là tiêu chuẩn toàn cầu được sử dụng để đánh giá năng lực ngoại ngữ. Tại Việt Nam, Bộ GD&ĐT đã cụ thể hóa khung này thành **Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam (VSTEP)** theo Thông tư 01/2014/TT-BGDĐT (và lộ trình chuẩn hóa mới theo [quy định VSTEP áp dụng từ 2027](/blog/vstep-ap-dung-chuan-moi-2027-thong-tu-09-2026-bgddt)).
 
 Việc xác định chính xác **mức độ từ vựng tiếng Anh** hiện tại của bạn mang lại 3 lợi ích vượt trội:
 1. **Tránh học lan man:** Không lãng phí thời gian học những từ vựng quá khó (C1, C2) khi nền tảng cơ bản (A2, B1) chưa vững.
@@ -44,6 +44,8 @@ Khung CEFR phân chia người học thành 3 nhóm lớn tương ứng với 6 
 | **C1 (Cao cấp)** | Bậc 5 | **7.000 – 8.000 từ** | Viết luận báo cáo chuyên sâu, nghiên cứu khoa học học thuật | *exacerbate, paradigm, ubiquitous, advocate* |
 | **C2 (Thành thạo)** | Bậc 6 | **10.000+ từ** | Năng lực tương đương người bản xứ; diễn đạt tinh tế, sắc sảo | *serendipity, esoteric, ephemeral, idiosyncratic* |
 
+👉 **Kiểm tra nhanh trình độ ngay:** Nếu bạn chưa biết mình đang ở bậc A2, B1 hay B2, hãy mở [QuizKen English Hub để test từ vựng CEFR & học Flashcard AI miễn phí](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab) hoặc luyện trước với [kho đề thi thử Tiếng Anh](/de-thi/tieng-anh) và [đề thi thử VSTEP B1–B2](/de-thi/chung-chi/vstep-b1-b2).
+
 ---
 
 ## 3. Cách Tự Kiểm Tra Mức Độ Từ Vựng Tiếng Anh Bằng AI Miễn Phí (Free)
@@ -51,10 +53,13 @@ Khung CEFR phân chia người học thành 3 nhóm lớn tương ứng với 6 
 Thay vì phải làm những bài thi giấy dài hàng tiếng đồng hồ, bạn có thể kiểm tra nhanh **cấp độ từ vựng tiếng Anh** của mình bằng công nghệ AI của QuizKen:
 
 1. **Làm bài Test chẩn đoán trình độ 5 phút:** Hệ thống AI tự động đưa ra các câu hỏi trắc nghiệm ngữ cảnh ngắn từ A1 đến C1 để định vị chính xác vốn từ vựng hiện có của bạn.
-2. **Nhận biểu đồ Radar phân tích:** QuizKen sẽ chỉ ra tỉ lệ từ vựng bạn nắm vững ở từng thang bậc và đề xuất danh sách các từ bạn đang bị nhầm lẫn.
+2. **Nhận biểu đồ phân tích năng lực:** QuizKen sẽ chỉ ra tỉ lệ từ vựng bạn nắm vững ở từng thang bậc và đề xuất danh sách các từ bạn đang bị nhầm lẫn.
 3. **Học từ vựng qua Flashcard Spaced Repetition Free:** Mỗi ngày hệ thống sẽ nhắc nhở bạn ôn tập đúng các từ vựng thuộc cấp độ mục tiêu thông qua thuật toán lặp lại thông minh.
 
-👉 **Khám phá thêm:** Đọc ngay bài viết [Kho Flashcard AI Ôn Từ Vựng VSTEP B1 B2 Miễn Phí](/blog/kho-flashcard-ai-tu-vung-vstep-b1-b2-mien-phi) để bắt đầu lộ trình học bài bản!
+👉 **Khám phá thêm:**
+- [Kho Flashcard AI Ôn Từ Vựng VSTEP B1 B2 Miễn Phí](/blog/kho-flashcard-ai-tu-vung-vstep-b1-b2-mien-phi)
+- [Trọn bộ 2.000 từ vựng Tiếng Anh B1 chuẩn CEFR ôn thi THPT bằng AI miễn phí](/blog/tron-bo-2000-tu-vung-tieng-anh-b1-cefr-on-thi-thpt-ai-mien-phi)
+- [Cách luyện nghe Tiếng Anh hiệu quả theo chuẩn CEFR B1–B2 với QuizKen](/blog/cach-luyen-nghe-tieng-anh-cefr-b1-b2-voi-quizken)
 
 ---
 
@@ -68,21 +73,24 @@ graph LR
     D --> E["Tự động tăng bậc CEFR sau 30-60 ngày"]
 ```
 
-* **Bước 1: Không học từ riêng lẻ:** Luôn học từ vựng trong câu hoàn chỉnh để nắm vững ngữ cảnh sử dụng (Collocations).
-* **Bước 2: Gợi nhớ chủ động (Active Recall):** Khi nhìn thấy từ tiếng Anh trên Flashcard, hãy cố gắng tự nhớ lại nghĩa tiếng Việt và đặt 1 câu ví dụ trước khi lật thẻ.
-* **Bước 3: Luyện tập tương tác thường xuyên:** Tham gia phòng thi đấu trắc nghiệm trực tuyến cùng bạn bè trên QuizKen để kích thích phản xạ từ vựng dưới áp lực thời gian.
+* **Bước 1: Không học từ riêng lẻ:** Luôn học từ vựng trong câu hoàn chỉnh để nắm vững ngữ cảnh sử dụng (Collocations). Bạn có thể tự tạo bài tập điền từ theo ngữ cảnh bằng [công cụ tạo Cloze Test Tiếng Anh](/cong-cu/tao-bai-tap-dien-tu-cloze-test-tieng-anh) hoặc ôn phát âm chuẩn tại [bảng tra cứu động từ bất quy tắc & IPA](/cong-cu/tra-cuu-dong-tu-bat-quy-tac-phat-am-ipa).
+* **Bước 2: Gợi nhớ chủ động (Active Recall):** Khi nhìn thấy từ tiếng Anh trên Flashcard, hãy cố gắng tự nhớ lại nghĩa tiếng Việt và đặt 1 câu ví dụ trước khi lật thẻ. Nếu thích ôn tập trên giấy, bạn có thể dùng [công cụ in Flashcard 2 mặt A4](/cong-cu/in-flashcard-2-mat-a4) trong [bộ công cụ học tập miễn phí của QuizKen](/cong-cu).
+* **Bước 3: Luyện tập tương tác & quy đổi mục tiêu thi cử:** Tham gia làm bài tập phản xạ trên QuizKen và theo dõi điểm mục tiêu qua [công cụ tính điểm thi VSTEP B1–B2–C1](/cong-cu/tinh-diem-thi-vstep-b1-b2-c1) hoặc [công cụ tính điểm TOEIC](/cong-cu/tinh-diem-toeic-listening-reading).
 
-👉 **Trải nghiệm ngay:** [Học và kiểm tra các cấp độ từ vựng tiếng Anh miễn phí trên QuizKen](https://quizken.com) ngay hôm nay!
+👉 **Trải nghiệm ngay:** [Học từ vựng CEFR & làm bài test trình độ tiếng Anh miễn phí trên QuizKen English Hub](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab) ngay hôm nay!
 
 ---
 
 ## Câu hỏi thường gặp (FAQ)
 
 ### 1. Người mất gốc tiếng Anh nên bắt đầu học từ cấp độ từ vựng nào?
-Người mất gốc nên bắt đầu xây dựng lại 500 từ vựng cốt lõi cấp độ A1 và 1.000 từ cấp độ A2 trước khi chuyển sang học các từ vựng học thuật B1.
+Người mất gốc nên bắt đầu xây dựng lại 500–700 từ vựng cốt lõi cấp độ A1 và 1.000–1.500 từ cấp độ A2 trước khi chuyển sang học các từ vựng học thuật B1.
 
-### 2. Cần đạt cấp độ từ vựng tiếng Anh nào để được miễn thi tốt nghiệp THPT?
-Học sinh cần đạt trình độ tương đương B1 (VSTEP Bậc 3, IELTS 4.0 - 4.5 trở lên) theo quy chế tuyển sinh của Bộ GD&ĐT để được quy đổi điểm 10 môn Ngoại ngữ.
+### 2. Cần đạt cấp độ từ vựng tiếng Anh nào cho kỳ thi tốt nghiệp THPT hoặc chuẩn đầu ra đại học?
+Ở bậc THPT và nhiều trường đại học không chuyên ngữ, mục tiêu phổ biến là trình độ **B1 (VSTEP Bậc 3)** tương đương khoảng 2.000–3.000 từ vựng cốt lõi, giúp đọc hiểu văn bản phổ thông và diễn đạt ý kiến cá nhân mạch lạc.
 
-### 3. Học từ vựng trên QuizKen có mất phí không?
-Hoàn toàn **miễn phí (free)**. Bạn có thể tự do học các bộ flashcard từ vựng từ A1 đến C2 và làm bài kiểm tra trắc nghiệm AI mỗi ngày.
+### 3. Nên học bao nhiêu từ vựng CEFR mỗi ngày để nhớ lâu mà không bị quá tải?
+Mức hợp lý cho đa số người học là **10–20 từ mới/ngày** kèm 15 phút ôn lại các từ cũ bằng Spaced Repetition. Học đều đặn mỗi ngày hiệu quả hơn nhiều so với việc nhồi nhét 100 từ trong một buổi rồi bỏ bẵng cả tuần.
+
+### 4. Học từ vựng trên QuizKen có mất phí không?
+Hoàn toàn **miễn phí (free)**. Bạn có thể làm bài kiểm tra phân loại trình độ, học bộ flashcard từ vựng từ A1 đến C2 và luyện đề trắc nghiệm Tiếng Anh mỗi ngày trên QuizKen.

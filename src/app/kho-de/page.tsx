@@ -3,13 +3,14 @@ import { Sparkles, ArrowRight, ChevronRight, Database, Users, FileCheck2 } from 
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import {
   buildMetadata,
   breadcrumbSchema,
   collectionPageSchema,
 } from "@/lib/seo";
-import { appLink } from "@/lib/site";
+import { buildConversionUrl } from "@/lib/conversion";
 import { fetchPublicQuizzes } from "@/lib/publicQuizzes";
 import { KhoDeExplorer } from "@/components/kho-de/KhoDeExplorer";
 
@@ -34,6 +35,11 @@ export const metadata = buildMetadata({
 
 export default async function KhoDePage() {
   const quizzes = await fetchPublicQuizzes(60);
+  const createQuizUrl = buildConversionUrl({
+    path: "/",
+    placement: "kho_de_cta",
+    campaign: "kho_de_hub",
+  });
 
   const jsonLdData = [
     breadcrumbSchema([
@@ -104,11 +110,18 @@ export default async function KhoDePage() {
               </div>
 
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-                <Button href={appLink("/")} size="lg" className="gap-2">
+                <TrackedAppButton
+                  href={createQuizUrl}
+                  placement="kho_de_cta"
+                  campaign="kho_de_hub"
+                  trackingLabel="Tạo đề AI chia sẻ ngay"
+                  size="lg"
+                  className="gap-2"
+                >
                   <Sparkles className="h-4 w-4" />
                   Tạo đề AI chia sẻ ngay
                   <ArrowRight className="h-4 w-4" />
-                </Button>
+                </TrackedAppButton>
                 <Button
                   href="/de-thi"
                   variant="secondary"

@@ -7,10 +7,15 @@ import { Badge } from "@/components/ui/Badge";
 import { extendedFaqs } from "@/lib/content/faq";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
-import { appLink } from "@/lib/site";
+import { buildConversionUrl, trackConversionClick } from "@/lib/conversion";
 
 export default function FaqPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const ctaUrl = buildConversionUrl({
+    path: "/",
+    placement: "faq_cta",
+    campaign: "faq",
+  });
 
   return (
     <div className="bg-background">
@@ -31,10 +36,18 @@ export default function FaqPage() {
             </p>
             <div className="pt-2">
               <Button
-                href={appLink("/")}
+                href={ctaUrl}
                 variant="primary"
                 size="md"
                 className="h-10 rounded-xl border-0 shadow-none"
+                onClick={() =>
+                  trackConversionClick({
+                    placement: "faq_cta",
+                    campaign: "faq",
+                    targetUrl: ctaUrl,
+                    label: "Thử QuizKen ngay",
+                  })
+                }
               >
                 Thử QuizKen ngay
               </Button>
