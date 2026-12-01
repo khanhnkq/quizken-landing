@@ -2,7 +2,7 @@
 title: "QuizKen AI Studio 3.0 & Mindmap Heatmap: Bản Cập Nhật Toàn Diện 2026–2027"
 description: "Khám phá QuizKen AI Studio 3.0: tạo đề đa nguồn, Deep Verify 0 quota, AI Mindmap Mastery Heatmap, AI Co-Editor, đề đổi số liệu, Live 3 phần & BYOK."
 date: 2026-07-12
-updated: 2026-11-29
+updated: 2026-12-01
 slug: quizken-cap-nhat-moi
 category: tin-tuc
 cover: /images/blog/cover_quizken_guide.png
@@ -114,6 +114,18 @@ Ngoài ra, đừng quên kết hợp cùng [Bộ 33+ Công cụ học tập & gi
 * [Sổ tay câu sai AI và lộ trình bù lỗ hổng ôn thi HK1](/blog/so-tay-cau-sai-ai-va-lo-trinh-bu-lo-hong-on-thi-hk1) — Cách biến mọi lỗi sai khi làm bài thành kế hoạch ôn tập cá nhân hóa với Weakness Profiler.
 * [Cách gắn Gemini API Key (BYOK) tạo đề AI không giới hạn](/blog/cach-gan-gemini-api-key-byok-tao-de-ai-khong-gioi-han) — Hướng dẫn từng bước thiết lập khóa Gemini cá nhân an toàn để mở khóa quota AI.
 * [Học nhóm và thách đấu trắc nghiệm 1v1 tăng tốc ôn thi](/blog/hoc-nhom-va-thach-dau-trac-nghiem-1v1-tang-toc-on-thi) — Kinh nghiệm học cặp đôi, đấu trường 1v1 cùng bạn bè và đồng bộ câu sai sau trận đấu.
+
+---
+
+## 8. PRO TRIAL PASS: Nhận 2 tuần – 42 ngày QuizKen Pro miễn phí (Give & Get)
+
+Bên cạnh gói Free (reset lúc **00:00 giờ Việt Nam UTC+7**) và chế độ gắn **Gemini API Key cá nhân (BYOK)**, QuizKen chính thức ra mắt **PRO TRIAL PASS** giúp học sinh, sinh viên và giáo viên mở khóa **QuizKen Pro miễn phí từ 14 đến 42 ngày (2–6 tuần)** mà **không cần thẻ tín dụng** và **không tự động gia hạn**:
+
+* **Give & Get 2 chiều (+14 ngày Pro/lượt):** Khi bạn mời một người bạn tạo tài khoản mới (trong vòng dưới 24 giờ) qua link cá nhân `https://app.quizken.com/?ref=<MÃ_MỜI>`, cả bạn và người được mời đều nhận ngay **+14 ngày QuizKen Pro**.
+* **Cộng dồn tối đa 3 bạn = 42 ngày Pro miễn phí:** Đủ cho trọn một mùa ôn thi cuối kỳ hoặc đợt soạn ngân hàng đề nhiều lớp học; hết hạn hệ thống tự động quay về gói Free và giữ nguyên dữ liệu đã lưu.
+* **Quyền lợi mở khóa toàn diện:** Không giới hạn lượt `quiz`, `file_quiz`, `explanation`, `quick_add`, `check_content`, `mindmap` và `chat`; nâng `web_search` lên **10 lượt/ngày**; lưu **100+ bộ đề**, **100 lịch sử làm bài**, **không giới hạn tài liệu Knowledge Base** (tối đa **10MB/file**), tốc độ xử lý AI ưu tiên và huy hiệu **Pro Supporter**.
+
+👉 Xem chi tiết quyền lợi tại [Trang QuizKen Pro Miễn Phí](/pro-mien-phi) hoặc đọc hướng dẫn từng bước tại [Cách nhận 2 tuần đến 42 ngày QuizKen Pro miễn phí](/blog/cach-nhan-2-tuan-den-42-ngay-quizken-pro-mien-phi).
 
 ---
 

@@ -18,6 +18,7 @@ import {
   Wand2,
   KeyRound,
   Compass,
+  Gift,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -25,7 +26,11 @@ import { TrackedAppButton } from "@/components/ui/TrackedAppButton";
 import { Badge } from "@/components/ui/Badge";
 import { JsonLd } from "@/components/JsonLd";
 import { buildAbsoluteUrl } from "@/lib/site";
-import { buildConversionUrl } from "@/lib/conversion";
+import {
+  buildConversionUrl,
+  buildReferralAppUrl,
+  type ConversionPlacement,
+} from "@/lib/conversion";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -65,6 +70,7 @@ type GuideStep = {
   icon: typeof Sparkles;
   actions: StepAction[];
   ctaText: string;
+  ctaPlacement?: ConversionPlacement;
   ctaCampaign: string;
   ctaLink: string;
   relatedLinks?: RelatedLink[];
@@ -398,6 +404,46 @@ const steps: GuideStep[] = [
       },
     ],
   },
+  {
+    id: "referral-pro",
+    number: "09",
+    badge: "PRO TRIAL PASS • 0Đ",
+    title: "Mời Bạn Học Chung Để Nhận 14–42 Ngày QuizKen Pro Miễn Phí",
+    description:
+      "Chương trình Give & Get 2 chiều: chia sẻ link mời cá nhân để cả bạn và người bạn mới đều nhận ngay +14 ngày QuizKen Pro miễn phí (tối đa 3 bạn = 42 ngày / 6 tuần Pro 0đ, không cần thẻ tín dụng, không tự gia hạn).",
+    icon: Gift,
+    actions: [
+      {
+        title: "Bước 1: Lấy link mời cá nhân (?ref=<CODE>)",
+        content:
+          "Bấm Lấy link mời để mở hộp thoại giới thiệu trong QuizKen và sao chép liên kết dạng https://app.quizken.com/?ref=<CODE>.",
+      },
+      {
+        title: "Bước 2: Bạn mới đăng nhập Google trong 24 giờ",
+        content:
+          "Bạn bè tạo tài khoản mới trong vòng 24 giờ, chưa từng nhận thưởng referral trước đó (không tự mời chính mình) và đăng nhập qua Google.",
+      },
+      {
+        title: "Bước 3: Cộng dồn tới 42 ngày Pro (0đ)",
+        content:
+          "Cả hai nhận ngay +14 ngày Pro (100+ đề, 100 lịch sử, Knowledge Base không giới hạn, 10 web_search/ngày, chat không giới hạn). Hết hạn tự quay về Free.",
+      },
+    ],
+    ctaText: "Lấy link mời nhận Pro",
+    ctaPlacement: "howtouse_referral",
+    ctaCampaign: "pro_42_days",
+    ctaLink: buildReferralAppUrl({ placement: "howtouse_referral" }),
+    relatedLinks: [
+      {
+        label: "Trang chi tiết PRO TRIAL PASS (/pro-mien-phi)",
+        href: "/pro-mien-phi",
+      },
+      {
+        label: "Hướng dẫn nhận 2 tuần đến 42 ngày QuizKen Pro",
+        href: "/blog/cach-nhan-2-tuan-den-42-ngay-quizken-pro-mien-phi",
+      },
+    ],
+  },
 ];
 
 const quickHighlights = [
@@ -502,6 +548,12 @@ const resourceLinks = [
     desc: "Quy trình biến video bài giảng, trang web và ảnh đề cương thành đề thi chuẩn.",
     href: "/blog/tao-de-tu-da-nguon-youtube-web-anh-chup-de-cuong",
     badge: "Đa nguồn + BYOK",
+  },
+  {
+    title: "Nhận 14–42 ngày QuizKen Pro miễn phí (0đ)",
+    desc: "Hướng dẫn mời bạn học Give & Get 2 chiều và so sánh Free, BYOK vs QuizKen Pro.",
+    href: "/blog/cach-nhan-2-tuan-den-42-ngay-quizken-pro-mien-phi",
+    badge: "PRO TRIAL PASS",
   },
 ];
 
@@ -678,7 +730,7 @@ export default function HowToUsePage() {
                     <div className="flex shrink-0">
                       <TrackedAppButton
                         href={step.ctaLink}
-                        placement="howtouse_cta"
+                        placement={step.ctaPlacement || "howtouse_cta"}
                         campaign={step.ctaCampaign}
                         trackingLabel={step.ctaText}
                         variant="secondary"

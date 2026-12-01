@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Link from "next/link";
 import { Sparkles, Brain, Zap, Layout, CheckCircle, Play } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -150,6 +151,15 @@ export function Hero() {
                   <span>{item.text}</span>
                 </div>
               ))}
+            </div>
+
+            <div className="flex justify-center lg:justify-start">
+              <Link
+                href="/pro-mien-phi"
+                className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-primary transition-colors hover:bg-primary/15"
+              >
+                <span>🎁 Mời bạn bè nhận 14–42 ngày Pro miễn phí →</span>
+              </Link>
             </div>
           </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Zap, Sparkles, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -93,6 +94,15 @@ export function FinalCta() {
                   <span>Góc Học Tiếng Anh</span>
                   <ArrowRight className="w-4 h-4" />
                 </Button>
+              </div>
+
+              <div className="pt-0.5">
+                <Link
+                  href="/pro-mien-phi"
+                  className="inline-flex items-center text-xs sm:text-sm font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                >
+                  Hoặc mời bạn học để mở khóa 14–42 ngày QuizKen Pro 0đ →
+                </Link>
               </div>
             </div>
           </div>

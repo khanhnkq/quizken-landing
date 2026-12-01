@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calculator, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Calculator, Sparkles, Ticket, Zap } from "lucide-react";
 import {
   buildConversionUrl,
+  buildReferralAppUrl,
   getContextualAd,
   trackConversionClick,
 } from "@/lib/conversion";
@@ -17,6 +18,7 @@ type BlogCtaProps = {
 export function BlogCta({ category, tags }: BlogCtaProps = {}) {
   const [prompt, setPrompt] = useState("");
   const ad = getContextualAd({ category, tags });
+  const referralUrl = buildReferralAppUrl({ placement: "blog_inline_referral" });
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -119,6 +121,46 @@ export function BlogCta({ category, tags }: BlogCtaProps = {}) {
               </a>
             );
           })}
+        </div>
+
+        <div className="flex flex-col justify-between gap-2.5 border-t border-border/60 pt-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/12 text-primary">
+              <Ticket className="h-3.5 w-3.5" />
+            </span>
+            <span>
+              <strong className="font-semibold text-foreground">
+                PRO TRIAL PASS:
+              </strong>{" "}
+              Mời 1 bạn nhận +14 ngày Pro (tối đa 42 ngày 0đ).
+            </span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              href="/pro-mien-phi"
+              className="text-xs font-semibold text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+            >
+              Xem quyền lợi
+            </Link>
+            <a
+              href={referralUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackConversionClick({
+                  placement: "blog_inline_referral",
+                  campaign: "pro_42_days",
+                  targetUrl: referralUrl,
+                  label: "Lấy link mời",
+                })
+              }
+              className="inline-flex items-center gap-1 rounded-lg bg-primary/12 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
+            >
+              <span>Lấy link mời</span>
+              <ArrowRight className="h-3 w-3" />
+            </a>
+          </div>
         </div>
       </div>
     </aside>

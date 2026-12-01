@@ -42,6 +42,16 @@ export const faqs: Faq[] = [
     answer:
       "Không cần. QuizKen là ứng dụng web chạy trên trình duyệt, hoạt động tốt trên máy tính, điện thoại và máy tính bảng. Bạn chỉ cần một tài khoản để lưu tiến độ.",
   },
+  {
+    question: "Làm sao nhận 2 tuần đến 42 ngày QuizKen Pro miễn phí?",
+    answer:
+      "Bạn lấy link mời cá nhân dạng https://app.quizken.com/?ref=<CODE> trong QuizKen và gửi cho bạn mới. Khi một người bạn đủ điều kiện (tài khoản tạo mới trong vòng 24 giờ, chưa từng nhận thưởng referral, không tự mời chính mình) đăng nhập bằng Google, cả hai nhận ngay +14 ngày (2 tuần) QuizKen Pro. Mỗi người mời được thưởng tối đa 3 bạn = 42 ngày (6 tuần) Pro miễn phí, cộng dồn lên thời hạn hiện có.",
+  },
+  {
+    question: "Tài khoản QuizKen Pro miễn phí qua link mời có tự gia hạn trừ tiền không?",
+    answer:
+      "Không. Chương trình mời bạn nhận QuizKen Pro không yêu cầu thẻ tín dụng và không tự động gia hạn trừ tiền. Khi hết 14–42 ngày trải nghiệm Pro, tài khoản sẽ tự động quay về gói Free mà vẫn giữ nguyên toàn bộ dữ liệu đã tạo.",
+  },
 ];
 
 /** Extended FAQ set for the dedicated /faq page (long-tail SEO). */

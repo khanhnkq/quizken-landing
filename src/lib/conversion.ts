@@ -24,7 +24,14 @@ export type ConversionPlacement =
   | "pseo_detail_cta"
   | "kho_de_cta"
   | "faq_cta"
-  | "howtouse_cta";
+  | "howtouse_cta"
+  | "announcement_bar"
+  | "home_referral_section"
+  | "referral_lp"
+  | "blog_sidebar_referral"
+  | "blog_inline_referral"
+  | "exit_popup_referral"
+  | "howtouse_referral";
 
 export type ContextualAdCreative = {
   id: string;
@@ -315,6 +322,22 @@ export function buildConversionUrl(opts: {
 }
 
 /**
+ * Build a referral-deep-link app URL (?invite=1) with UTM attribution.
+ * Intentionally omits scrollTo=generator so the InviteFriendsDialog opens cleanly.
+ */
+export function buildReferralAppUrl(opts: {
+  placement: ConversionPlacement;
+  campaign?: string;
+}): string {
+  const url = new URL("/", SITE.appUrl);
+  url.searchParams.set("invite", "1");
+  url.searchParams.set("utm_source", "quizken_landing");
+  url.searchParams.set("utm_medium", opts.placement);
+  url.searchParams.set("utm_campaign", opts.campaign || "pro_42_days");
+  return url.toString();
+}
+
+/**
  * Safely fire a GA4 conversion_cta_click event if window.gtag is available.
  */
 export function trackConversionClick(opts: {
@@ -467,4 +490,75 @@ export function dismissMobileBarForSession(): void {
     }
   }
   notifyMobileBarListeners();
+}
+
+const REFERRAL_BAR_DISMISS_KEY = "qk_referral_bar_dismissed_until";
+const REFERRAL_BAR_DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+const referralBarListeners = new Set<() => void>();
+let memoryReferralBarDismissedUntil = 0;
+
+function notifyReferralBarListeners() {
+  for (const listener of referralBarListeners) {
+    listener();
+  }
+}
+
+function subscribeReferralBar(callback: () => void): () => void {
+  referralBarListeners.add(callback);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === REFERRAL_BAR_DISMISS_KEY || event.key === null) {
+      callback();
+    }
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", onStorage);
+  }
+  return () => {
+    referralBarListeners.delete(callback);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", onStorage);
+    }
+  };
+}
+
+function getReferralBarDismissedSnapshot(): boolean {
+  if (typeof window === "undefined") return true;
+  if (memoryReferralBarDismissedUntil > Date.now()) return true;
+  try {
+    const raw = window.localStorage.getItem(REFERRAL_BAR_DISMISS_KEY);
+    if (!raw) return false;
+    const until = Number(raw);
+    return Number.isFinite(until) && until > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Returns true on the server (zero hydration drift) and reflects the 7-day
+ * localStorage dismissal state for the referral announcement bar on the client.
+ */
+export function useIsReferralBarDismissed(): boolean {
+  return React.useSyncExternalStore(
+    subscribeReferralBar,
+    getReferralBarDismissedSnapshot,
+    getServerDismissedSnapshot,
+  );
+}
+
+/**
+ * Persist a 7-day dismissal for the referral announcement bar and notify subscribers.
+ */
+export function dismissReferralBarFor7d(): void {
+  const until = Date.now() + REFERRAL_BAR_DISMISS_TTL_MS;
+  memoryReferralBarDismissedUntil = until;
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(REFERRAL_BAR_DISMISS_KEY, String(until));
+    } catch {
+      // Fall back to in-memory dismissal when storage is unavailable
+    }
+  }
+  notifyReferralBarListeners();
 }

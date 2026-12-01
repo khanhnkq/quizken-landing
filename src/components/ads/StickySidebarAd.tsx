@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Sparkles, Zap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Sparkles, Ticket, Zap } from "lucide-react";
 import {
   buildConversionUrl,
+  buildReferralAppUrl,
   getContextualAd,
   trackConversionClick,
 } from "@/lib/conversion";
@@ -32,6 +34,10 @@ export function StickySidebarAd({
     campaign: ad.campaign,
   });
 
+  const referralUrl = buildReferralAppUrl({
+    placement: "blog_sidebar_referral",
+  });
+
   const handlePromptSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = prompt.trim();
@@ -53,10 +59,11 @@ export function StickySidebarAd({
   };
 
   return (
-    <section
-      aria-label={ad.badge}
-      className="no-print rounded-2xl border border-primary/25 bg-card/90 p-5"
-    >
+    <div className="no-print">
+      <section
+        aria-label={ad.badge}
+        className="rounded-2xl border border-primary/25 bg-card/90 p-5"
+      >
       <span className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
         <Sparkles className="h-3.5 w-3.5 shrink-0" />
         <span>{ad.badge}</span>
@@ -157,5 +164,51 @@ export function StickySidebarAd({
         <ArrowRight className="h-3.5 w-3.5" />
       </a>
     </section>
+
+    <section
+      aria-label="PRO TRIAL PASS"
+      className="mt-4 rounded-2xl border border-primary/25 bg-card/90 p-4"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1 rounded-md bg-primary/12 px-2 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary">
+          <Ticket className="h-3 w-3 shrink-0" />
+          <span>PRO TRIAL PASS</span>
+        </span>
+        <span className="font-heading text-xs font-bold text-foreground">
+          14–42 NGÀY PRO 0Đ
+        </span>
+      </div>
+
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+        Mời 1 bạn mới nhận +14 ngày QuizKen Pro cho cả hai (tối đa 42 ngày, không cần thẻ).
+      </p>
+
+      <div className="mt-3 flex items-center gap-2">
+        <a
+          href={referralUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() =>
+            trackConversionClick({
+              placement: "blog_sidebar_referral",
+              campaign: "pro_42_days",
+              targetUrl: referralUrl,
+              label: "Lấy link mời",
+            })
+          }
+          className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg bg-primary px-3 font-heading text-[11px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          <span>Lấy link mời</span>
+          <ArrowRight className="h-3 w-3" />
+        </a>
+        <Link
+          href="/pro-mien-phi"
+          className="inline-flex h-8 items-center justify-center rounded-lg bg-foreground/[0.06] px-2.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.10]"
+        >
+          Chi tiết
+        </Link>
+      </div>
+    </section>
+  </div>
   );
 }

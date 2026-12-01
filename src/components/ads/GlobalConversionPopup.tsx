@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   BookOpenCheck,
+  Gift,
   GraduationCap,
   Sparkles,
   Target,
@@ -14,6 +16,7 @@ import {
 } from "lucide-react";
 import {
   buildConversionUrl,
+  buildReferralAppUrl,
   dismissPromoPopupFor24h,
   getContextualAd,
   trackConversionClick,
@@ -63,6 +66,7 @@ export function GlobalConversionPopup() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const creative = getContextualAd({ pathname });
+  const referralUrl = buildReferralAppUrl({ placement: "exit_popup_referral" });
 
   useEffect(() => {
     if (dismissed || open) return;
@@ -312,6 +316,50 @@ export function GlobalConversionPopup() {
                 </a>
               );
             })}
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col justify-between gap-2.5 rounded-xl border border-primary/25 bg-primary/[0.06] p-3.5 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-2.5">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
+              <Gift className="h-4 w-4" />
+            </span>
+            <div className="text-xs leading-snug">
+              <p className="font-heading font-bold text-foreground">
+                Nhận 14–42 ngày QuizKen Pro 0đ (không cần thẻ)
+              </p>
+              <p className="text-muted-foreground">
+                Mời 1 bạn học mới đăng nhập Google để cả hai cùng nhận +14 ngày Pro.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              href="/pro-mien-phi"
+              onClick={handleClose}
+              className="rounded-lg bg-foreground/[0.06] px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-foreground/[0.12]"
+            >
+              Chi tiết
+            </Link>
+            <a
+              href={referralUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackConversionClick({
+                  placement: "exit_popup_referral",
+                  campaign: "pro_42_days",
+                  targetUrl: referralUrl,
+                  label: "Lấy link mời",
+                });
+                handleClose();
+              }}
+              className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 font-heading text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              <span>Lấy link mời</span>
+              <ArrowRight className="h-3 w-3" />
+            </a>
           </div>
         </div>
       </div>

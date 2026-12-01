@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { Benefits } from "@/components/home/Benefits";
 import { EnglishHub } from "@/components/home/EnglishHub";
 import { Testimonials } from "@/components/home/Testimonials";
+import { ReferralProSection } from "@/components/home/ReferralProSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { JsonLd } from "@/components/JsonLd";
@@ -165,6 +166,7 @@ export default function HomePage() {
       </section>
 
       <Testimonials />
+      <ReferralProSection />
       <FaqSection />
       <FinalCta />
     </>

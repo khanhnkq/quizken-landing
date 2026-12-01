@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { GoogleAnalytics, MicrosoftClarity } from "@/components/layout/Analytics";
 import { ConversionLayerClient } from "@/components/ads/ConversionLayerClient";
+import { ReferralAnnouncementBar } from "@/components/ads/ReferralAnnouncementBar";
 
 const fredoka = localFont({
   src: "../../public/fonts/vn/DVN-Fredoka-Bold.ttf",
@@ -130,6 +131,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <ReferralAnnouncementBar />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
