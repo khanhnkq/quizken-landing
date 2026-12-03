@@ -19,7 +19,7 @@ export const SITE = {
   defaultOgImage: "/images/og-default.jpg",
   twitter: "@quizken",
   foundingDate: "2024",
-  email: "khanhnguyenkim30825@gmail.com",
+  email: "khanhnkq@quizken.com",
   social: {
     facebook: "https://www.facebook.com/quizkenvn/",
     youtube: "https://youtube.com/quizken",
