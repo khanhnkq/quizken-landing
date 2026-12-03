@@ -37,6 +37,7 @@ const footerNav: { title: string; links: { label: string; href: string; external
       { label: "Hướng dẫn sử dụng", href: "/howtouse" },
       { label: "Bài viết Blog", href: "/blog" },
       { label: "Câu hỏi FAQ", href: "/faq" },
+      { label: "Chính sách bảo mật", href: "/privacy" },
       { label: "Số liệu nền tảng", href: "/stats" },
       { label: "Tính năng nổi bật", href: "/#features" },
       { label: "Cách thức hoạt động", href: "/#how-it-works" },
@@ -174,7 +175,15 @@ export function Footer() {
         {/* Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>Phát triển bởi đội ngũ QuizKen</p>
-          <p>© {year} QuizKen. Tất cả quyền được bảo lưu.</p>
+          <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
+            <Link
+              href="/privacy"
+              className="transition-colors hover:text-foreground"
+            >
+              Chính sách bảo mật
+            </Link>
+            <p>© {year} QuizKen. Tất cả quyền được bảo lưu.</p>
+          </div>
         </div>
       </Container>
     </footer>
