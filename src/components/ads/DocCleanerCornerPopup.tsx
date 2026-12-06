@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, BookOpenText, Sparkles, X } from "lucide-react";
@@ -15,40 +15,24 @@ import {
   recordLandingPromoSlot,
   useIsDocCleanerPopupDismissed,
   useIsGlobalConversionPopupOpen,
+  useIsDesktopViewport,
   useIsPromoPopupDismissed,
   useLandingPromoSlot,
 } from "@/lib/conversionState";
 
 const DOC_CLEANER_CAMPAIGN = "doccleaner_extension";
 
-function subscribeViewport(callback: () => void): () => void {
-  if (typeof window === "undefined") return () => {};
-  window.addEventListener("resize", callback);
-  return () => window.removeEventListener("resize", callback);
-}
-
-function getDesktopViewportSnapshot(): boolean {
-  return typeof window !== "undefined" && window.innerWidth >= 1024;
-}
-
-function getServerViewportSnapshot(): boolean {
-  return false;
-}
-
 export function DocCleanerCornerPopup() {
   const pathname = usePathname() || "/";
   const dismissed = useIsDocCleanerPopupDismissed();
   const globalDismissed = useIsPromoPopupDismissed();
   const globalOpen = useIsGlobalConversionPopupOpen();
-  const slot = useLandingPromoSlot(pathname, globalDismissed, dismissed);
-  const isDesktop = useSyncExternalStore(
-    subscribeViewport,
-    getDesktopViewportSnapshot,
-    getServerViewportSnapshot,
-  );
+  const isDesktop = useIsDesktopViewport();
+  const slot = useLandingPromoSlot(pathname, isDesktop, globalDismissed, dismissed);
   const [visible, setVisible] = useState(false);
   const priorityPath = isDocCleanerPriorityPath(pathname);
   const suppressedPath = isDocCleanerSuppressedPath(pathname);
+  const isMeoPage = pathname === "/meo" || pathname.startsWith("/meo/");
 
   useEffect(() => {
     if (!isDesktop || dismissed || globalOpen || suppressedPath || slot !== "doccleaner") {
@@ -153,12 +137,15 @@ export function DocCleanerCornerPopup() {
           Thêm vào Chrome
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>
-        <Link
-          href="/meo"
-          className="inline-flex h-10 shrink-0 items-center rounded-xl px-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none"
-        >
-          Xem thêm mẹo
-        </Link>
+        {!isMeoPage ? (
+          <Link
+            href="/meo"
+            onClick={() => setVisible(false)}
+            className="inline-flex h-10 shrink-0 items-center rounded-xl px-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none"
+          >
+            Xem thêm mẹo
+          </Link>
+        ) : null}
       </div>
     </aside>
   );

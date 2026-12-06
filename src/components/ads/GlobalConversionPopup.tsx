@@ -23,6 +23,7 @@ import {
   recordLandingPromoSlot,
   setGlobalConversionPopupOpen,
   trackConversionClick,
+  useIsDesktopViewport,
   useIsDocCleanerPopupDismissed,
   useIsPromoPopupDismissed,
   useLandingPromoSlot,
@@ -67,8 +68,10 @@ export function GlobalConversionPopup() {
   const pathname = usePathname() || "/";
   const dismissed = useIsPromoPopupDismissed();
   const docCleanerDismissed = useIsDocCleanerPopupDismissed();
+  const isDesktop = useIsDesktopViewport();
   const promoSlot = useLandingPromoSlot(
     pathname,
+    isDesktop,
     dismissed,
     docCleanerDismissed,
   );
@@ -88,7 +91,8 @@ export function GlobalConversionPopup() {
     const triggerPopup = () => {
       if (triggered) return;
       if (
-        getLandingPromoSlot(pathname, dismissed, docCleanerDismissed) !== "global"
+        getLandingPromoSlot(pathname, isDesktop, dismissed, docCleanerDismissed) !==
+        "global"
       ) {
         return;
       }
@@ -104,10 +108,10 @@ export function GlobalConversionPopup() {
       return scrollTop / maxScroll;
     };
 
-    const isDesktop = () => window.innerWidth >= 1024;
+    const isDesktopViewport = () => window.innerWidth >= 1024;
 
     const onMouseLeave = (event: MouseEvent) => {
-      if (!isDesktop()) return;
+      if (!isDesktopViewport()) return;
       if (event.clientY <= 12 && Date.now() - mountedAt >= 12_000) {
         triggerPopup();
       }
@@ -116,7 +120,7 @@ export function GlobalConversionPopup() {
     const onScroll = () => {
       const elapsed = Date.now() - mountedAt;
       const depth = getScrollDepth();
-      if (isDesktop()) {
+      if (isDesktopViewport()) {
         if (elapsed >= 20_000 && depth >= 0.7) {
           triggerPopup();
         }
@@ -126,13 +130,13 @@ export function GlobalConversionPopup() {
     };
 
     const desktopTimer = window.setTimeout(() => {
-      if (isDesktop() && getScrollDepth() >= 0.7) {
+      if (isDesktopViewport() && getScrollDepth() >= 0.7) {
         triggerPopup();
       }
     }, 20_100);
 
     const mobileTimer = window.setTimeout(() => {
-      if (!isDesktop() && getScrollDepth() >= 0.65) {
+      if (!isDesktopViewport() && getScrollDepth() >= 0.65) {
         triggerPopup();
       }
     }, 18_100);
@@ -146,7 +150,7 @@ export function GlobalConversionPopup() {
       document.documentElement.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [dismissed, docCleanerDismissed, open, pathname, promoSlot]);
+  }, [dismissed, docCleanerDismissed, isDesktop, open, pathname, promoSlot]);
 
   useEffect(() => {
     setGlobalConversionPopupOpen(open);

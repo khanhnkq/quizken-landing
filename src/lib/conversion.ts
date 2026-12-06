@@ -10,12 +10,14 @@ export {
   recordLandingPromoSlot,
   selectLandingPromoSlot,
   setGlobalConversionPopupOpen,
+  useIsDesktopViewport,
   useIsDocCleanerPopupDismissed,
   useIsGlobalConversionPopupOpen,
   useIsMobileBarDismissed,
   useIsPromoPopupDismissed,
   useIsReferralBarDismissed,
   useLandingPromoSlot,
+  type LandingPromoSlot,
 } from "@/lib/conversionState";
 
 export const DOCCLEANER_CHROME_STORE_URL =

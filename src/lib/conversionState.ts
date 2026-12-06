@@ -1,4 +1,15 @@
 import * as React from "react";
+import {
+  selectLandingPromoSlot,
+  type LandingPromoSlot,
+} from "./landingPromoSlot";
+
+export {
+  isDocCleanerPriorityPath,
+  isDocCleanerSuppressedPath,
+  selectLandingPromoSlot,
+  type LandingPromoSlot,
+} from "./landingPromoSlot";
 
 const PROMO_DISMISS_KEY = "qk_promo_dismissed_until";
 const PROMO_DISMISS_TTL_MS = 24 * 60 * 60 * 1000;
@@ -7,8 +18,6 @@ const REFERRAL_BAR_DISMISS_KEY = "qk_referral_bar_dismissed_until";
 const REFERRAL_BAR_DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const DOCCLEANER_DISMISS_KEY = "qk_doccleaner_popup_dismissed_until";
 const LANDING_PROMO_SLOT_KEY = "qk_landing_promo_last_slot";
-
-export type LandingPromoSlot = "global" | "doccleaner";
 
 const promoListeners = new Set<() => void>();
 const mobileBarListeners = new Set<() => void>();
@@ -184,43 +193,6 @@ export function dismissDocCleanerPopupFor24h(): void {
   notify(docCleanerListeners);
 }
 
-export function isDocCleanerPriorityPath(pathname: string): boolean {
-  const path = pathname.toLowerCase();
-  if (path === "/meo" || path.startsWith("/meo/")) return true;
-  if (path === "/cong-cu" || path.startsWith("/cong-cu/")) return true;
-  return path.startsWith("/blog/") &&
-    /(studocu|scribd|doccleaner|pdf|tai-lieu|extension|word|docx)/i.test(path);
-}
-
-export function isDocCleanerSuppressedPath(pathname: string): boolean {
-  const path = pathname.toLowerCase();
-  return ["/privacy", "/chinh-sach-bao-mat"].some(
-    (route) => path === route || path.startsWith(`${route}/`),
-  );
-}
-
-export function selectLandingPromoSlot({
-  pathname,
-  globalDismissed,
-  docCleanerDismissed,
-  lastSlot,
-}: {
-  pathname: string;
-  globalDismissed: boolean;
-  docCleanerDismissed: boolean;
-  lastSlot: LandingPromoSlot | null;
-}): LandingPromoSlot | null {
-  if (isDocCleanerSuppressedPath(pathname)) {
-    return globalDismissed ? null : "global";
-  }
-  if (isDocCleanerPriorityPath(pathname)) {
-    return docCleanerDismissed ? null : "doccleaner";
-  }
-  if (globalDismissed) return docCleanerDismissed ? null : "doccleaner";
-  if (docCleanerDismissed) return "global";
-  return lastSlot === "global" ? "doccleaner" : "global";
-}
-
 export function readLastLandingPromoSlot(): LandingPromoSlot | null {
   if (typeof window === "undefined") return null;
   try {
@@ -237,12 +209,14 @@ export function readLastLandingPromoSlot(): LandingPromoSlot | null {
 
 export function getLandingPromoSlot(
   pathname: string,
+  isDesktop: boolean,
   globalDismissed: boolean,
   docCleanerDismissed: boolean,
 ): LandingPromoSlot | null {
   if (activeVisitPromoSlot) return null;
   return selectLandingPromoSlot({
     pathname,
+    isDesktop,
     globalDismissed,
     docCleanerDismissed,
     lastSlot: readLastLandingPromoSlot(),
@@ -267,13 +241,37 @@ function subscribeLandingPromo(callback: () => void) {
 
 export function useLandingPromoSlot(
   pathname: string,
+  isDesktop: boolean,
   globalDismissed: boolean,
   docCleanerDismissed: boolean,
 ): LandingPromoSlot | null {
   return React.useSyncExternalStore(
     subscribeLandingPromo,
-    () => getLandingPromoSlot(pathname, globalDismissed, docCleanerDismissed),
+    () => getLandingPromoSlot(
+      pathname,
+      isDesktop,
+      globalDismissed,
+      docCleanerDismissed,
+    ),
     () => null,
+  );
+}
+
+function subscribeDesktopViewport(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("resize", callback);
+  return () => window.removeEventListener("resize", callback);
+}
+
+function getDesktopViewportSnapshot(): boolean {
+  return typeof window !== "undefined" && window.innerWidth >= 1024;
+}
+
+export function useIsDesktopViewport(): boolean {
+  return React.useSyncExternalStore(
+    subscribeDesktopViewport,
+    getDesktopViewportSnapshot,
+    () => false,
   );
 }
 
