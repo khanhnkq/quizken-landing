@@ -13,10 +13,17 @@ const MobileFloatingCta = dynamic(
   { ssr: false },
 );
 
+const DocCleanerCornerPopup = dynamic(
+  () =>
+    import("./DocCleanerCornerPopup").then((mod) => mod.DocCleanerCornerPopup),
+  { ssr: false },
+);
+
 export function ConversionLayerClient() {
   return (
     <>
       <GlobalConversionPopup />
+      <DocCleanerCornerPopup />
       <MobileFloatingCta />
     </>
   );

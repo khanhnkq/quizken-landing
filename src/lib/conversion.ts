@@ -1,5 +1,25 @@
-import * as React from "react";
 import { SITE } from "@/lib/site";
+export {
+  dismissDocCleanerPopupFor24h,
+  dismissMobileBarForSession,
+  dismissPromoPopupFor24h,
+  dismissReferralBarFor7d,
+  getLandingPromoSlot,
+  isDocCleanerPriorityPath,
+  isDocCleanerSuppressedPath,
+  recordLandingPromoSlot,
+  selectLandingPromoSlot,
+  setGlobalConversionPopupOpen,
+  useIsDocCleanerPopupDismissed,
+  useIsGlobalConversionPopupOpen,
+  useIsMobileBarDismissed,
+  useIsPromoPopupDismissed,
+  useIsReferralBarDismissed,
+  useLandingPromoSlot,
+} from "@/lib/conversionState";
+
+export const DOCCLEANER_CHROME_STORE_URL =
+  "https://chromewebstore.google.com/detail/doccleaner-better-studocu/fnhdoegoihnkgggnaiemommemdejhbkb?hl=vi";
 
 declare global {
   interface Window {
@@ -31,7 +51,8 @@ export type ConversionPlacement =
   | "blog_sidebar_referral"
   | "blog_inline_referral"
   | "exit_popup_referral"
-  | "howtouse_referral";
+  | "howtouse_referral"
+  | "doccleaner_corner_popup";
 
 export type ContextualAdCreative = {
   id: string;
@@ -357,208 +378,4 @@ export function trackConversionClick(opts: {
   } catch {
     // Ignore analytics errors
   }
-}
-
-// ---------------------------------------------------------------------------
-// React 19 useSyncExternalStore frequency-cap stores (SSR-safe, 0 hydration drift)
-// ---------------------------------------------------------------------------
-
-const PROMO_DISMISS_KEY = "qk_promo_dismissed_until";
-const PROMO_DISMISS_TTL_MS = 24 * 60 * 60 * 1000;
-const MOBILE_BAR_DISMISS_KEY = "qk_mobile_bar_dismissed";
-
-const promoListeners = new Set<() => void>();
-const mobileBarListeners = new Set<() => void>();
-
-let memoryPromoDismissedUntil = 0;
-let memoryMobileBarDismissed = false;
-
-function notifyPromoListeners() {
-  for (const listener of promoListeners) {
-    listener();
-  }
-}
-
-function notifyMobileBarListeners() {
-  for (const listener of mobileBarListeners) {
-    listener();
-  }
-}
-
-function subscribePromo(callback: () => void): () => void {
-  promoListeners.add(callback);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === PROMO_DISMISS_KEY || event.key === null) {
-      callback();
-    }
-  };
-  if (typeof window !== "undefined") {
-    window.addEventListener("storage", onStorage);
-  }
-  return () => {
-    promoListeners.delete(callback);
-    if (typeof window !== "undefined") {
-      window.removeEventListener("storage", onStorage);
-    }
-  };
-}
-
-function getPromoDismissedSnapshot(): boolean {
-  if (typeof window === "undefined") return true;
-  if (memoryPromoDismissedUntil > Date.now()) return true;
-  try {
-    const raw = window.localStorage.getItem(PROMO_DISMISS_KEY);
-    if (!raw) return false;
-    const until = Number(raw);
-    return Number.isFinite(until) && until > Date.now();
-  } catch {
-    return false;
-  }
-}
-
-function getServerDismissedSnapshot(): boolean {
-  return true;
-}
-
-/**
- * Returns true on the server (so SSR never renders popups) and reflects
- * the 24-hour localStorage dismissal state on the client.
- */
-export function useIsPromoPopupDismissed(): boolean {
-  return React.useSyncExternalStore(
-    subscribePromo,
-    getPromoDismissedSnapshot,
-    getServerDismissedSnapshot,
-  );
-}
-
-/**
- * Persist a 24-hour dismissal for the global conversion popup and notify subscribers.
- */
-export function dismissPromoPopupFor24h(): void {
-  const until = Date.now() + PROMO_DISMISS_TTL_MS;
-  memoryPromoDismissedUntil = until;
-  if (typeof window !== "undefined") {
-    try {
-      window.localStorage.setItem(PROMO_DISMISS_KEY, String(until));
-    } catch {
-      // Fall back to in-memory dismissal when storage is unavailable
-    }
-  }
-  notifyPromoListeners();
-}
-
-function subscribeMobileBar(callback: () => void): () => void {
-  mobileBarListeners.add(callback);
-  return () => {
-    mobileBarListeners.delete(callback);
-  };
-}
-
-function getMobileBarDismissedSnapshot(): boolean {
-  if (typeof window === "undefined") return true;
-  if (memoryMobileBarDismissed) return true;
-  try {
-    return window.sessionStorage.getItem(MOBILE_BAR_DISMISS_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Returns true on the server and reflects the current sessionStorage dismissal
- * state for the mobile floating bar on the client.
- */
-export function useIsMobileBarDismissed(): boolean {
-  return React.useSyncExternalStore(
-    subscribeMobileBar,
-    getMobileBarDismissedSnapshot,
-    getServerDismissedSnapshot,
-  );
-}
-
-/**
- * Dismiss the mobile floating CTA bar for the current browser session.
- */
-export function dismissMobileBarForSession(): void {
-  memoryMobileBarDismissed = true;
-  if (typeof window !== "undefined") {
-    try {
-      window.sessionStorage.setItem(MOBILE_BAR_DISMISS_KEY, "1");
-    } catch {
-      // Fall back to in-memory dismissal when storage is unavailable
-    }
-  }
-  notifyMobileBarListeners();
-}
-
-const REFERRAL_BAR_DISMISS_KEY = "qk_referral_bar_dismissed_until";
-const REFERRAL_BAR_DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-
-const referralBarListeners = new Set<() => void>();
-let memoryReferralBarDismissedUntil = 0;
-
-function notifyReferralBarListeners() {
-  for (const listener of referralBarListeners) {
-    listener();
-  }
-}
-
-function subscribeReferralBar(callback: () => void): () => void {
-  referralBarListeners.add(callback);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === REFERRAL_BAR_DISMISS_KEY || event.key === null) {
-      callback();
-    }
-  };
-  if (typeof window !== "undefined") {
-    window.addEventListener("storage", onStorage);
-  }
-  return () => {
-    referralBarListeners.delete(callback);
-    if (typeof window !== "undefined") {
-      window.removeEventListener("storage", onStorage);
-    }
-  };
-}
-
-function getReferralBarDismissedSnapshot(): boolean {
-  if (typeof window === "undefined") return true;
-  if (memoryReferralBarDismissedUntil > Date.now()) return true;
-  try {
-    const raw = window.localStorage.getItem(REFERRAL_BAR_DISMISS_KEY);
-    if (!raw) return false;
-    const until = Number(raw);
-    return Number.isFinite(until) && until > Date.now();
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Returns true on the server (zero hydration drift) and reflects the 7-day
- * localStorage dismissal state for the referral announcement bar on the client.
- */
-export function useIsReferralBarDismissed(): boolean {
-  return React.useSyncExternalStore(
-    subscribeReferralBar,
-    getReferralBarDismissedSnapshot,
-    getServerDismissedSnapshot,
-  );
-}
-
-/**
- * Persist a 7-day dismissal for the referral announcement bar and notify subscribers.
- */
-export function dismissReferralBarFor7d(): void {
-  const until = Date.now() + REFERRAL_BAR_DISMISS_TTL_MS;
-  memoryReferralBarDismissedUntil = until;
-  if (typeof window !== "undefined") {
-    try {
-      window.localStorage.setItem(REFERRAL_BAR_DISMISS_KEY, String(until));
-    } catch {
-      // Fall back to in-memory dismissal when storage is unavailable
-    }
-  }
-  notifyReferralBarListeners();
 }

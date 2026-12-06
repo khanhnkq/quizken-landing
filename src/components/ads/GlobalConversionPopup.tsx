@@ -19,8 +19,13 @@ import {
   buildReferralAppUrl,
   dismissPromoPopupFor24h,
   getContextualAd,
+  getLandingPromoSlot,
+  recordLandingPromoSlot,
+  setGlobalConversionPopupOpen,
   trackConversionClick,
+  useIsDocCleanerPopupDismissed,
   useIsPromoPopupDismissed,
+  useLandingPromoSlot,
 } from "@/lib/conversion";
 
 const QUICK_ROLE_CARDS = [
@@ -61,6 +66,12 @@ const QUICK_ROLE_CARDS = [
 export function GlobalConversionPopup() {
   const pathname = usePathname() || "/";
   const dismissed = useIsPromoPopupDismissed();
+  const docCleanerDismissed = useIsDocCleanerPopupDismissed();
+  const promoSlot = useLandingPromoSlot(
+    pathname,
+    dismissed,
+    docCleanerDismissed,
+  );
   const [open, setOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -69,13 +80,18 @@ export function GlobalConversionPopup() {
   const referralUrl = buildReferralAppUrl({ placement: "exit_popup_referral" });
 
   useEffect(() => {
-    if (dismissed || open) return;
+    if (dismissed || open || promoSlot !== "global") return;
 
     const mountedAt = Date.now();
     let triggered = false;
 
     const triggerPopup = () => {
       if (triggered) return;
+      if (
+        getLandingPromoSlot(pathname, dismissed, docCleanerDismissed) !== "global"
+      ) {
+        return;
+      }
       triggered = true;
       setOpen(true);
     };
@@ -130,7 +146,13 @@ export function GlobalConversionPopup() {
       document.documentElement.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [dismissed, open, pathname]);
+  }, [dismissed, docCleanerDismissed, open, pathname, promoSlot]);
+
+  useEffect(() => {
+    setGlobalConversionPopupOpen(open);
+    if (open) recordLandingPromoSlot("global");
+    return () => setGlobalConversionPopupOpen(false);
+  }, [open]);
 
   useEffect(() => {
     if (!open || dismissed) return;
