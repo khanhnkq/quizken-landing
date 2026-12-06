@@ -498,7 +498,7 @@ const freeQuotaRows = [
   {
     feature: "AI Prompt Enhancer (prompt_enhance)",
     freeLimit: "10 lượt / ngày",
-    withByok: "Không giới hạn (Pro & BYOK)",
+    withByok: "Không giới hạn",
   },
   {
     feature: "Tạo đề từ PDF / 4 ảnh / tài liệu (file_quiz)",
@@ -838,7 +838,7 @@ export default function HowToUsePage() {
                       <th className="py-3 pr-4 font-semibold">Tính năng</th>
                       <th className="py-3 pr-4 font-semibold">Gói Free</th>
                       <th className="py-3 font-semibold">
-                        Gói Pro / Gemini Key cá nhân (BYOK)
+                        Khi dùng Gemini Key cá nhân (BYOK)
                       </th>
                     </tr>
                   </thead>
@@ -859,6 +859,19 @@ export default function HowToUsePage() {
                   </tbody>
                 </table>
               </div>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Gói Pro (hoặc{" "}
+                <Link
+                  href="/pro-mien-phi"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Pro Trial Pass miễn phí 14–42 ngày
+                </Link>
+                ) mở khóa không giới hạn cả 7 tác vụ AI (quiz, file_quiz,
+                explanation, quick_add, check_content, mindmap và
+                prompt_enhance), cùng chat không giới hạn, 10 web_search/ngày,
+                100+ bộ đề và Knowledge Base không giới hạn.
+              </p>
             </div>
 
             <div className="rounded-2xl border border-border/70 bg-card/85 p-6 shadow-none backdrop-blur-none sm:p-8">

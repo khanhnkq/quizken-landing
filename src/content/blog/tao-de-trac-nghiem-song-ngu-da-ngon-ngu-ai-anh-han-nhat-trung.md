@@ -52,7 +52,7 @@ Hãy dùng tên kỳ thi làm bối cảnh, nhưng đừng chỉ nhập tên k�
 - **IELTS/TOEIC:** “Create 8 B2 reading questions about workplace communication. Include main idea, detail and synonym-in-context questions; provide concise answer explanations.”
 - **SAT:** “Create 6 English reading questions for SAT practice from the passage I provide; focus on evidence-based inference and vocabulary in context.”
 - **TOPIK:** “한국어 TOPIK II 어휘 문맥 문제 8개를 만들고, 각 정답에 짧은 설명을 추가하세요.” Nếu đang học TOPIK, đối chiếu mức từ vựng với tài liệu luyện thi của bạn.
-- **JLPT N5–N1:** “JLPT N3 수준의 문법 문제를 8개 만들고, 짧은 대화 문맥에서 가장 자연스러운 표현을 고르게 하세요.” Thay N3 bằng cấp độ cần luyện.
+- **JLPT N5–N1:** “JLPT N3レベルの文法問題を8問作成し、短い会話の文脈で最も自然な表現を選ばせてください。各問に簡潔な解説も付けてください。” Thay N3 bằng cấp độ cần luyện.
 - **HSK 3.0:** “请围绕日常生活主题创建八道适合目标等级的词汇选择题，并为每个答案提供简短说明。” Ghi rõ cấp mục tiêu và kiểm tra từ vựng theo tài liệu hiện hành.
 
 Ở các ví dụ tiếng Hàn, Nhật và Trung, ký tự bản địa giúp cơ chế nhận diện ngôn ngữ xác định dễ hơn. Nếu muốn câu lệnh giải thích bằng tiếng Việt nhưng câu hỏi bằng tiếng Nhật, hãy nêu rõ đầu ra gồm phần nào ở mỗi ngôn ngữ, rồi rà lại kết quả trước khi dùng.

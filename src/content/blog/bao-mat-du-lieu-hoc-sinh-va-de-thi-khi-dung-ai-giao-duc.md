@@ -26,7 +26,7 @@ QuizKen cập nhật trang bảo mật song ngữ, luồng xác nhận đồng �
 
 ## QuizKen do ai vận hành?
 
-QuizKen do **nhà phát triển cá nhân** vận hành, không phải công ty; liên hệ quyền riêng tư tại **khanhnkq@quizken.com**. Không suy diễn tên doanh nghiệp, mã số thuế hoặc địa chỉ trụ sở từ thương hiệu. Trang chính sách công khai kênh nhận yêu cầu dữ liệu cá nhân.
+QuizKen do **nhà phát triển cá nhân** trực tiếp xây dựng và vận hành (không phải pháp nhân doanh nghiệp); mọi yêu cầu liên quan đến quyền riêng tư và dữ liệu cá nhân được tiếp nhận qua email **khanhnkq@quizken.com**.
 
 Nội dung, tài liệu hoặc hình ảnh bạn gửi tới tính năng AI có thể được chuyển tới Google Gemini API để tạo kết quả. Việc xử lý tiếp theo tuân theo chính sách của nhà cung cấp; không gửi dữ liệu nhạy cảm nếu không cần.
 

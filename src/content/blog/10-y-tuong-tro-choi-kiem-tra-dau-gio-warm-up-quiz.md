@@ -64,6 +64,8 @@ Khởi động tiết học bằng một trò chơi tương tác ngắn không c
 | **Số học sinh tham gia** | 1 - 2 học sinh | Cả lớp (tốn thời gian chấm) | 100% cả lớp cùng tham gia |
 | **Thời gian chấm điểm** | Tức thì (cho 1 người) | Mất 1-2 ngày | Tự động chấm tức thì 0 giây |
 
+👉 [Tạo bộ câu hỏi rồi mở Live Game cho lớp](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz) để biến một trong 10 ý tưởng thành hoạt động tương tác. Đọc tiếp [15 prompt tạo mini-game bằng AI](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai) hoặc [hướng dẫn tổ chức Live Arena 60+ FPS](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps).
+
 ---
 
 ## 🙋 Câu hỏi thường gặp (FAQs)
@@ -73,5 +75,3 @@ Bạn có thể chia lớp thành các nhóm 4-5 em dùng chung 1 thiết bị, 
 
 ### Tôi có thể tìm các bộ đề Warm-up Quiz sẵn có ở đâu?
 Thư viện QuizKen cung cấp hàng ngàn bộ quiz khởi động sẵn có cho các môn Toán, Tiếng Anh, Lý, Hóa, Sinh, Sử, Địa từ lớp 1 đến lớp 12.
-
-👉 [Tạo bộ câu hỏi rồi mở Live Game cho lớp](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz) để biến một trong 10 ý tưởng thành hoạt động tương tác. Đọc tiếp [15 prompt tạo mini-game bằng AI](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai) hoặc [hướng dẫn tổ chức Live Arena 60+ FPS](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps).
