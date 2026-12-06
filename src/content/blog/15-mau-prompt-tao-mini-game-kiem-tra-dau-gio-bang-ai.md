@@ -70,7 +70,7 @@ Các mẫu trên là điểm xuất phát. Để tạo bộ 5–10 câu cho ph�
 
 Nếu ý tưởng còn ngắn, ví dụ “quiz sinh học hô hấp”, dùng **AI Prompt Enhancer 1-Click** để bổ sung ngữ cảnh và nhận các phương án câu lệnh. Prompt Enhancer có quota riêng; Free có 10 lượt mỗi ngày, reset 00:00 UTC+7, còn Pro và BYOK không giới hạn tác vụ này. Khi tạo xong, đọc câu hỏi và đáp án trước khi đưa cả lớp vào phòng.
 
-Sau đó mở Live Game, chiếu PIN hoặc QR và cho học sinh tham gia không cần tài khoản. Giáo viên có thể bật/tắt âm thanh bằng một chạm; nếu muốn đối đầu nhanh, dùng chế độ thách đấu 1v1 phù hợp với luật chơi của lớp. Hướng dẫn chi tiết nằm ở bài [tổ chức quiz game lớp học không cần đăng nhập](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps).
+Sau đó mở Live Game, chiếu PIN hoặc QR và cho học sinh tham gia không cần tài khoản. Nút bật/tắt SFX một chạm được đồng bộ giữa Navbar và màn Live Match; giao diện tối ưu hướng tới 60+ FPS trên thiết bị phổ thông. Nếu muốn đối đầu nhanh, dùng chế độ thách đấu 1v1 phù hợp với luật chơi của lớp. Hướng dẫn chi tiết nằm ở bài [tổ chức quiz game lớp học không cần đăng nhập](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps).
 
 | Mục tiêu hoạt động | Cách dùng prompt | Nhịp phù hợp |
 | --- | --- | --- |

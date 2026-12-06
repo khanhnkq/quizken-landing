@@ -90,7 +90,7 @@ Với Triết học, Kinh tế vi mô hay kỹ năng học tập, dùng tình hu
 
 Thay lớp, phạm vi, dạng câu hỏi và lỗi cần kiểm tra; xem lại câu hỏi, đáp án và giải thích trước khi giao.
 
-Prompt Coach nhận diện nhóm môn và gợi ý ý còn thiếu bằng Booster Chips. Trong **Ghép yêu cầu (Prompt Builder)**, chọn preset THPT QG, Kiểm tra 15 phút, Đại học hoặc IELTS/TOEIC rồi sửa bản xem trước. Xem [công thức prompt bốn phần](/blog/cach-viet-prompt-tao-de-trac-nghiem-ai-chuan-y-quizken) và [AI Prompt Enhancer](/blog/ai-prompt-enhancer-toi-uu-cau-lenh-tao-de-thi-1-click).
+Prompt Coach gợi ý phần còn thiếu. Với đề ba phần GDPT 2018, nêu số câu Nhiều lựa chọn, Đúng/Sai 4 ý và Trả lời ngắn. **Ghép yêu cầu (Prompt Builder)** có preset THPT QG, Kiểm tra 15 phút, Đại học, IELTS/TOEIC và bản xem trước. Xem [công thức prompt bốn phần](/blog/cach-viet-prompt-tao-de-trac-nghiem-ai-chuan-y-quizken) và [AI Prompt Enhancer](/blog/ai-prompt-enhancer-toi-uu-cau-lenh-tao-de-thi-1-click).
 
 ```mermaid
 flowchart TD

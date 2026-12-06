@@ -15,6 +15,27 @@
 - **Chấm điểm tự động & Giải thích chi tiết:** Phân tích từng đáp án, lưu sổ tay câu sai và xuất đề thi định dạng PDF / Word A4 sẵn sàng in ấn.
 - **English Hub & Đấu trường Multiplayer:** Lộ trình học tiếng Anh theo khung CEFR/TOEIC, flashcard lặp lại ngắt quãng (Spaced Repetition) và phòng thi đấu trắc nghiệm thời gian thực.
 
+## Nâng cấp QuizKen tháng 12/2026 (29/11–06/12)
+
+- **Prompt Coach:** Gợi ý prompt theo 4 phần: chủ đề cụ thể, trình độ/mục tiêu, phạm vi chương/bài và dạng câu hỏi/bẫy; đánh giá độ rõ, bổ sung Booster Chips và có Prompt Builder với nút “Ghép yêu cầu”.
+- **AI Prompt Enhancer:** Tối ưu câu lệnh một chạm; Free có 10 lượt `prompt_enhance` mỗi ngày, reset 00:00 UTC+7; Pro và BYOK không giới hạn. Hỗ trợ `auto`, `vi`, `en`, `ko`, `ja`, `zh`.
+- **Guest Attempt Handoff:** Làm đề công khai không cần đăng nhập trước; sau khi chấm có thể bàn giao bài làm vào tài khoản. Sidebar Resume Quiz giúp tiếp tục bài còn dở.
+- **Live Arena:** Nút tắt/bật SFX một chạm đồng bộ giữa Navbar và màn đấu; giao diện được tối ưu hướng tới 60+ FPS trên thiết bị phổ thông.
+- **Quyền riêng tư:** [Chính sách bảo mật QuizKen](https://www.quizken.com/privacy) mô tả việc xử lý dữ liệu AI và khóa API cá nhân.
+
+### 10 hướng dẫn SEO/GEO mới
+
+1. [Cách viết prompt tạo đề trắc nghiệm AI chuẩn ý QuizKen](https://www.quizken.com/blog/cach-viet-prompt-tao-de-trac-nghiem-ai-chuan-y-quizken)
+2. [AI Prompt Enhancer tối ưu câu lệnh tạo đề thi một chạm](https://www.quizken.com/blog/ai-prompt-enhancer-toi-uu-cau-lenh-tao-de-thi-1-click)
+3. [Bộ mẫu prompt tạo đề trắc nghiệm AI cho 5 nhóm môn](https://www.quizken.com/blog/bo-mau-prompt-tao-de-trac-nghiem-ai-5-nhom-mon-2027)
+4. [Tổ chức quiz game lớp học không cần đăng nhập, mượt 60 FPS](https://www.quizken.com/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps)
+5. [15 mẫu prompt tạo mini-game kiểm tra đầu giờ bằng AI](https://www.quizken.com/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai)
+6. [Prompt tạo đề tiếng Anh CEFR đọc hiểu bằng AI](https://www.quizken.com/blog/cach-viet-prompt-tao-de-tieng-anh-cefr-doc-hieu-bang-ai)
+7. [Tạo đề trắc nghiệm song ngữ đa ngôn ngữ bằng AI](https://www.quizken.com/blog/tao-de-trac-nghiem-song-ngu-da-ngon-ngu-ai-anh-han-nhat-trung)
+8. [Làm đề thi thử THPT online không cần đăng nhập, tự lưu điểm](https://www.quizken.com/blog/lam-de-thi-thu-thpt-online-khong-can-dang-nhap-tu-luu-diem)
+9. [Xử lý PDF giáo trình dài để tạo đề và mindmap AI](https://www.quizken.com/blog/xu-ly-pdf-giao-trinh-dai-tao-de-trac-nghiem-va-mindmap-ai)
+10. [Bảo mật dữ liệu học sinh khi dùng AI giáo dục](https://www.quizken.com/blog/bao-mat-du-lieu-hoc-sinh-va-de-thi-khi-dung-ai-giao-duc)
+
 ## Trung tâm Đề thi chuẩn 2026–2027 (`www.quizken.com/de-thi`)
 
 - [Tổng hợp Đề thi QuizKen](https://www.quizken.com/de-thi): Điểm truy cập trung tâm cho toàn bộ hệ thống đề thi thử tương tác và đáp án chi tiết.

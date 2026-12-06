@@ -2,6 +2,7 @@
 title: "10 Ý Tưởng Trò Chơi Kiểm Tra Đầu Giờ (Warm-up Quiz) Giúp Lớp Học Sôi Nổi"
 description: "Tổng hợp 10 ý tưởng trò chơi kiểm tra kiến thức đầu giờ thú vị, giúp giáo viên khởi động tiết học hào hứng và nâng cao tinh thần học tập của học sinh."
 date: 2026-07-19
+updated: 2026-12-06
 slug: 10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz
 category: huong-dan
 cover: /images/blog/seo_10_y_tuong_warm_up_quiz.png
@@ -15,6 +16,8 @@ author: QuizKen Team
 ---
 
 > **Tóm tắt nhanh (TL;DR):** 5-10 phút đầu tiết học là thời điểm vàng để thu hút sự chú ý của học sinh. Thay vì kiểm tra bài cũ theo cách trả bài truyền thống gây căng thẳng, bài viết tổng hợp 10 trò chơi trắc nghiệm Warm-up cực kỳ sôi nổi giúp xóa tan không khí uể uải trong lớp.
+
+👉 **Biến một ý tưởng thành Warm-up Quiz trong 30 giây:** [Mở QuizKen và ghép prompt](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz) bằng Prompt Builder, chọn preset **Kiểm tra 15 phút** rồi rút gọn còn 5–10 câu. Xem thêm [cách mở Live Game không cần đăng nhập](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps) và [15 prompt mini-game theo môn](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai).
 
 Khởi động tiết học bằng một trò chơi tương tác ngắn không chỉ giúp học sinh ôn lại kiến thức bài trước mà còn tạo tâm lý thoải mái, sẵn sàng tiếp thu bài mới.
 
@@ -70,3 +73,5 @@ Bạn có thể chia lớp thành các nhóm 4-5 em dùng chung 1 thiết bị, 
 
 ### Tôi có thể tìm các bộ đề Warm-up Quiz sẵn có ở đâu?
 Thư viện QuizKen cung cấp hàng ngàn bộ quiz khởi động sẵn có cho các môn Toán, Tiếng Anh, Lý, Hóa, Sinh, Sử, Địa từ lớp 1 đến lớp 12.
+
+👉 [Tạo bộ câu hỏi rồi mở Live Game cho lớp](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz) để biến một trong 10 ý tưởng thành hoạt động tương tác. Đọc tiếp [15 prompt tạo mini-game bằng AI](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai) hoặc [hướng dẫn tổ chức Live Arena 60+ FPS](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps).

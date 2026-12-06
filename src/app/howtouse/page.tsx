@@ -89,7 +89,7 @@ const steps: GuideStep[] = [
       {
         title: "Bước 1: Chọn nguồn đầu vào linh hoạt",
         content:
-          "Nhập chủ đề, dán link video bài giảng YouTube, dán Web URL, tải tối đa 4 ảnh chụp tài liệu hoặc 1 file PDF (<= 10MB). Khách chưa đăng nhập vẫn có thể làm thử đề công khai và tự động lưu bài làm + câu sai ngay khi đăng nhập.",
+          "Nhập chủ đề, dán link YouTube/Web, tải tối đa 4 ảnh hoặc 1 PDF (<= 10MB). Khách có thể làm đề công khai trước khi đăng nhập; Guest Attempt Handoff chuyển tiếp bài đã chấm và câu sai khi đăng nhập, còn Sidebar Resume Quiz giúp nối bài dở.",
       },
       {
         title: "Bước 2: Cấu hình ma trận 3 phần & thang Bloom",
@@ -100,6 +100,21 @@ const steps: GuideStep[] = [
         title: "Bước 3: Bật Kiểm định sâu (Deep Verify) — 0 quota phụ",
         content:
           "Kích hoạt Deep Verify để AI tự rà soát 2 vòng nhằm loại bỏ ảo giác, đối chiếu logic đáp án và gắn trích dẫn nguồn trực tiếp từ tài liệu mà không trừ thêm lượt quota nào.",
+      },
+      {
+        title: "Bước 4: Prompt Coach & Ghép yêu cầu (Prompt Builder)",
+        content:
+          "Viết prompt theo 4 phần: Chủ đề cụ thể + Trình độ/Mục tiêu + Phạm vi chương/bài + Dạng câu hỏi/Bẫy. Prompt Coach đánh giá vague/moderate/clear và gợi ý Booster Chips; Prompt Builder cho chọn preset THPT QG, Kiểm tra 15 phút, Đại học hoặc IELTS/TOEIC. Có thể gõ xong rồi nhấn Enter một lần.",
+      },
+      {
+        title: "Bước 5: Tối ưu prompt bằng AI Prompt Enhancer 1-Click",
+        content:
+          "Nhập ý tưởng ngắn để AI viết lại prompt, gợi ý tối đa 3 phương án thay thế và cấu hình examFormat, difficulty, bloomFocus; chọn Áp dụng kèm cài đặt để dùng. Free có 10 lượt/ngày, Pro và BYOK không giới hạn; Pre-Gate kiểm tra trước khi trừ quota, lỗi mạng/server tạm thời được hoàn lượt.",
+      },
+      {
+        title: "Bước 6: Chọn ngôn ngữ và đổi giao diện",
+        content:
+          "AI Prompt Enhancer hỗ trợ auto, vi, en, ko, ja và zh. Nút cờ SVG trên Navbar đổi giao diện Việt/Anh chỉ một chạm; lựa chọn ngôn ngữ giao diện khác với ngôn ngữ đầu ra của câu hỏi.",
       },
     ],
     ctaText: "Thử tạo đề AI ngay",
@@ -289,13 +304,13 @@ const steps: GuideStep[] = [
     badge: "Live 3 Phần & 1v1",
     title: "Đấu Trường Live 3 Phần GDPT 2018 & Thách Đấu 1v1",
     description:
-      "Tổ chức thi trực tiếp hỗ trợ đủ 3 dạng câu hỏi GDPT 2018 qua mã PIN/QR, cho phép vào muộn (Late Join), tự khôi phục phiên trong 4 giờ nếu mất kết nối và hỗ trợ chế độ thách đấu 1v1.",
+      "Tổ chức Live Match đủ 3 dạng câu hỏi GDPT 2018 qua PIN/QR, hỗ trợ khách không cần đăng nhập, Late Join, khôi phục phiên 4 giờ, thách đấu 1v1 và nút SFX đồng bộ; giao diện tối ưu hướng tới 60+ FPS.",
     icon: Users,
     actions: [
       {
         title: "Bước 1: Mở phòng Live bằng mã PIN & QR Code",
         content:
-          "Chọn bộ đề gồm Nhiều lựa chọn, Đúng/Sai 4 ý hoặc Trả lời ngắn rồi bấm mở phòng Live. Học sinh quét mã QR hoặc nhập mã PIN tại Game Lobby để vào thi ngay.",
+          "Chọn bộ đề gồm Nhiều lựa chọn, Đúng/Sai 4 ý hoặc Trả lời ngắn rồi mở Live. Học sinh quét QR hoặc nhập PIN tại Game Lobby để tham gia ngay mà không cần đăng ký tài khoản.",
       },
       {
         title: "Bước 2: Late Join & Khôi phục phiên trong 4 giờ",
@@ -305,7 +320,12 @@ const steps: GuideStep[] = [
       {
         title: "Bước 3: Thách đấu 1v1 & Đồng bộ lỗ hổng",
         content:
-          "Ngoài đấu trường lớp học, người học có thể tạo kèo thách đấu 1v1 gay cấn với bạn bè. Các câu làm sai sau trận đấu được đồng bộ về Sổ tay bù lỗ hổng để ôn lại.",
+          "Ngoài đấu trường lớp học, người học có thể tạo kèo 1v1. Nút bật/tắt SFX một chạm được đồng bộ giữa Navbar và màn Live Match; câu sai sau trận đấu được lưu vào Sổ tay bù lỗ hổng.",
+      },
+      {
+        title: "Bước 4: Tắt/bật SFX và chơi trên thiết bị phổ thông",
+        content:
+          "Chuyển trạng thái âm thanh một lần để đồng bộ trong các màn Live Match. Tối ưu giao diện giảm hiệu ứng nặng và hướng tới tương tác 60+ FPS; kết quả thực tế tùy thiết bị, trình duyệt và mạng.",
       },
     ],
     ctaText: "Vào sảnh Game Lobby",
@@ -382,12 +402,12 @@ const steps: GuideStep[] = [
       {
         title: "Bước 2: Nắm rõ hạn mức Free hàng ngày",
         content:
-          "Mỗi ngày gói Free có: 5 quiz, 3 file_quiz, 10 quick_add (Co-Editor/mở rộng câu), 5 giải thích AI, 5 kiểm tra nội dung, 3 web_search (Pro = 10), 10 chat, 3 mindmap. Lưu tối đa 20 đề, 10 mindmap và 3 tài liệu Knowledge Base.",
+          "Quota Free làm mới lúc 00:00 giờ Việt Nam (UTC+7): 5 quiz, 3 file_quiz, 10 prompt_enhance, 10 quick_add, 5 giải thích AI, 5 kiểm tra nội dung, 3 web_search (Pro = 10), 10 chat và 3 mindmap/ngày. Lưu tối đa 20 đề, 10 mindmap và 3 tài liệu Knowledge Base.",
       },
       {
         title: "Bước 3: Gắn Gemini API Key cá nhân (BYOK)",
         content:
-          "Khi nhập Gemini API Key cá nhân, bạn mở khóa không giới hạn lượt tạo quiz, file_quiz, quick_add, giải thích AI, kiểm tra nội dung và mindmap (dung lượng lưu trữ, web_search và chat giữ nguyên theo gói hiện tại).",
+          "Pro và BYOK không giới hạn 7 tác vụ quiz, file_quiz, explanation, quick_add, check_content, mindmap và prompt_enhance. BYOK không mở khóa web_search, chat hoặc giới hạn lưu trữ; các quyền này vẫn theo hạng gói.",
       },
     ],
     ctaText: "Vào phòng Chat Quít Quít",
@@ -476,6 +496,11 @@ const freeQuotaRows = [
     withByok: "Không giới hạn",
   },
   {
+    feature: "AI Prompt Enhancer (prompt_enhance)",
+    freeLimit: "10 lượt / ngày",
+    withByok: "Không giới hạn (Pro & BYOK)",
+  },
+  {
     feature: "Tạo đề từ PDF / 4 ảnh / tài liệu (file_quiz)",
     freeLimit: "3 lượt / ngày (<= 10MB/file)",
     withByok: "Không giới hạn",
@@ -560,11 +585,11 @@ const resourceLinks = [
 const faqs = [
   {
     q: "Hạn mức miễn phí (Free) mỗi ngày trên QuizKen là bao nhiêu và khi nào được làm mới?",
-    a: "Tài khoản Free được cấp lại quota mỗi ngày vào 00:00 giờ Việt Nam (UTC+7): 5 lượt tạo đề quiz, 3 lượt tạo đề từ file/ảnh (file_quiz), 10 lượt quick_add (AI Co-Editor & mở rộng 1–10 câu), 5 lượt giải thích AI, 5 lượt kiểm tra nội dung, 3 lượt web_search (gói Pro là 10), 10 lượt chat với Quít Quít và 3 lượt tạo mindmap. Mỗi đề tối đa 30 câu, file tối đa 10MB, kho Knowledge Base lưu 3 tài liệu, cùng tối đa 20 đề thi và 10 mindmap.",
+    a: "Tài khoản Free được cấp lại quota mỗi ngày vào 00:00 giờ Việt Nam (UTC+7): 5 lượt quiz, 3 lượt file_quiz, 10 lượt prompt_enhance, 10 lượt quick_add, 5 lượt giải thích AI, 5 lượt kiểm tra nội dung, 3 lượt web_search (Pro là 10), 10 lượt chat và 3 lượt mindmap. Mỗi đề tối đa 30 câu, file tối đa 10MB, kho Knowledge Base lưu 3 tài liệu, cùng tối đa 20 đề thi và 10 mindmap. Pro/BYOK không giới hạn prompt_enhance.",
   },
   {
     q: "Gắn Gemini API Key cá nhân (BYOK) mở khóa được những tính năng nào?",
-    a: "Khi sử dụng Gemini API Key cá nhân (BYOK), bạn được mở khóa không giới hạn lượt sử dụng cho quiz, file_quiz, quick_add (AI Co-Editor), explanation, check_content và mindmap. Các giới hạn về dung lượng lưu trữ (20 đề, 10 mindmap, 3 tài liệu KB trên Free) cũng như lượt web_search và chat vẫn áp dụng theo hạng gói của tài khoản.",
+    a: "BYOK mở khóa không giới hạn 7 tác vụ AI: quiz, file_quiz, explanation, quick_add, check_content, mindmap và prompt_enhance. BYOK không mở khóa web_search, chat hay giới hạn lưu trữ; Pro có quyền lợi theo hạng gói.",
   },
   {
     q: "Kiểm định sâu (Deep Verify) có tốn thêm quota không và hoạt động thế nào?",
@@ -576,11 +601,11 @@ const faqs = [
   },
   {
     q: "Học sinh hoặc khách vãng lai làm bài khi chưa đăng nhập có bị mất kết quả không?",
-    a: "Không. Khách chưa đăng nhập (Guest) có thể làm bài và chấm điểm ngay trên các đề công khai hoặc đề mẫu. Khi bấm đăng nhập ngay sau khi xem điểm, hệ thống tự động bàn giao và lưu lại bài làm cùng danh sách câu sai vào tài khoản (và Sổ tay bù lỗ hổng).",
+    a: "Không. Khách (Guest) có thể làm và chấm đề công khai trước khi đăng nhập. Guest Attempt Handoff chuyển bài đã chấm và câu sai vào tài khoản sau khi đăng nhập; Sidebar Resume Quiz giúp tiếp tục bài còn dở.",
   },
   {
     q: "Đấu trường Live Arena có hỗ trợ đề 3 phần GDPT 2018 và xử lý rớt mạng ra sao?",
-    a: "Có. Live Arena hỗ trợ đầy đủ cả 3 dạng câu hỏi chuẩn GDPT 2018 (Nhiều lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn), tham gia bằng mã PIN hoặc QR Code, hỗ trợ vào muộn (Late Join), tự khôi phục phiên thi trong vòng 4 giờ nếu rớt mạng và tích hợp chế độ Thách đấu 1v1.",
+    a: "Có. Live Arena hỗ trợ 3 dạng câu hỏi GDPT 2018, PIN/QR, Late Join, khôi phục phiên 4 giờ và 1v1. Nút bật/tắt SFX một chạm đồng bộ giữa Navbar và màn đấu trực tiếp.",
   },
 ];
 
@@ -813,7 +838,7 @@ export default function HowToUsePage() {
                       <th className="py-3 pr-4 font-semibold">Tính năng</th>
                       <th className="py-3 pr-4 font-semibold">Gói Free</th>
                       <th className="py-3 font-semibold">
-                        Khi dùng Gemini Key cá nhân (BYOK)
+                        Gói Pro / Gemini Key cá nhân (BYOK)
                       </th>
                     </tr>
                   </thead>

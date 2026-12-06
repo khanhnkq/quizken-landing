@@ -2,7 +2,7 @@
 title: "Cách Tạo Đề Trắc Nghiệm Dạng Đúng/Sai & Trả Lời Ngắn Bằng AI Theo Chuẩn THPT 2026"
 description: "Hướng dẫn giáo viên ứng dụng AI tạo đề thi trắc nghiệm 3 phần chuẩn ma trận THPT 2026 (Nhiều lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn) chỉ trong 30 giây."
 date: 2026-07-22
-updated: 2026-11-29
+updated: 2026-12-06
 slug: tao-de-trac-nghiem-dung-sai-tra-loi-ngan-ai-2026
 category: huong-dan
 cover: /images/blog/seo_tao_de_dung_sai_tra_loi_ngan_2026.png
@@ -79,6 +79,8 @@ Yêu cầu:
 ```
 
 👉 Đọc chuyên sâu thêm: [Quy trình dùng AI tạo đề trắc nghiệm Đúng/Sai 4 ý chuẩn cấu trúc THPT mới](/blog/quy-trinh-dung-ai-tao-de-trac-nghiem-dung-sai-4-y-gdpt-2018) và [Phần mềm trộn đề thi trắc nghiệm ra 4–8 mã đề bằng AI miễn phí](/blog/phan-mem-tron-de-thi-trac-nghiem-4-ma-de-ai-mien-phi-2026).
+
+> **Mẹo tối ưu prompt 3 phần:** Ghi chủ đề, trình độ/mục tiêu, phạm vi chương và dạng câu hỏi/bẫy để AI bám ma trận GDPT 2018 hơn. Dùng [Prompt Coach 4 phần](/blog/cach-viet-prompt-tao-de-trac-nghiem-ai-chuan-y-quizken) hoặc [AI Prompt Enhancer 1-Click](/blog/ai-prompt-enhancer-toi-uu-cau-lenh-tao-de-thi-1-click) để làm rõ ý tưởng và rút ngắn bước soạn trước khi tạo đề.
 
 ---
 

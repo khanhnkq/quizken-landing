@@ -2,7 +2,7 @@
 title: "Các Cấp Độ Từ Vựng Tiếng Anh Chuẩn CEFR Từ A1 Đến C2 [2026] - Test Miễn Phí"
 description: "Bảng phân loại các cấp độ từ vựng tiếng Anh chuẩn CEFR & VSTEP từ A1 đến C2 mới nhất 2026. Hướng dẫn test trình độ và lộ trình học từ vựng AI miễn phí (free)."
 date: 2026-06-25
-updated: 2026-11-29
+updated: 2026-12-06
 slug: tu-vung-tieng-anh-theo-cap-do-cefr
 category: tieng-anh
 cover: /images/blog/cover_english.png
@@ -46,6 +46,8 @@ Khung CEFR phân chia người học thành 3 nhóm lớn tương ứng với 6 
 
 👉 **Kiểm tra nhanh trình độ ngay:** Nếu bạn chưa biết mình đang ở bậc A2, B1 hay B2, hãy mở [QuizKen English Hub để test từ vựng CEFR & học Flashcard AI miễn phí](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab) hoặc luyện trước với [kho đề thi thử Tiếng Anh](/de-thi/tieng-anh) và [đề thi thử VSTEP B1–B2](/de-thi/chung-chi/vstep-b1-b2).
 
+> **Tạo quiz theo trình độ của bạn:** [Mở QuizKen English Hub để làm bài và tạo đề CEFR](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab). Xem [cách viết prompt đọc hiểu CEFR bằng AI](/blog/cach-viet-prompt-tao-de-tieng-anh-cefr-doc-hieu-bang-ai) và [hướng dẫn tạo đề song ngữ, đa ngôn ngữ](/blog/tao-de-trac-nghiem-song-ngu-da-ngon-ngu-ai-anh-han-nhat-trung).
+
 ---
 
 ## 3. Cách Tự Kiểm Tra Mức Độ Từ Vựng Tiếng Anh Bằng AI Miễn Phí (Free)
@@ -77,7 +79,7 @@ graph LR
 * **Bước 2: Gợi nhớ chủ động (Active Recall):** Khi nhìn thấy từ tiếng Anh trên Flashcard, hãy cố gắng tự nhớ lại nghĩa tiếng Việt và đặt 1 câu ví dụ trước khi lật thẻ. Nếu thích ôn tập trên giấy, bạn có thể dùng [công cụ in Flashcard 2 mặt A4](/cong-cu/in-flashcard-2-mat-a4) trong [bộ công cụ học tập miễn phí của QuizKen](/cong-cu).
 * **Bước 3: Luyện tập tương tác & quy đổi mục tiêu thi cử:** Tham gia làm bài tập phản xạ trên QuizKen và theo dõi điểm mục tiêu qua [công cụ tính điểm thi VSTEP B1–B2–C1](/cong-cu/tinh-diem-thi-vstep-b1-b2-c1) hoặc [công cụ tính điểm TOEIC](/cong-cu/tinh-diem-toeic-listening-reading).
 
-👉 **Trải nghiệm ngay:** [Học từ vựng CEFR & làm bài test trình độ tiếng Anh miễn phí trên QuizKen English Hub](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab) ngay hôm nay!
+👉 **Tạo và thử quiz CEFR ngay:** [Mở QuizKen English Hub](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab) rồi đọc thêm [prompt đọc hiểu A1–C2](/blog/cach-viet-prompt-tao-de-tieng-anh-cefr-doc-hieu-bang-ai) và [quiz tiếng Anh, Hàn, Nhật, Trung](/blog/tao-de-trac-nghiem-song-ngu-da-ngon-ngu-ai-anh-han-nhat-trung).
 
 ---
 
