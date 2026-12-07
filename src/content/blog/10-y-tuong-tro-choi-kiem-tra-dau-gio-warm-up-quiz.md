@@ -2,7 +2,7 @@
 title: "10 Ý Tưởng Trò Chơi Kiểm Tra Đầu Giờ (Warm-up Quiz) Giúp Lớp Học Sôi Nổi"
 description: "Tổng hợp 10 ý tưởng trò chơi kiểm tra kiến thức đầu giờ thú vị, giúp giáo viên khởi động tiết học hào hứng và nâng cao tinh thần học tập của học sinh."
 date: 2026-07-19
-updated: 2026-12-06
+updated: 2026-12-07
 slug: 10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz
 category: huong-dan
 cover: /images/blog/seo_10_y_tuong_warm_up_quiz.png
@@ -64,7 +64,7 @@ Khởi động tiết học bằng một trò chơi tương tác ngắn không c
 | **Số học sinh tham gia** | 1 - 2 học sinh | Cả lớp (tốn thời gian chấm) | 100% cả lớp cùng tham gia |
 | **Thời gian chấm điểm** | Tức thì (cho 1 người) | Mất 1-2 ngày | Tự động chấm tức thì 0 giây |
 
-👉 [Tạo bộ câu hỏi rồi mở Live Game cho lớp](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz) để biến một trong 10 ý tưởng thành hoạt động tương tác. Đọc tiếp [15 prompt tạo mini-game bằng AI](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai) hoặc [hướng dẫn tổ chức Live Arena 60+ FPS](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps).
+👉 [Tạo bộ câu hỏi rồi mở Live Game cho lớp](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz) để biến một trong 10 ý tưởng thành hoạt động tương tác. Đọc tiếp [15 prompt tạo mini-game bằng AI](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai), [cách tạo Exit Ticket 5 phút cuối tiết bằng Quiz Game AI](/blog/tao-exit-ticket-5-phut-cuoi-tiet-bang-quiz-game-ai) hoặc [hướng dẫn tổ chức Live Arena 60+ FPS](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps).
 
 ---
 
