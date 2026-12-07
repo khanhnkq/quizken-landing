@@ -2,7 +2,7 @@
 title: "Làm đề trắc nghiệm online không cần đăng nhập, tự lưu điểm"
 description: "Làm đề trắc nghiệm online không cần đăng nhập, thử đề ba phần GDPT 2018 rồi chuyển điểm và câu sai vào tài khoản, xem rõ tiến độ và tiếp tục ôn luyện."
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 slug: lam-de-thi-thu-thpt-online-khong-can-dang-nhap-tu-luu-diem
 category: huong-dan
 cover: /images/blog/cover_thpt2026.png
@@ -76,7 +76,7 @@ flowchart TD
 
 Nếu chuẩn bị luyện THPT, nên xem cấu trúc câu hỏi và phạm vi kiến thức trước. Bộ Giáo dục và Đào tạo đã công bố cấu trúc định dạng kỳ thi từ năm 2025 theo định hướng GDPT 2018; [thông tin từ Cục Quản lý chất lượng](https://vqa.moet.gov.vn/vi/news/thong-bao/cau-truc-dinh-dang-de-thi-tot-nghiep-thpt-tu-nam-2025-74.html) trình bày các dạng thức câu hỏi và năng lực được đánh giá. Thông tin về kỳ thi 2026 cho biết phương thức được giữ ổn định với một số điều chỉnh tổ chức; xem [bản tin chính thức năm 2026](https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/ky-thi-tot-nghiep-thpt-nam-2026-giu-on-dinh-mot-so-dieu-chinh-khong-anh-huong-toi-thi-sinh-226.html).
 
-Đề ứng dụng có thể tổ chức ba phần gồm trắc nghiệm nhiều lựa chọn, đúng/sai và trả lời ngắn theo cấu hình hỗ trợ. Khi dùng để ôn tập, hãy cân bằng dạng câu hỏi với thời gian làm bài; sau khi chấm, dành thời gian xem giải thích và ghi lại chủ đề sai nhiều.
+Đề ứng dụng có thể tổ chức ba phần gồm trắc nghiệm nhiều lựa chọn, đúng/sai và trả lời ngắn theo cấu hình hỗ trợ (hoặc 2 phần 28 câu đối với môn như GDKT&PL — xem thêm [hướng dẫn ôn thi trắc nghiệm GDKT&PL THPT cấu trúc mới 28 câu](/blog/on-thi-trac-nghiem-gdkt-pl-thpt-cau-truc-moi-ai) và [ngân hàng đề GDKT&PL](/de-thi/gdkt-pl)). Khi dùng để ôn tập, hãy cân bằng dạng câu hỏi với thời gian làm bài; sau khi chấm, dành thời gian xem giải thích và ghi lại chủ đề sai nhiều.
 
 👉 [Chọn đề công khai để luyện ngay](https://app.quizken.com/?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=lam-de-thi-thu-thpt-online-khong-can-dang-nhap-tu-luu-diem). Xem thêm [kho đề QuizKen](/kho-de), [hướng dẫn sử dụng](/howtouse), [cập nhật mới về QuizKen](/blog/quizken-cap-nhat-moi) và [quy trình tạo đề từ PDF](/blog/xu-ly-pdf-giao-trinh-dai-tao-de-trac-nghiem-va-mindmap-ai).
 

@@ -2,7 +2,7 @@
 title: "Mẫu prompt tạo đề trắc nghiệm AI cho 5 nhóm môn năm 2027"
 description: "Dùng mẫu prompt tạo đề trắc nghiệm AI cho Toán, Tiếng Anh, Sử, Tin học và môn đại cương. Sao chép, chỉnh phạm vi rồi thử tạo đề trên QuizKen."
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 slug: bo-mau-prompt-tao-de-trac-nghiem-ai-5-nhom-mon-2027
 category: meo-hoc-tap
 cover: /images/blog/cover_study_tips.png
@@ -64,7 +64,7 @@ Prompt môn xã hội nên giới hạn thời kỳ và yêu cầu tư duy cụ 
 
 **Mẫu Địa lý/GDKT&PL:** “Địa lý 11, chủ đề dân cư và đô thị hóa, tạo 6 câu đọc bảng số liệu và chọn nhận định; ghi đơn vị ở mọi dữ liệu, tránh kết luận vượt quá biểu đồ.”
 
-Đối chiếu năm, tên tổ chức và quan hệ nhân quả với giáo trình. Yêu cầu giải thích đáp án sai để phát hiện nhiễu mơ hồ.
+Đối chiếu năm, tên tổ chức và quan hệ nhân quả với giáo trình. Yêu cầu giải thích đáp án sai để phát hiện nhiễu mơ hồ; riêng với môn Giáo dục Kinh tế và Pháp luật lớp 12, bạn có thể xem thêm [bộ hướng dẫn và prompt ôn thi trắc nghiệm GDKT&PL THPT 28 câu](/blog/on-thi-trac-nghiem-gdkt-pl-thpt-cau-truc-moi-ai).
 
 ## 4. Lập trình và CNTT: hỏi cách chạy, không chỉ định nghĩa
 
