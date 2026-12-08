@@ -2,7 +2,7 @@
 title: "Top 5 phần mềm tạo đề thi trắc nghiệm tốt nhất cho giáo viên"
 description: "Tổng hợp và đánh giá chi tiết các phần mềm tạo đề thi trắc nghiệm online và offline tốt nhất hiện nay, giúp giáo viên tiết kiệm thời gian."
 date: 2026-06-10
-updated: 2026-12-06
+updated: 2026-12-08
 slug: phan-mem-tao-de-thi-trac-nghiem
 category: huong-dan
 cover: /images/blog/cover_quiz_creator.png
@@ -123,7 +123,7 @@ Google Forms (có thể kết hợp thêm tiện ích mở rộng như Flubaroo 
 Tùy vào kịch bản giảng dạy thực tế, thầy cô có thể kết hợp linh hoạt:
 - **Muốn soạn đề mới nhanh bằng AI, chuẩn 3 phần Công văn 7991, vừa xuất Word/PDF vừa tổ chức Live Game:** Hãy bắt đầu ngay tại [QuizKen AI Generator](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=top5_phan_mem).
 - **Đã có sẵn file Word muốn chuyển đổi hoặc trộn mã đề ngay trên trình duyệt:** Dùng [Công cụ chuyển đề Word (.docx) sang trắc nghiệm](/cong-cu/chuyen-de-word-docx-sang-trac-nghiem) hoặc xem thêm [hướng dẫn phần mềm trộn đề ra 4–8 mã đề bằng AI miễn phí](/blog/phan-mem-tron-de-thi-trac-nghiem-4-ma-de-ai-mien-phi-2026).
-- **Cần thiết kế khung ma trận trước khi ra đề:** Tham khảo bài viết [cách ứng dụng AI tạo ma trận đề thi chuẩn GDPT 2018](/blog/ai-tao-ma-tran-de-thi-chuan-chuong-trinh-gdpt-2018) và [kho đề thi thử các môn trên QuizKen](/de-thi).
+- **Cần thiết kế khung ma trận trước khi ra đề:** Xem hướng dẫn [lập ma trận và bản đặc tả Công văn 7991 (70-30) tạo đề AI](/blog/lap-ma-tran-ban-dac-ta-cong-van-7991-va-tao-de-ai), bài [ứng dụng AI tạo ma trận chuẩn GDPT 2018](/blog/ai-tao-ma-tran-de-thi-chuan-chuong-trinh-gdpt-2018) và [kho đề thi thử các môn trên QuizKen](/de-thi).
 
 ## Câu hỏi thường gặp (FAQ)
 
