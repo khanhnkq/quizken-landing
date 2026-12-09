@@ -2,6 +2,7 @@
 title: "Phương Pháp Ghi Nhớ Môn Lịch Sử & Địa Lý GDPT 2018 Bằng Gamification & AI"
 description: "Ứng dụng phương pháp Gamification (Game hóa) và Đấu trường Quiz Multipler trên QuizKen giúp học sinh ghi nhớ mốc Lịch sử & Địa lý không còn nhàm chán."
 date: 2026-07-22
+updated: 2026-12-09
 slug: phuong-phap-hoc-lich-su-dia-ly-gamification-ai
 category: huong-dan
 cover: /images/blog/seo_phuong_phap_hoc_su_dia_gamification.png
@@ -60,5 +61,7 @@ Mỗi câu hỏi có 20 giây suy nghĩ. Học sinh trả lời đúng và nhanh
 Bên cạnh game quiz multiplayer, học sinh có thể tự ôn cá nhân bằng thẻ Flashcard QuizKen:
 - **Mặt trước:** "Chiến dịch Biên giới Thu - Đông diễn ra vào năm nào?"
 - **Mặt sau:** "Năm 1950 - Ý nghĩa: Mở rộng căn cứ địa Việt Bắc, khai thông biên giới Việt - Trung."
+
+Riêng với học sinh lớp 12 chuẩn bị thi tốt nghiệp, bạn có thể xem thêm [hướng dẫn ôn thi trắc nghiệm Địa lý THPT 28 câu không dùng Atlat bằng AI](/blog/on-thi-trac-nghiem-dia-ly-thpt-28-cau-khong-atlat-ai) hoặc làm thử ngay theo luồng Guest-First tại [cổng đề thi Địa lý THPT](/de-thi/dia-ly/on-thi-thpt).
 
 > **Khởi động game quiz ngay:** [Tạo Đấu Trường QuizKen Lịch Sử - Địa Lý Miễn Phí](https://www.quizken.com) để biến lớp học thành sân chơi tri thức hấp dẫn!

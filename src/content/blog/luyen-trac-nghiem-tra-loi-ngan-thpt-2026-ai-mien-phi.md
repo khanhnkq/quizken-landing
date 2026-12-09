@@ -2,6 +2,7 @@
 title: "Cách Luyện Trắc Nghiệm Trả Lời Ngắn THPT 2026 Bằng AI Miễn Phí (Free Practice)"
 description: "Bí quyết chinh phục Phần III trắc nghiệm trả lời ngắn kỳ thi tốt nghiệp THPT 2026 môn Toán, Lý, Hóa bằng công cụ AI luyện đề miễn phí (free)."
 date: 2026-09-20
+updated: 2026-12-09
 slug: luyen-trac-nghiem-tra-loi-ngan-thpt-2026-ai-mien-phi
 category: meo-hoc-tap
 cover: /images/blog/luyen-trac-nghiem-tra-loi-ngan-thpt-2026-ai-mien-phi.png
@@ -76,6 +77,8 @@ Nếu kết quả tính toán bị sai, thay vì xem ngay lời giải mẫu, h�
 2. **30 phút tiếp theo:** Xử lý Phần II (4 câu Đúng/Sai, chú ý lập luận chắc chắn ở từng ý nhỏ).
 3. **35 phút dành cho Phần III:** Dành khoảng 5-6 phút cho mỗi câu trả lời ngắn; câu nào chắc chắn làm trước, kiểm tra lại phép tính 2 lần trước khi tô vào phiếu trả lời.
 4. **5 phút cuối:** Soát lại toàn bộ mã đề, số báo danh và quy cách tô ô số học.
+
+Ngoài nhóm môn KHTN, thí sinh khối xã hội cũng cần xử lý tốt 6 câu tính toán bảng số liệu; xem thêm [cách ôn thi trắc nghiệm Địa lý THPT 28 câu không dùng Atlat bằng AI](/blog/on-thi-trac-nghiem-dia-ly-thpt-28-cau-khong-atlat-ai) và luyện thử tại [ngân hàng đề Địa lý THPT](/de-thi/dia-ly/on-thi-thpt).
 
 ---
 
