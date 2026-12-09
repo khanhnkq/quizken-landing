@@ -2,6 +2,7 @@
 title: "Cách dùng AI tạo đề kiểm tra tiếng Anh chuẩn theo format minh họa mới"
 description: "Hướng dẫn chi tiết cách ứng dụng trí tuệ nhân tạo để thiết kế các đề thi tiếng Anh bám sát cấu trúc đề minh họa mới nhất của Bộ Giáo dục."
 date: 2026-07-14
+updated: 2026-12-08
 slug: ai-tao-de-tieng-anh-format-moi
 category: tieng-anh
 cover: /images/blog/english_test_format.png
@@ -25,6 +26,8 @@ author: QuizKen Team
 1. Truy cập QuizKen AI, nhập câu lệnh: *"Tạo đề kiểm tra tiếng Anh 15 phút chủ đề Technology, từ vựng chuẩn độ khó B2, gồm 10 câu trắc nghiệm"*.
 2. AI của QuizKen sẽ xuất đề hoàn chỉnh kèm phần giải thích ngữ pháp chi tiết cho từng đáp án để giáo viên in ấn hoặc cho học sinh tự luyện trực tuyến.
 
+👉 **Xem hướng dẫn chuyên sâu:** [Tạo đề đọc điền thông báo, tờ rơi & sắp xếp đoạn văn Tiếng Anh 40 câu bằng AI](/blog/tao-de-doc-dien-thong-bao-sap-xep-doan-van-tieng-anh-ai) hoặc xem [cách viết prompt đọc hiểu CEFR bằng AI](/blog/cach-viet-prompt-tao-de-tieng-anh-cefr-doc-hieu-bang-ai).
+
 ## 🙋 Câu hỏi thường gặp (FAQs)
 
 ### 1. AI của QuizKen có tạo được phần giải thích đáp án bằng tiếng Việt không?
@@ -34,4 +37,4 @@ Có. Khi sinh đề tiếng Anh, phần giải thích ngữ pháp và từ vựn
 Có. Bạn chỉ cần ghi rõ yêu cầu về cấp độ khung năng lượng ngoại ngữ (A1, A2, B1, B2, C1) trong câu lệnh tạo đề, AI sẽ lọc từ vựng tương thích.
 
 ### 3. Đề tiếng Anh tạo bởi AI có xuất ra được file PDF đẹp để in ấn không?
-Hoàn toàn được. QuizKen hỗ trợ xuất bản file PDF chuẩn định dạng A4, căn lề sạch sẽ, font chữ Unicode không bị lỗi hiển thị.\n
+Hoàn toàn được. QuizKen hỗ trợ xuất bản file PDF chuẩn định dạng A4, căn lề sạch sẽ, font chữ Unicode không bị lỗi hiển thị.
