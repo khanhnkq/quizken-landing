@@ -2,6 +2,7 @@
 title: "Top 10 trò chơi ôn tập lớp học thú vị kích thích học sinh"
 description: "Tổng hợp các trò chơi ôn tập lớp học tương tác, vui nhộn và kích thích học sinh tham gia học tập tích cực, áp dụng hiệu quả gamification."
 date: 2026-07-14
+updated: 2026-12-10
 slug: top-10-tro-choi-on-tap-lop-hoc-thu-vi
 category: meo-hoc-tap
 cover: /images/blog/classroom_games.png
@@ -23,7 +24,7 @@ Các nghiên cứu giáo dục cho thấy học sinh ghi nhớ đến 90% kiến
 - **Nhận phản hồi ngay lập tức:** Giáo viên nắm bắt ngay học sinh đang hổng kiến thức ở đâu.
 
 ## Top 10 trò chơi ôn tập tương tác nổi bật
-1. **Đấu trường trắc nghiệm QuizKen:** Chơi multiplayer theo thời gian thực trên màn hình lớn.
+1. **Đấu trường trắc nghiệm QuizKen:** Chơi multiplayer theo thời gian thực trên màn hình lớn hoặc biến tấu thành [trò chơi Rung Chuông Vàng lớp học bằng Quiz Game AI](/blog/to-chuc-tro-choi-rung-chuong-vang-lop-hoc-bang-quiz-ai) cho tiết ôn tập cuối chương.
 2. **Kahoot/Quizizz:** Đua top tốc độ trả lời câu hỏi.
 3. **Bingo kiến thức:** Học sinh tự tạo bảng Bingo từ các khái niệm đã học.
 4. **Jeopardy (Đường lên đỉnh Olympia):** Chia đội chọn gói câu hỏi với điểm số tương ứng.

@@ -2,7 +2,7 @@
 title: "Hướng dẫn cách tạo quiz game online tương tác miễn phí"
 description: "Hướng dẫn chi tiết từng bước để tự tạo quiz game online tương tác thời gian thực cực kỳ sinh động cho lớp học hoặc sự kiện của bạn."
 date: 2026-07-12
-updated: 2026-12-07
+updated: 2026-12-10
 slug: cach-tao-quiz-game-online
 category: huong-dan
 cover: /images/blog/post_quiz_game.png
@@ -22,7 +22,7 @@ Bài viết này hướng dẫn bạn **cách tạo quiz game online** chuyên n
 
 👉 **Tạo game ngay trong 30 giây:** [Mở QuizKen AI tạo Quiz Game khởi động lớp học miễn phí](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=quiz_game_guide&prompt=T%E1%BA%A1o%20quiz%20game%20kh%E1%BB%9Fi%20%C4%91%E1%BB%99ng%20l%E1%BB%9Bp%20h%E1%BB%8Dc%2010%20c%C3%A2u%20h%E1%BB%8Fi%20vui)
 
-> **Cập nhật Live Arena:** Học sinh có thể vào bằng PIN/QR không cần tài khoản; sau khi chấm, Guest Attempt Handoff giúp nối bài vào tài khoản. Giáo viên có thể tắt SFX một chạm, còn tối ưu hiệu năng hướng tới 60+ FPS. Xem [hướng dẫn tổ chức quiz game lớp học mượt 60 FPS](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps), [15 mẫu prompt warm-up](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai) và [cách tạo Exit Ticket 5 phút cuối tiết bằng Quiz Game AI](/blog/tao-exit-ticket-5-phut-cuoi-tiet-bang-quiz-game-ai).
+> **Cập nhật Live Arena:** Học sinh có thể vào bằng PIN/QR không cần tài khoản; sau khi chấm, Guest Attempt Handoff giúp nối bài vào tài khoản. Giáo viên có thể tắt SFX một chạm, còn tối ưu hiệu năng hướng tới 60+ FPS. Xem [hướng dẫn tổ chức quiz game lớp học mượt 60 FPS](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps), [15 mẫu prompt warm-up](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai), [cách tổ chức Rung Chuông Vàng lớp học bằng Quiz Game AI](/blog/to-chuc-tro-choi-rung-chuong-vang-lop-hoc-bang-quiz-ai) và [cách tạo Exit Ticket 5 phút cuối tiết bằng Quiz Game AI](/blog/tao-exit-ticket-5-phut-cuoi-tiet-bang-quiz-game-ai).
 
 ## Bước 1: Khởi tạo bộ câu hỏi trắc nghiệm
 
