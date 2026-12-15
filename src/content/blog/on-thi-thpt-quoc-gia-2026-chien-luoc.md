@@ -2,6 +2,7 @@
 title: "Ôn thi THPT quốc gia 2026: Chiến lược đạt điểm cao với công cụ AI"
 description: "Chiến lược ôn thi THPT quốc gia 2026 hiệu quả nhất kết hợp công cụ AI. Lộ trình 3 tháng, phương pháp active recall, và cách dùng QuizKen để luyện đề."
 date: 2026-07-05
+updated: 2026-12-15
 slug: on-thi-thpt-quoc-gia-2026-chien-luoc
 category: meo-hoc-tap
 cover: /images/blog/cover_thpt2026.png
@@ -38,6 +39,7 @@ Kỳ thi THPT quốc gia 2026 đang đến gần. Nhiều học sinh vẫn dành
 ### 📅 Tháng 2: Tăng tốc luyện đề
 *   Bắt đầu làm các đề thi thử tổng hợp ở độ khó **Trung bình**.
 *   Ghi chép lại chi tiết tất cả lỗi sai vào một cuốn sổ tay (hoặc Sổ tay thông minh của QuizKen).
+*   Với môn Tin học, luyện đúng cấu trúc riêng bằng hướng dẫn [tạo đề trắc nghiệm Tin học THPT 2026 chuẩn 2 phần bằng AI](/blog/cach-tao-de-trac-nghiem-tin-hoc-thpt-2026-chuan-2-phan-ai) thay vì dùng ma trận 3 phần của các môn Khoa học tự nhiên.
 
 ### 📅 Tháng 3: Về đích & Tối ưu hóa điểm số
 *   Thử thách với các câu hỏi phân hóa độ khó **Khó**.
