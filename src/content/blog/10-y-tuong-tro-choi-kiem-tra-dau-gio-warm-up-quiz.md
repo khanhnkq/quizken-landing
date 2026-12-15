@@ -2,7 +2,7 @@
 title: "10 Ý Tưởng Trò Chơi Kiểm Tra Đầu Giờ (Warm-up Quiz) Giúp Lớp Học Sôi Nổi"
 description: "Tổng hợp 10 ý tưởng trò chơi kiểm tra kiến thức đầu giờ thú vị, giúp giáo viên khởi động tiết học hào hứng và nâng cao tinh thần học tập của học sinh."
 date: 2026-07-19
-updated: 2026-12-07
+updated: 2026-12-15
 slug: 10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz
 category: huong-dan
 cover: /images/blog/seo_10_y_tuong_warm_up_quiz.png
@@ -35,6 +35,7 @@ Khởi động tiết học bằng một trò chơi tương tác ngắn không c
 
 ### 4. Đoán Từ Qua Hình Ảnh (Pic-Quiz)
 - **Cách chơi:** Giáo viên che 80% bức ảnh liên quan đến bài học bằng các ô trắc nghiệm. Học sinh giải từng câu trắc nghiệm để mở mở các mảnh ghép hình ảnh.
+- **Biến thể bằng AI:** Nếu muốn biến ý tưởng này thành một vòng đố trực quan hoàn chỉnh, xem [cách tạo trò chơi Đuổi hình bắt chữ bằng AI cho lớp học](/blog/cach-tao-tro-choi-duoi-hinh-bat-chu-bang-ai) với prompt theo môn, hình minh họa và quy trình mở Live Arena.
 
 ### 5. Thử Thách Đúng Hay Sai (True or False Blitz)
 - **Cách chơi:** Đưa ra 5 phát biểu nhanh liên tiếp về bài cũ. Học sinh đưa bảng Đúng/Sai hoặc chọn trên ứng dụng.
