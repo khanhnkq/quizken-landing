@@ -2,7 +2,7 @@
 title: "Cách Tạo Đề Trắc Nghiệm Dạng Đúng/Sai & Trả Lời Ngắn Bằng AI Theo Chuẩn THPT 2026"
 description: "Hướng dẫn giáo viên ứng dụng AI tạo đề thi trắc nghiệm 3 phần chuẩn ma trận THPT 2026 (Nhiều lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn) chỉ trong 30 giây."
 date: 2026-07-22
-updated: 2026-12-13
+updated: 2026-12-17
 slug: tao-de-trac-nghiem-dung-sai-tra-loi-ngan-ai-2026
 category: huong-dan
 cover: /images/blog/seo_tao_de_dung_sai_tra_loi_ngan_2026.png
@@ -39,7 +39,7 @@ Dạng đề **Đúng/Sai (Phần II)** và **Trả lời ngắn (Phần III)** 
 
 Nhiều thầy cô chia sẻ rằng việc soạn 1 bộ đề theo cấu trúc 2026 tốn gấp **3-4 lần thời gian** so với đề trắc nghiệm 4 lựa chọn cũ:
 1. **Thiết kế mệnh đề Đúng/Sai cân não:** Phải tạo 4 mệnh đề vừa có mối liên hệ logic với đoạn liệu, vừa phân hóa được kiến thức (thường gồm 1 ý nhận biết, 2 ý thông hiểu, 1 ý vận dụng).
-2. **Khống chế đáp số Phần III:** Câu trả lời ngắn yêu cầu đáp số là một con số gọn gàng (ví dụ: `3.5`, `120`, `-4`) để học sinh dễ tô phiếu bài làm.
+2. **Khống chế đáp số Phần III:** Câu trả lời ngắn yêu cầu đáp số là một con số gọn gàng (ví dụ: `3.5`, `120`, `-4`) để học sinh dễ tô phiếu bài làm. Với các đáp án có nhiều biến thể hợp lệ, xem thêm [cách tạo câu trả lời ngắn nhiều đáp án tương đương chuẩn Công văn 7991](/blog/cach-tao-cau-tra-loi-ngan-nhieu-dap-an-tuong-duong-7991).
 3. **Trộn đề và đảo đáp án:** Trộn 4 mệnh đề Đúng/Sai mà không làm xáo trộn ngữ liệu chính là bài toán gây đau đầu khi dùng các phần mềm cũ.
 
 ---
