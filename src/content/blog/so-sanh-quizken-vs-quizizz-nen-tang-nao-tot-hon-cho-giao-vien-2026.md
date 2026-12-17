@@ -52,8 +52,8 @@ graph TD
 ### 1. Giải quyết trọn vẹn bài toán đổi mới format thi của Bộ GD&ĐT
 Với Quizizz, nếu thầy cô muốn tạo một câu hỏi Đúng/Sai có 4 mệnh đề $a, b, c, d$ và chấm theo thang điểm $0.1 - 0.25 - 0.5 - 1.0$, hệ thống hoàn toàn không hỗ trợ và giáo viên phải chia nhỏ thành 4 câu rời rạc. Trong khi đó, **QuizKen xử lý mượt mà và tự động tính điểm chuẩn xác tuyệt đối**.
 
-### 2. Không giới hạn số lượng học sinh trong phòng chơi
-Rất nhiều thầy cô giáo phản ánh việc Quizizz liên tục bóp nghẹt tài khoản miễn phí (chỉ cho phép tối đa 20 - 50 học sinh tham gia phòng thi). Khi lớp học đông hoặc ghép khối, học sinh bị văng ra ngoài phòng chờ. QuizKen tối ưu hóa hạ tầng máy chủ nội địa, cho phép hàng trăm học sinh cùng lúc tham gia đấu trường kiến thức mượt mà.
+### 2. Đáp ứng trọn vẹn sĩ số lớp học Việt Nam miễn phí
+Rất nhiều thầy cô giáo phản ánh việc các nền tảng quốc tế liên tục thắt chặt tài khoản miễn phí (chỉ cho phép 10–40 học sinh tham gia phòng thi). QuizKen hỗ trợ miễn phí trọn vẹn quy mô lớp học phổ thông tại Việt Nam (**tối ưu 50–100 học sinh/phòng**; với các sự kiện ghép khối hoặc hội trường đông hơn, thầy cô nên chia phòng hoặc liên hệ hỗ trợ trước để đảm bảo đường truyền ổn định).
 
 ### 3. Tự động hóa khâu soạn đề từ giáo án có sẵn
 Thay vì mất cả buổi tối ngồi gõ từng câu hỏi vào form mẫu, thầy cô chỉ cần kéo thả tệp tài liệu bài giảng vào QuizKen. Trí tuệ nhân tạo sẽ tự động nhận biết đâu là câu hỏi, đâu là phương án đúng, phân loại độ khó và gắn nhãn theo thông tư của Bộ Giáo dục.

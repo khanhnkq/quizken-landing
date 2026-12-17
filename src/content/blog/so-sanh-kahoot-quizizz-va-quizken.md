@@ -23,12 +23,12 @@ Mỗi nền tảng có thế mạnh riêng: Kahoot nổi bật về không khí 
 | **Tạo đề bằng AI** | Bản trả phí | Bản trả phí | **Miễn phí hoàn toàn** |
 | **Ngôn ngữ Việt** | Hạn chế | Khá tốt | **Tối ưu 100% tiếng Việt** |
 | **Xuất file PDF** | Không hỗ trợ | Hạn chế | **Xuất PDF Unicode chuẩn** |
-| **Giới hạn người chơi**| Bị giới hạn ở bản Free | Bị giới hạn ở bản Free | **Không giới hạn** |
+| **Giới hạn người chơi**| Bị giới hạn ở bản Free | Bị giới hạn ở bản Free | **Miễn phí cho cả lớp (tối ưu 50–100 người/phòng)** |
 
 ## Khuyên dùng nền tảng nào?
 - Chọn **Kahoot** nếu bạn có ngân sách lớn và muốn tổ chức trò chơi quy mô lớn tại hội trường.
 - Chọn **Quizizz** nếu bạn muốn tận dụng kho câu hỏi tiếng Anh khổng lồ có sẵn.
-- Chọn **QuizKen** nếu bạn cần tạo đề trắc nghiệm học tập bằng AI nhanh chóng, xuất đề thi PDF tiếng Việt cho lớp học vật lý hoặc tổ chức đấu trường multiplayer miễn phí không giới hạn.
+- Chọn **QuizKen** nếu bạn cần tạo đề trắc nghiệm học tập bằng AI nhanh chóng, xuất đề thi PDF tiếng Việt cho lớp học vật lý hoặc tổ chức đấu trường multiplayer miễn phí mượt mà cho quy mô lớp học (50–100 học sinh/phòng).
 
 ## 🙋 Câu hỏi thường gặp (FAQs)
 

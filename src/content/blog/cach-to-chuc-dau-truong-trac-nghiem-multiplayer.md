@@ -29,7 +29,7 @@ Tổ chức đấu trường trắc nghiệm Multiplayer trực tiếp tại l�
 Giáo viên có thể chia lớp thành các đội nhỏ (từ 3-5 học sinh) để các em dùng chung một thiết bị điện thoại kết nối mạng của giáo viên chia sẻ.
 
 ### 2. QuizKen hỗ trợ tối đa bao nhiêu học sinh tham gia đấu trường cùng một lúc?
-Nền tảng của QuizKen được tối ưu hóa để hỗ trợ các phòng chơi multiplayer quy mô từ vài chục học sinh trong lớp học thông thường đến hàng trăm người chơi cùng lúc mà không bị giật lag.
+Nền tảng của QuizKen được tối ưu mượt mà cho quy mô lớp học phổ thông từ **50–100 người chơi/phòng** cùng lúc. Với các sự kiện quy mô lớn hơn (hội trường, liên trường), ban tổ chức nên chia thành nhiều phòng nhỏ hoặc liên hệ trước để được hỗ trợ hạ tầng riêng.
 
 ### 3. Có cần phải đăng ký tài khoản trả phí để mở phòng đấu trường multiplayer không?
-Không. Tính năng tạo phòng chơi trắc nghiệm multiplayer tương tác trực tuyến trên QuizKen hoàn toàn miễn phí và không giới hạn số lượng học sinh tham gia.\n
+Không. Tính năng tạo phòng chơi trắc nghiệm multiplayer tương tác trực tuyến trên QuizKen hoàn toàn miễn phí cho quy mô lớp học phổ thông (50–100 học sinh/phòng).

@@ -29,7 +29,7 @@ graph TD
     A[Tiết Học Trên Lớp] --> B{Mục Tiêu Đánh Giá}
     B -->|Thăm dò ý kiến & Word Cloud| C[Mentimeter - Phù hợp Hội thảo, Thuyết trình]
     B -->|Trắc nghiệm cơ bản tiếng Anh| D[Socrative - Giới hạn 20-50 học sinh bản Free]
-    B -->|Đánh Giá Năng Lực Toàn Diện + AI Tạo Đề| E[QuizKen - Không Giới Hạn Sĩ Số, Chuẩn Bộ GD&ĐT]
+    B -->|Đánh Giá Năng Lực Toàn Diện + AI Tạo Đề| E[QuizKen - Đủ Sĩ Số Cả Lớp 50-100 Em, Chuẩn Bộ GD&ĐT]
 ```
 
 ---
@@ -41,7 +41,7 @@ graph TD
 | **Giao diện & Ngôn ngữ** | 100% Tiếng Việt thân thiện | Tiếng Anh (khá đơn giản) | Tiếng Anh (nhiều tính năng đồ họa) |
 | **Trí tuệ nhân tạo (AI) soạn đề** | Tự động tạo đề từ Word/PDF trong 3 giây | Không có AI tạo đề | Có AI hỗ trợ tạo slide cơ bản |
 | **Hỗ trợ định dạng đề Bộ GD&ĐT** | Đầy đủ: 4 lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn | Chỉ có 4 lựa chọn, Đúng/Sai đơn, Trả lời ngắn | Bình chọn, Đám mây từ (*Word Cloud*), Thang đo |
-| **Giới hạn số học sinh bản Free** | **Không giới hạn** (thoải mái cả lớp 45-50 em) | Tối đa 20 - 50 học sinh/phòng | Tối đa 50 người tham gia/tháng (bản Free rất hạn chế) |
+| **Giới hạn số học sinh bản Free** | **Tối ưu 50–100 học sinh/phòng** (thoải mái cả lớp 45–50 em; sự kiện lớn hơn nên chia phòng) | Tối đa 20 - 50 học sinh/phòng | Tối đa 50 người tham gia/tháng (bản Free rất hạn chế) |
 | **Chế độ xuất đề PDF in ấn** | Có (Tự động trộn 4 mã đề) | Có tải PDF đơn giản | Không hỗ trợ |
 | **Báo cáo phân tích sau giờ học** | Phân tích chi tiết mức độ Bloom, xuất file Excel | Xuất file kết quả cơ bản | Xuất biểu đồ đồ họa |
 | **Chi phí bản nâng cao** | Miễn phí trọn đời tính năng cốt lõi | Từ $89.99/năm | Từ $11.99/tháng (~$143/năm) |

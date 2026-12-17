@@ -68,7 +68,7 @@ Trong bản cập nhật **Hướng C (Bộ Công Cụ Lớp Học Cho Giáo Vi�
   2. **Thanh chuyển đổi chế độ tức thì (`Làm bài Ôn tập` ⇄ `Phòng Thi Thử`):** Ngay trên màn hình máy chiếu, nếu giáo viên muốn học sinh tự luyện có xem giải thích thì bấm tab **`Làm bài Ôn tập`** (`/quiz/play/:id`); nếu muốn kiểm tra 15 phút có đồng hồ đếm ngược, trộn câu hỏi và cảnh báo chuyển tab thì bấm ngay tab **`Phòng Thi Thử`** (`/quiz/exam/:id`). Mã QR trên màn chiếu sẽ tự động cập nhật trong 0,1 giây!
   3. **Kết hợp QR `320×320` + Mã PIN 6 số khổng lồ cho Live Game:** Khi mở từ phòng Host Live Game, màn hình tự động chia thành 2 cột: bên trái là Mã QR trắng sắc nét, bên phải là khung **MÃ PIN PHÒNG THI** chữ vàng cỡ lớn (`text-6xl font-mono`) để học sinh dùng máy tính cũng nhập mã vào ngay được.
   4. **Nút `"Tải ảnh QR (PNG)"`:** Cho phép tải ngay file ảnh `quizken-qr-[ten-de].png` chất lượng cao về máy tính để gửi vào nhóm Zalo phụ huynh/học sinh hoặc dán vào bài giảng PowerPoint.
-* **Ưu điểm:** Miễn phí 100%, không giới hạn số lượng học sinh quét mã cùng lúc, không cần đăng ký gói trả phí để mở tính năng QR.
+* **Ưu điểm:** Miễn phí 100%, tạo và tải mã QR không cần đăng ký gói trả phí, đáp ứng mượt mà cả lớp học phổ thông (phòng Live Arena tối ưu 50–100 học sinh/phòng).
 * **Nhược điểm:** Yêu cầu học sinh có thiết bị có kết nối mạng để mở đường dẫn sau khi quét mã.
 * **Chi phí:** Hoàn toàn miễn phí.
 

@@ -287,7 +287,7 @@ async function supabaseRestFetch<T>(pathAndQuery: string): Promise<T | null> {
         Authorization: `Bearer ${config.anonKey}`,
         Accept: "application/json",
       },
-      next: { revalidate: 3600 },
+      next: { revalidate: 86400 },
       signal: AbortSignal.timeout(8000),
     });
 

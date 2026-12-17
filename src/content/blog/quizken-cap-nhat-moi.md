@@ -31,7 +31,7 @@ Bản nâng cấp **QuizKen AI Studio 3.0** đánh dấu bước chuyển mình 
 | **AI Mindmap & Mastery Heatmap** | Dựng mindmap từ Quiz/PDF/Chủ đề, tô màu độ thành thạo từng nhánh, luyện nhánh yếu, xuất PNG/SVG/MD | `mindmap`: 3/ngày • Lưu tối đa 10 mindmap trên Free • BYOK mở khóa không giới hạn lượt |
 | **AI Co-Editor & Đề tương đương** | Đổi dạng Nhiều lựa chọn ↔ Đúng/Sai 4 ý ↔ Trả lời ngắn, tăng/giảm Bloom, mở rộng 1–10 câu, đổi số liệu | `quick_add`: 10/ngày • `check_content`: 5/ngày • `explanation`: 5/ngày • BYOK mở khóa không giới hạn |
 | **Knowledge Base & Sổ tay lỗ hổng** | Kho tài liệu RAG giảm bịa thông tin + Weakness Profiler gom câu sai tự động | Free lưu tối đa 3 tài liệu KB, 20 đề thi • Đồng bộ từ cả phiên làm bài của Guest |
-| **Live Arena & Thách đấu 1v1** | Hỗ trợ đủ 3 phần GDPT 2018, PIN/QR, Late Join, khôi phục phiên 4 giờ, kèo 1v1 | Mở phòng trực tiếp không giới hạn người tham gia • Chat Quít Quít: 10 lượt/ngày |
+| **Live Arena & Thách đấu 1v1** | Hỗ trợ đủ 3 phần GDPT 2018, PIN/QR, Late Join, khôi phục phiên 4 giờ, kèo 1v1 | Mở phòng trực tiếp miễn phí (tối ưu 50–100 người/phòng; sự kiện lớn hơn nên chia phòng hoặc liên hệ hỗ trợ) • Chat Quít Quít: 10 lượt/ngày |
 
 ---
 

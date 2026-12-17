@@ -44,9 +44,9 @@ Dưới đây là bảng tổng hợp các tiêu chí kỹ thuật và trải ng
 | :--- | :--- | :--- | :--- |
 | **Giao diện ngôn ngữ** | 100% Tiếng Việt thân thiện | Tiếng Anh | Tiếng Anh |
 | **Tạo đề bằng AI** | Tự động tạo từ văn bản/PDF theo SGK GDPT 2018 (3 giây) | Không có (Phải nhập tay hoặc tìm đề có sẵn) | Giới hạn tạo đề AI đơn giản |
-| **Độ trễ & Tốc độ mạng** | Server Việt Nam cực nhanh, không lag giật | Server Mỹ, dễ nghẽn mạng giờ cao điểm | Server Mỹ, kết nối đôi khi chập chờn |
+| **Độ trễ & Tốc độ mạng** | Hạ tầng khu vực Đông Nam Á ổn định, độ trễ thấp tại Việt Nam | Server Mỹ, dễ nghẽn mạng giờ cao điểm | Server Mỹ, kết nối đôi khi chập chờn |
 | **Dạng câu hỏi hỗ trợ** | 4 lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn, Flashcard | 4 lựa chọn đơn thuần | 4 lựa chọn, gõ chữ ngắn |
-| **Giới hạn bản Miễn phí** | Không giới hạn số người chơi trong lớp | Tối đa 60 người chơi | Tối đa 5 người chơi (Free rất hạn chế) |
+| **Giới hạn bản Miễn phí** | Miễn phí cho cả lớp (tối ưu 50–100 người/phòng; sự kiện lớn hơn nên chia phòng) | Tối đa 60 người chơi | Tối đa 5 người chơi (Free rất hạn chế) |
 | **Báo cáo & Phân tích điểm** | Phân tích chi tiết từng mức độ tư duy Bloom | Báo cáo cơ bản | Báo cáo cơ bản |
 | **Xuất đề PDF in ấn** | Có (Trộn mã đề tự động) | Không hỗ trợ | Không hỗ trợ |
 

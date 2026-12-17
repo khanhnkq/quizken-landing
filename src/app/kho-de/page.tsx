@@ -14,7 +14,7 @@ import { buildConversionUrl } from "@/lib/conversion";
 import { fetchPublicQuizzes } from "@/lib/publicQuizzes";
 import { KhoDeExplorer } from "@/components/kho-de/KhoDeExplorer";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const PAGE_TITLE = "Kho Đề Thi Trắc Nghiệm Cộng Đồng Có Đáp Án Miễn Phí";
 const PAGE_DESCRIPTION =

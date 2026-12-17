@@ -22,8 +22,12 @@ import { buildConversionUrl } from "@/lib/conversion";
 import { fetchPublicQuizBySlug } from "@/lib/publicQuizzes";
 import { PublicQuizPreview } from "@/components/kho-de/PublicQuizPreview";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
 
 type RouteParams = {
   slug: string;

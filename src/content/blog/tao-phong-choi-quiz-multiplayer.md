@@ -50,4 +50,4 @@ Người chơi chỉ cần quét QR hoặc vào link nhập mã PIN, điền bi�
 - **Âm nhạc nền:** Bật/tắt âm thanh nền game show sôi động.
 - **Đảo câu hỏi/đáp án:** Bật tính năng này để hạn chế tối đa việc người chơi nhìn bài nhau.
 
-Tạo phòng chơi quiz trên QuizKen cực kỳ đơn giản, trực quan và đặc biệt là không giới hạn số lượng người tham gia miễn phí. Hãy trải nghiệm ngay hôm nay để có những giây phút thi tài kịch tính cùng học sinh hoặc bạn bè!
+Tạo phòng chơi quiz trên QuizKen cực kỳ đơn giản, trực quan và hoàn toàn miễn phí cho quy mô lớp học phổ thông (tối ưu 50–100 người/phòng; với sự kiện đông hơn, bạn nên chia nhiều phòng nhỏ hoặc liên hệ hỗ trợ trước). Hãy trải nghiệm ngay hôm nay để có những giây phút thi tài kịch tính cùng học sinh hoặc bạn bè!

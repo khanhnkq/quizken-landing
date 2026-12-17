@@ -22,11 +22,11 @@ Nếu bạn đang tìm kiếm một giải pháp **Kahoot alternative miễn ph�
 **QuizKen** là nền tảng game trắc nghiệm tương tác thế hệ mới được phát triển dành riêng cho thị trường Việt Nam.
 
 - **Ưu điểm vượt trội:**
-  - Hoàn toàn miễn phí, không giới hạn số lượng người chơi tham gia phòng.
+  - Hoàn toàn miễn phí cho quy mô lớp học phổ thông (tối ưu 50–100 người/phòng; sự kiện lớn hơn nên chia phòng hoặc liên hệ hỗ trợ trước).
   - Tích hợp AI tạo bộ câu hỏi tự động từ chủ đề hoặc file tài liệu chỉ trong 30 giây.
   - Giao diện tiếng Việt 100%, cực kỳ dễ sử dụng cho cả giáo viên lớn tuổi và học sinh tiểu học.
   - Hỗ trợ xuất đề PDF chuyên nghiệp để in ra giấy.
-- **Phù hợp nhất cho:** Giáo viên Việt Nam muốn tổ chức trò chơi quiz sôi động trên lớp mà không lo giới hạn số lượng học sinh.
+- **Phù hợp nhất cho:** Giáo viên Việt Nam muốn tổ chức trò chơi quiz sôi động cho trọn vẹn sĩ số lớp học (40–100 học sinh) mà không cần nâng cấp gói trả phí.
 
 ## 2. Quizizz
 

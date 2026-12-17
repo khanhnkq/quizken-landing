@@ -70,7 +70,7 @@ Nhiều thầy cô e ngại việc tổ chức game show vì sợ mất thời g
 QuizKen được tối ưu hóa băng thông siêu nhẹ, chỉ tiêu tốn vài kilobytes dữ liệu cho mỗi câu hỏi, hoạt động mượt mà ngay cả trên mạng 3G/4G cơ bản.
 
 ### 2. Tổ chức trò chơi trên QuizKen có bị giới hạn số người chơi không?
-Hoàn toàn **miễn phí (free)** cho các lớp học từ 30 đến hơn 100 học sinh tham gia thi đấu cùng lúc mà không lo gián đoạn.
+Hoàn toàn **miễn phí (free)** và tối ưu mượt mà cho các lớp học từ **50–100 học sinh/phòng** tham gia thi đấu cùng lúc. Với sự kiện đông hơn, thầy cô nên chia thành nhiều phòng nhỏ hoặc liên hệ hỗ trợ trước.
 
 ### 3. Giáo viên có thể tùy chỉnh thời gian trả lời cho từng câu hỏi không?
 Có. Thầy cô có thể cài đặt thời gian linh hoạt từ 10 giây, 20 giây đến 60 giây tùy thuộc vào độ khó của bài toán.

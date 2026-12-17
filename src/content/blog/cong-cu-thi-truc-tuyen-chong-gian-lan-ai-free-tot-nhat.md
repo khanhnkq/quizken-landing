@@ -42,7 +42,7 @@ graph TD
 
 | Nền tảng | Cơ chế Chống gian lận | Sinh đề tự động bằng AI | Gói Miễn Phí (Free Tier) | Phù hợp với |
 | :--- | :--- | :--- | :--- | :--- |
-| **QuizKen** | Xáo câu hỏi đa chiều, phát hiện chuyển tab, khóa copy-paste, mã PIN phòng | **Có (RAG AI + KaTeX)** tạo đề từ file PDF/Word chỉ trong 30s | **Miễn phí (Free 100%)** không giới hạn số học sinh trong lớp | Trường học, giáo viên bộ môn, trung tâm luyện thi |
+| **QuizKen** | Xáo câu hỏi đa chiều, phát hiện chuyển tab, khóa copy-paste, mã PIN phòng | **Có (RAG AI + KaTeX)** tạo đề từ file PDF/Word chỉ trong 30s | **Miễn phí (Free 100%)** cho trọn vẹn sĩ số lớp học (Live Arena tối ưu 50–100 học sinh/phòng) | Trường học, giáo viên bộ môn, trung tâm luyện thi |
 | **Google Forms** | Rất yếu (học sinh dễ chia sẻ đáp án hoặc xem mã nguồn) | Không có (phải nhập thủ công từng câu) | Miễn phí | Khảo sát ý kiến, bài kiểm tra không tính điểm |
 | **Microsoft Forms** | Cơ bản (hỗ trợ xáo câu hỏi) | Không có tính năng AI sinh đề chuyên sâu | Giới hạn theo tài khoản Office 365 Edu | Trường học có sẵn hệ sinh thái Microsoft |
 | **Azota** | Phát hiện rời màn hình cơ bản | Hỗ trợ import file Word có sẵn | Tính phí đối với các tính năng nâng cao | Giáo viên chấm bài tự luận qua ảnh |
