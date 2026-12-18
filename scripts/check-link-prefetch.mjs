@@ -27,7 +27,8 @@ function getNextLinkIdentifiers(sourceFile) {
       !ts.isImportDeclaration(stmt) ||
       !ts.isStringLiteral(stmt.moduleSpecifier) ||
       stmt.moduleSpecifier.text !== "next/link" ||
-      !stmt.importClause
+      !stmt.importClause ||
+      stmt.importClause.isTypeOnly
     ) {
       continue;
     }
@@ -39,21 +40,40 @@ function getNextLinkIdentifiers(sourceFile) {
     const bindings = stmt.importClause.namedBindings;
     if (bindings && ts.isNamedImports(bindings)) {
       for (const el of bindings.elements) {
+        if (el.isTypeOnly) {
+          continue;
+        }
         const importedName = el.propertyName ? el.propertyName.text : el.name.text;
         if (importedName === "default") {
           names.add(el.name.text);
         }
       }
+    } else if (bindings && ts.isNamespaceImport(bindings)) {
+      names.add(`${bindings.name.text}.default`);
     }
   }
 
   return names;
 }
 
-function hasPrefetchFalse(attributes, sourceFile) {
+function getJsxTagName(tagName, sourceFile) {
+  if (ts.isPropertyAccessExpression(tagName)) {
+    return `${getJsxTagName(tagName.expression, sourceFile)}.${tagName.name.text}`;
+  }
+  return tagName.getText(sourceFile);
+}
+
+function getPrefetchViolation(attributes, sourceFile) {
   let effectivePrefetch = null;
 
   for (const prop of attributes.properties) {
+    if (ts.isJsxSpreadAttribute(prop)) {
+      if (effectivePrefetch === false) {
+        effectivePrefetch = "overridden-by-spread";
+      }
+      continue;
+    }
+
     if (ts.isJsxAttribute(prop) && prop.name.getText(sourceFile) === "prefetch") {
       if (
         prop.initializer &&
@@ -68,7 +88,16 @@ function hasPrefetchFalse(attributes, sourceFile) {
     }
   }
 
-  return effectivePrefetch === false;
+  if (effectivePrefetch === false) {
+    return null;
+  }
+  if (effectivePrefetch === "overridden-by-spread") {
+    return "spread attribute after prefetch={false} may override it";
+  }
+  if (effectivePrefetch === "non-false") {
+    return "prefetch must be explicitly set to {false}";
+  }
+  return "missing prefetch={false}";
 }
 
 function main() {
@@ -103,10 +132,11 @@ function main() {
 
     const visit = (node) => {
       if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-        const tagName = node.tagName.getText(sourceFile);
+        const tagName = getJsxTagName(node.tagName, sourceFile);
         if (linkIdentifiers.has(tagName)) {
           totalLinks += 1;
-          if (!hasPrefetchFalse(node.attributes, sourceFile)) {
+          const reason = getPrefetchViolation(node.attributes, sourceFile);
+          if (reason) {
             const { line, character } = sourceFile.getLineAndCharacterOfPosition(
               node.getStart(sourceFile)
             );
@@ -115,6 +145,7 @@ function main() {
               line: line + 1,
               column: character + 1,
               tagName,
+              reason,
             });
           }
         }
@@ -127,10 +158,10 @@ function main() {
 
   if (violations.length > 0) {
     console.error(
-      `Found ${violations.length} <Link> component(s) missing prefetch={false} (checked ${totalLinks} total):`
+      `Found ${violations.length} <Link> component(s) failing prefetch={false} guard (checked ${totalLinks} total):`
     );
     for (const v of violations) {
-      console.error(`  - ${v.file}:${v.line}:${v.column} (<${v.tagName}>)`);
+      console.error(`  - ${v.file}:${v.line}:${v.column} (<${v.tagName}>): ${v.reason}`);
     }
     process.exit(1);
   }

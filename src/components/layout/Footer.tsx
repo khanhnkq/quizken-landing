@@ -178,8 +178,8 @@ export function Footer() {
           <p>Phát triển bởi đội ngũ QuizKen</p>
           <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
             <Link
-              prefetch={false}
               href="/privacy"
+              prefetch={false}
               className="transition-colors hover:text-foreground"
             >
               Chính sách bảo mật
