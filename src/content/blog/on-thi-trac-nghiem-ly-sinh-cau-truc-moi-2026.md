@@ -2,7 +2,7 @@
 title: "Chiến Lược Ôn Thi Trắc Nghiệm Vật Lý & Sinh Học Theo Cấu Trúc Đề Mới THPT 2026"
 description: "Bí quyết giải nhanh câu hỏi trắc nghiệm Đúng/Sai và Trả lời ngắn môn Vật lý & Sinh học theo ma trận đề thi THPT 2026 giúp thí sinh chinh phục điểm 9+."
 date: 2026-07-22
-updated: 2026-12-16
+updated: 2026-12-18
 slug: on-thi-trac-nghiem-ly-sinh-cau-truc-moi-2026
 category: huong-dan
 cover: /images/blog/seo_on_thi_trac_nghiem_ly_sinh_2026.png
@@ -62,5 +62,7 @@ Dạng Trả lời ngắn môn Vật lý và Sinh học yêu cầu bạn ghi đ�
 3. **Giải thích đáp án tức thì:** Xem lời giải chi tiết cho từng ý `a), b), c), d)` ngay sau khi nộp bài.
 
 Học sinh chuẩn bị cho kỳ thi 2027 có thể đọc thêm [phân tích đề Vật lý THPT 2026 và lộ trình luyện 3 phần bằng AI](/blog/on-thi-vat-ly-thpt-2027-phan-tich-de-2026-luyen-3-phan-ai), trong đó có bảng phân bổ 50 phút và quy trình tạo bài tập tương đương sau mỗi lỗi sai.
+
+Với môn Sinh học, bạn có thể tiếp tục bằng [phân tích đề Sinh học THPT 2026 và lộ trình luyện 3 phần bằng AI](/blog/on-thi-sinh-hoc-thpt-2027-phan-tich-de-2026-luyen-3-phan-ai) để hiểu cách đề khai thác dữ liệu thí nghiệm, sơ đồ cơ chế và bài tập di truyền xuyên suốt ba khối lớp.
 
 > **Tập dượt ngay:** [Làm thử đề thi trắc nghiệm Vật lý & Sinh học 2026 trên QuizKen](https://www.quizken.com) để tự tin đạt điểm 9+!
