@@ -120,6 +120,7 @@ export default function CongCuHubPage() {
                     <tr key={tool.slug} className="hover:bg-foreground/[0.02]">
                       <td className="py-3.5 pr-4 font-semibold text-foreground">
                         <Link
+                          prefetch={false}
                           href={`/cong-cu/${tool.slug}`}
                           className="hover:text-primary transition-colors"
                         >
@@ -134,6 +135,7 @@ export default function CongCuHubPage() {
                       </td>
                       <td className="py-3.5 text-right">
                         <Link
+                          prefetch={false}
                           href={`/cong-cu/${tool.slug}`}
                           className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline"
                         >

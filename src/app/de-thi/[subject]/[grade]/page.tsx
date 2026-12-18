@@ -298,15 +298,16 @@ export default async function PseoPage(props: {
             aria-label="Breadcrumb"
             className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
           >
-            <Link href="/" className="transition-colors hover:text-primary">
+            <Link prefetch={false} href="/" className="transition-colors hover:text-primary">
               Trang chủ
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />
-            <Link href="/de-thi" className="transition-colors hover:text-primary">
+            <Link prefetch={false} href="/de-thi" className="transition-colors hover:text-primary">
               Đề thi
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />
             <Link
+              prefetch={false}
               href={`/de-thi/${subject}`}
               className="transition-colors hover:text-primary"
             >
@@ -710,6 +711,7 @@ export default async function PseoPage(props: {
                       const icon = SUBJECT_ICONS[s.slug] || "📚";
                       return (
                         <Link
+                          prefetch={false}
                           key={s.slug}
                           href={`/de-thi/${s.slug}/${grade}`}
                           className="group flex h-10 items-center justify-between gap-2 rounded-xl border-0 shadow-none bg-foreground/[0.04] dark:bg-foreground/[0.06] px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/[0.08]"
@@ -741,6 +743,7 @@ export default async function PseoPage(props: {
                   <div className="grid gap-2.5 sm:grid-cols-3">
                     {otherGrades.map((g) => (
                       <Link
+                        prefetch={false}
                         key={g.slug}
                         href={`/de-thi/${subject}/${g.slug}`}
                         className="group flex h-10 items-center justify-between gap-2 rounded-xl border-0 shadow-none bg-foreground/[0.04] dark:bg-foreground/[0.06] px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08]"
@@ -764,6 +767,7 @@ export default async function PseoPage(props: {
                   </h2>
                   <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                     <Link
+                      prefetch={false}
                       href="/de-thi"
                       className="group flex h-10 items-center justify-between rounded-xl bg-foreground/[0.04] dark:bg-foreground/[0.06] px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08]"
                     >
@@ -771,6 +775,7 @@ export default async function PseoPage(props: {
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
                     </Link>
                     <Link
+                      prefetch={false}
                       href={`/de-thi/${subject}`}
                       className="group flex h-10 items-center justify-between rounded-xl bg-foreground/[0.04] dark:bg-foreground/[0.06] px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08]"
                     >
@@ -778,6 +783,7 @@ export default async function PseoPage(props: {
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
                     </Link>
                     <Link
+                      prefetch={false}
                       href="/kho-de"
                       className="group flex h-10 items-center justify-between rounded-xl bg-foreground/[0.04] dark:bg-foreground/[0.06] px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08]"
                     >
@@ -785,6 +791,7 @@ export default async function PseoPage(props: {
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
                     </Link>
                     <Link
+                      prefetch={false}
                       href="/cong-cu"
                       className="group flex h-10 items-center justify-between rounded-xl bg-foreground/[0.04] dark:bg-foreground/[0.06] px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08]"
                     >

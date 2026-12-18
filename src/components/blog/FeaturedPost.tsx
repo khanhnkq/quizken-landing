@@ -46,7 +46,7 @@ export function FeaturedPost({ post }: { post: Post }) {
             )}
 
             <h2 className="font-heading text-2xl sm:text-3xl font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
-              <Link href={`/blog/${frontmatter.slug}`} className="after:absolute after:inset-0">
+              <Link prefetch={false} href={`/blog/${frontmatter.slug}`} className="after:absolute after:inset-0">
                 {frontmatter.title}
               </Link>
             </h2>

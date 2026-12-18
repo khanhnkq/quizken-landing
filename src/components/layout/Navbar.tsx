@@ -47,6 +47,7 @@ export function Navbar() {
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Điều hướng chính">
           {NAV_LINKS.map((item) => (
             <Link
+              prefetch={false}
               key={item.href}
               href={item.href}
               className="h-10 inline-flex items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
@@ -92,6 +93,7 @@ export function Navbar() {
           <Container className="flex flex-col gap-1.5 py-4">
             {NAV_LINKS.map((item) => (
               <Link
+                prefetch={false}
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}

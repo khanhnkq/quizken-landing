@@ -159,6 +159,7 @@ export function Footer() {
                       </a>
                     ) : (
                       <Link
+                        prefetch={false}
                         href={link.href}
                         className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                       >
@@ -177,6 +178,7 @@ export function Footer() {
           <p>Phát triển bởi đội ngũ QuizKen</p>
           <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
             <Link
+              prefetch={false}
               href="/privacy"
               className="transition-colors hover:text-foreground"
             >

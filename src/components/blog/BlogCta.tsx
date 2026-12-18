@@ -50,6 +50,7 @@ export function BlogCta({ category, tags }: BlogCtaProps = {}) {
           </span>
 
           <Link
+            prefetch={false}
             href="/cong-cu"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary sm:text-sm"
           >
@@ -138,6 +139,7 @@ export function BlogCta({ category, tags }: BlogCtaProps = {}) {
 
           <div className="flex shrink-0 items-center gap-2">
             <Link
+              prefetch={false}
               href="/pro-mien-phi"
               className="text-xs font-semibold text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
             >

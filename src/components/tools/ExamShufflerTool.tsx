@@ -669,6 +669,7 @@ export function ExamShufflerTool() {
           </p>
         </div>
         <Link
+          prefetch={false}
           href={appLink("/quiz/create")}
           target="_blank"
           rel="noopener noreferrer"

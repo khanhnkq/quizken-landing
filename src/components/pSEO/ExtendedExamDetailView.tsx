@@ -157,11 +157,12 @@ export function ExtendedExamDetailView({
             aria-label="Breadcrumb"
             className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
           >
-            <Link href="/" className="transition-colors hover:text-primary">
+            <Link prefetch={false} href="/" className="transition-colors hover:text-primary">
               Trang chủ
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />
             <Link
+              prefetch={false}
               href="/de-thi"
               className="transition-colors hover:text-primary"
             >
@@ -169,6 +170,7 @@ export function ExtendedExamDetailView({
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />
             <Link
+              prefetch={false}
               href={hubMeta.path}
               className="transition-colors hover:text-primary"
             >
@@ -514,6 +516,7 @@ export function ExtendedExamDetailView({
                     <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
                       {siblingExams.map((item) => (
                         <Link
+                          prefetch={false}
                           key={item.slug}
                           href={`/de-thi/${item.hub}/${item.slug}`}
                           className="group flex items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08] dark:bg-foreground/[0.06]"
@@ -534,6 +537,7 @@ export function ExtendedExamDetailView({
                       Công Cụ Hỗ Trợ &amp; Hệ Thống Đề Thi Khác
                     </h2>
                     <Link
+                      prefetch={false}
                       href="/cong-cu"
                       className="text-xs font-semibold text-primary hover:underline"
                     >
@@ -543,6 +547,7 @@ export function ExtendedExamDetailView({
                   <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
                     {entry.relatedTools.map((tool) => (
                       <Link
+                        prefetch={false}
                         key={tool.href}
                         href={tool.href}
                         className="group flex items-center justify-between gap-2 rounded-xl bg-primary/10 px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-primary/15"
@@ -555,6 +560,7 @@ export function ExtendedExamDetailView({
                       </Link>
                     ))}
                     <Link
+                      prefetch={false}
                       href="/kho-de"
                       className="group flex items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08] dark:bg-foreground/[0.06]"
                     >
@@ -565,6 +571,7 @@ export function ExtendedExamDetailView({
                     </Link>
                     {otherHubs.map((hub) => (
                       <Link
+                        prefetch={false}
                         key={hub.key}
                         href={hub.path}
                         className="group flex items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08] dark:bg-foreground/[0.06]"

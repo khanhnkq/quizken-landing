@@ -108,11 +108,11 @@ export default async function SubjectHubPage(props: {
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
           >
-            <Link href="/" className="transition-colors hover:text-primary">
+            <Link prefetch={false} href="/" className="transition-colors hover:text-primary">
               Trang chủ
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />
-            <Link href="/de-thi" className="transition-colors hover:text-primary">
+            <Link prefetch={false} href="/de-thi" className="transition-colors hover:text-primary">
               Đề thi
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />
@@ -229,6 +229,7 @@ export default async function SubjectHubPage(props: {
                 const gradeQuestions = getQuestionsForSubjectGrade(subData, gr.slug);
                 return (
                   <Link
+                    prefetch={false}
                     key={gr.slug}
                     href={`/de-thi/${subData.slug}/${gr.slug}`}
                     className="group flex flex-col justify-between rounded-2xl border border-border/70 bg-card/85 p-6 shadow-none transition-colors hover:border-primary/50"
@@ -275,6 +276,7 @@ export default async function SubjectHubPage(props: {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {otherSubjects.map((s) => (
                 <Link
+                  prefetch={false}
                   key={s.slug}
                   href={`/de-thi/${s.slug}`}
                   className="group flex h-11 items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] dark:bg-foreground/[0.06] px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08]"

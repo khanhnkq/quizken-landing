@@ -14,6 +14,7 @@ export function RelatedPosts({ posts }: { posts: Post[] }) {
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
           <Link
+            prefetch={false}
             key={post.frontmatter.slug}
             href={`/blog/${post.frontmatter.slug}`}
             className="group flex flex-col overflow-hidden rounded-2xl bg-card/85 border border-border/70 shadow-none backdrop-blur-none p-5 transition-colors hover:border-border"

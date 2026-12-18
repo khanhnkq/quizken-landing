@@ -174,6 +174,7 @@ export default function MeoPage() {
 
               <div className="lg:col-span-5">
                 <Link
+                  prefetch={false}
                   href="/blog/bat-reader-mode-cho-studocu-vn-va-scribd-khong-banner-quang-cao"
                   className="group block rounded-xl border-0 bg-foreground/[0.04] p-2 shadow-none transition-colors hover:bg-foreground/[0.07] dark:bg-foreground/[0.06]"
                 >
@@ -210,24 +211,28 @@ export default function MeoPage() {
 
             <div className="flex flex-wrap items-center gap-2">
               <Link
+                prefetch={false}
                 href="/meo"
                 className="inline-flex h-9 items-center justify-center rounded-xl border-0 bg-primary px-4 font-heading text-xs font-semibold text-primary-foreground shadow-none"
               >
                 Mẹo & Tool
               </Link>
               <Link
+                prefetch={false}
                 href="/blog/category/meo-hoc-tap"
                 className="inline-flex h-9 items-center justify-center rounded-xl border-0 bg-foreground/[0.04] px-4 font-heading text-xs font-semibold text-muted-foreground shadow-none transition-colors hover:bg-foreground/[0.08] hover:text-foreground dark:bg-foreground/[0.06]"
               >
                 Mẹo học tập
               </Link>
               <Link
+                prefetch={false}
                 href="/blog/category/ai-giao-duc"
                 className="inline-flex h-9 items-center justify-center rounded-xl border-0 bg-foreground/[0.04] px-4 font-heading text-xs font-semibold text-muted-foreground shadow-none transition-colors hover:bg-foreground/[0.08] hover:text-foreground dark:bg-foreground/[0.06]"
               >
                 AI giáo dục
               </Link>
               <Link
+                prefetch={false}
                 href="/blog"
                 className="inline-flex h-9 items-center justify-center rounded-xl border-0 bg-foreground/[0.04] px-4 font-heading text-xs font-semibold text-muted-foreground shadow-none transition-colors hover:bg-foreground/[0.08] hover:text-foreground dark:bg-foreground/[0.06]"
               >

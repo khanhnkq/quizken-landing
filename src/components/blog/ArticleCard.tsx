@@ -35,7 +35,7 @@ export function ArticleCard({ post }: { post: Post }) {
 
       <div className="flex flex-1 flex-col p-6 gap-3">
         <h2 className="font-heading text-lg sm:text-xl font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
-          <Link href={`/blog/${frontmatter.slug}`} className="after:absolute after:inset-0">
+          <Link prefetch={false} href={`/blog/${frontmatter.slug}`} className="after:absolute after:inset-0">
             {frontmatter.title}
           </Link>
         </h2>

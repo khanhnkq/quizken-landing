@@ -328,6 +328,7 @@ export function VstepScoreCalculator() {
               <span>{copied ? "Đã sao chép bảng điểm!" : "Sao chép kết quả VSTEP"}</span>
             </button>
             <Link
+              prefetch={false}
               href="/de-thi/chung-chi/vstep-b1-b2"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-foreground/[0.1]"
             >

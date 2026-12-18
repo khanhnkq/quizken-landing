@@ -46,7 +46,7 @@ export default function EnglishToolsHubPage() {
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-muted-foreground sm:text-sm"
           >
-            <Link href="/" className="hover:text-foreground transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-foreground transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />
@@ -84,6 +84,7 @@ export default function EnglishToolsHubPage() {
           <section className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {EN_TOOLS_CATALOG.map((tool) => (
               <Link
+                prefetch={false}
                 key={tool.slug}
                 href={`/tools/${tool.slug}`}
                 className="group flex flex-col justify-between rounded-2xl border border-border/70 bg-card/85 p-6 transition-colors hover:border-primary/50"

@@ -179,6 +179,7 @@ export function ToolsHubClient() {
           const Icon = TOOL_ICONS[tool.slug] ?? Calculator;
           return (
             <Link
+              prefetch={false}
               key={tool.slug}
               href={`/cong-cu/${tool.slug}`}
               className="group flex flex-col justify-between rounded-2xl border border-border/70 bg-card/85 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60"

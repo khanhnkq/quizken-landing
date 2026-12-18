@@ -109,6 +109,7 @@ export function BlogList({ posts, initialCategory = null }: BlogListProps) {
 
         <nav aria-label="Danh mục blog" className="flex flex-wrap items-center gap-1.5">
           <Link
+            prefetch={false}
             href="/blog"
             className={cn(
               "inline-flex items-center justify-center h-9 px-3.5 rounded-xl border-0 shadow-none text-xs sm:text-sm font-heading font-semibold transition-colors whitespace-nowrap",
@@ -123,6 +124,7 @@ export function BlogList({ posts, initialCategory = null }: BlogListProps) {
             const isActive = selectedCategory === cat.slug;
             return (
               <Link
+                prefetch={false}
                 key={cat.slug}
                 href={`/blog/category/${cat.slug}`}
                 className={cn(

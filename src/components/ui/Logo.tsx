@@ -15,6 +15,7 @@ export function Logo({
 }) {
   return (
     <Link
+      prefetch={false}
       href="/"
       className={cn("inline-flex items-center gap-2", className)}
       aria-label="QuizKen - Trang chủ"

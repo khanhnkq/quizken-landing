@@ -129,7 +129,7 @@ export default function HomePage() {
                     </div>
 
                     <h3 className="font-heading text-xl font-bold text-foreground">
-                      <Link href={hub.href} className="hover:text-primary transition-colors">
+                      <Link prefetch={false} href={hub.href} className="hover:text-primary transition-colors">
                         {hub.title}
                       </Link>
                     </h3>
@@ -141,6 +141,7 @@ export default function HomePage() {
                     <div className="flex flex-wrap gap-2 pt-1">
                       {hub.quickLinks.map((ql) => (
                         <Link
+                          prefetch={false}
                           key={ql.href}
                           href={ql.href}
                           className="rounded-lg bg-foreground/[0.04] dark:bg-foreground/[0.06] px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-foreground/[0.08] hover:text-primary"
@@ -152,6 +153,7 @@ export default function HomePage() {
                   </div>
 
                   <Link
+                    prefetch={false}
                     href={hub.href}
                     className="group inline-flex items-center justify-between rounded-xl bg-foreground/[0.04] dark:bg-foreground/[0.06] px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-foreground/[0.08]"
                   >

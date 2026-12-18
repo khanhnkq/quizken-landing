@@ -98,6 +98,7 @@ export function FinalCta() {
 
               <div className="pt-0.5">
                 <Link
+                  prefetch={false}
                   href="/pro-mien-phi"
                   className="inline-flex items-center text-xs sm:text-sm font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
                 >

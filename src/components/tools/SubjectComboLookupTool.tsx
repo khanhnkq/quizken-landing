@@ -210,6 +210,7 @@ export function SubjectComboLookupTool() {
                 </div>
 
                 <Link
+                  prefetch={false}
                   href="/cong-cu/tinh-diem-xet-hoc-ba-thpt-2027"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                 >

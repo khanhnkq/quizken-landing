@@ -163,6 +163,7 @@ export function ReferralProSection() {
         <p className="mt-3 text-center text-xs text-muted-foreground">
           Không tự gia hạn trừ tiền • Xem đầy đủ điều kiện &amp; bảng so sánh{" "}
           <Link
+            prefetch={false}
             href="/pro-mien-phi"
             className="font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
           >

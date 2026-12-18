@@ -541,6 +541,7 @@ export default function ProMienPhiPage() {
               </h2>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Link
+                  prefetch={false}
                   href="/blog/cach-nhan-2-tuan-den-42-ngay-quizken-pro-mien-phi"
                   className="group flex items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] p-4 text-sm font-semibold text-foreground transition-colors hover:bg-primary/10 hover:text-primary dark:bg-foreground/[0.06]"
                 >
@@ -548,6 +549,7 @@ export default function ProMienPhiPage() {
                   <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/blog/so-sanh-quizken-free-byok-va-pro-42-ngay-mien-phi"
                   className="group flex items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] p-4 text-sm font-semibold text-foreground transition-colors hover:bg-primary/10 hover:text-primary dark:bg-foreground/[0.06]"
                 >
@@ -555,6 +557,7 @@ export default function ProMienPhiPage() {
                   <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/howtouse"
                   className="group flex items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] p-4 text-sm font-semibold text-foreground transition-colors hover:bg-primary/10 hover:text-primary dark:bg-foreground/[0.06]"
                 >
@@ -562,6 +565,7 @@ export default function ProMienPhiPage() {
                   <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/cong-cu"
                   className="group flex items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] p-4 text-sm font-semibold text-foreground transition-colors hover:bg-primary/10 hover:text-primary dark:bg-foreground/[0.06]"
                 >

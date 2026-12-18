@@ -368,6 +368,7 @@ export function HskJlptCalculatorTool() {
             </div>
 
             <Link
+              prefetch={false}
               href="/de-thi/chung-chi/jlpt"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-heading font-bold text-primary-foreground hover:opacity-90"
             >
@@ -528,6 +529,7 @@ export function HskJlptCalculatorTool() {
             </div>
 
             <Link
+              prefetch={false}
               href="/de-thi/chung-chi/hsk"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-heading font-bold text-primary-foreground hover:opacity-90"
             >

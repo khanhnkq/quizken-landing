@@ -64,7 +64,7 @@ export default async function KhoDePage() {
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
           >
-            <Link href="/" className="transition-colors hover:text-primary">
+            <Link prefetch={false} href="/" className="transition-colors hover:text-primary">
               Trang chủ
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />

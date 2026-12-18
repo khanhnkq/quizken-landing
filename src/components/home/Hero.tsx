@@ -155,6 +155,7 @@ export function Hero() {
 
             <div className="flex justify-center lg:justify-start">
               <Link
+                prefetch={false}
                 href="/pro-mien-phi"
                 className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-primary transition-colors hover:bg-primary/15"
               >

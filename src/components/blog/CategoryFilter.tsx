@@ -20,6 +20,7 @@ export function CategoryFilter() {
       className="rounded-2xl bg-card/85 border border-border/70 shadow-none backdrop-blur-none p-2 flex flex-wrap gap-1.5"
     >
       <Link
+        prefetch={false}
         href="/blog"
         className={cn(
           "inline-flex items-center justify-center h-9 px-3.5 rounded-xl border-0 shadow-none text-sm font-heading font-semibold transition-colors whitespace-nowrap",
@@ -34,6 +35,7 @@ export function CategoryFilter() {
         const isActive = currentCategory === cat.slug;
         return (
           <Link
+            prefetch={false}
             key={cat.slug}
             href={`/blog/category/${cat.slug}`}
             className={cn(

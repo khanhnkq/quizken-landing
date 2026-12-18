@@ -154,6 +154,7 @@ export function KhoDeExplorer({ quizzes }: { quizzes: PublicQuizSummary[] }) {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CURATED_EXAM_HUBS.map((hub) => (
             <Link
+              prefetch={false}
               key={hub.href}
               href={hub.href}
               className="group flex flex-col justify-between rounded-2xl border border-border/70 bg-card/85 p-6 shadow-none transition-colors hover:border-primary/50"
@@ -291,6 +292,7 @@ export function KhoDeExplorer({ quizzes }: { quizzes: PublicQuizSummary[] }) {
 
                 <h3 className="mt-3 line-clamp-2 font-heading text-lg font-bold leading-snug text-foreground">
                   <Link
+                    prefetch={false}
                     href={`/kho-de/${quiz.slug}`}
                     className="transition-colors hover:text-primary"
                   >
@@ -378,6 +380,7 @@ export function KhoDeExplorer({ quizzes }: { quizzes: PublicQuizSummary[] }) {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CURATED_EXAM_HUBS.slice(1).map((hub) => (
             <Link
+              prefetch={false}
               key={hub.href}
               href={hub.href}
               className="group flex items-center justify-between gap-2 rounded-xl bg-foreground/[0.04] p-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.08] dark:bg-foreground/[0.06]"

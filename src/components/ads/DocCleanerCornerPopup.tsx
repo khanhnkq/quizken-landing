@@ -139,6 +139,7 @@ export function DocCleanerCornerPopup() {
         </a>
         {!isMeoPage ? (
           <Link
+            prefetch={false}
             href="/meo"
             onClick={() => setVisible(false)}
             className="inline-flex h-10 shrink-0 items-center rounded-xl px-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none"

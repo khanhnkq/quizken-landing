@@ -796,6 +796,7 @@ export default function HowToUsePage() {
                       </span>
                       {step.relatedLinks.map((link) => (
                         <Link
+                          prefetch={false}
                           key={link.href}
                           href={link.href}
                           className="inline-flex items-center gap-1 rounded-lg bg-foreground/[0.04] px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-foreground/[0.08] dark:bg-foreground/[0.06]"
@@ -862,6 +863,7 @@ export default function HowToUsePage() {
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Gói Pro (hoặc{" "}
                 <Link
+                  prefetch={false}
                   href="/pro-mien-phi"
                   className="font-semibold text-primary underline underline-offset-4"
                 >
@@ -887,18 +889,21 @@ export default function HowToUsePage() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link
+                    prefetch={false}
                     href="/de-thi"
                     className="inline-flex items-center gap-1 rounded-xl bg-foreground/[0.05] px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:text-primary"
                   >
                     Đề thi (/de-thi)
                   </Link>
                   <Link
+                    prefetch={false}
                     href="/kho-de"
                     className="inline-flex items-center gap-1 rounded-xl bg-foreground/[0.05] px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:text-primary"
                   >
                     Kho đề (/kho-de)
                   </Link>
                   <Link
+                    prefetch={false}
                     href="/cong-cu"
                     className="inline-flex items-center gap-1 rounded-xl bg-foreground/[0.05] px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:text-primary"
                   >
@@ -910,6 +915,7 @@ export default function HowToUsePage() {
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {resourceLinks.map((item) => (
                   <Link
+                    prefetch={false}
                     key={item.href}
                     href={item.href}
                     className="group flex flex-col justify-between rounded-xl border-0 bg-foreground/[0.04] p-4 shadow-none transition-colors hover:bg-foreground/[0.07] dark:bg-foreground/[0.06]"

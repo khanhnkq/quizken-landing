@@ -38,6 +38,7 @@ export function ReferralAnnouncementBar() {
 
           <div className="inline-flex shrink-0 items-center gap-2.5">
             <Link
+              prefetch={false}
               href="/pro-mien-phi"
               className="font-semibold text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
             >

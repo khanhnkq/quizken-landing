@@ -271,6 +271,7 @@ export function ToeicScoreCalculatorTool() {
             <span>{copied ? "Đã sao chép điểm TOEIC!" : "Sao chép bảng điểm TOEIC"}</span>
           </button>
           <Link
+            prefetch={false}
             href="/de-thi/chung-chi/toeic"
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground hover:bg-foreground/[0.1]"
           >

@@ -193,11 +193,11 @@ export default async function PublicQuizDetailPage(props: {
             aria-label="Breadcrumb"
             className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
           >
-            <Link href="/" className="transition-colors hover:text-primary">
+            <Link prefetch={false} href="/" className="transition-colors hover:text-primary">
               Trang chủ
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />
-            <Link href="/kho-de" className="transition-colors hover:text-primary">
+            <Link prefetch={false} href="/kho-de" className="transition-colors hover:text-primary">
               Kho đề cộng đồng
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0" />
@@ -482,24 +482,28 @@ export default async function PublicQuizDetailPage(props: {
                 </h3>
                 <div className="mt-3 flex flex-col gap-2 text-sm">
                   <Link
+                    prefetch={false}
                     href="/kho-de"
                     className="text-muted-foreground transition-colors hover:text-primary"
                   >
                     ← Quay lại Kho đề cộng đồng
                   </Link>
                   <Link
+                    prefetch={false}
                     href="/de-thi"
                     className="text-muted-foreground transition-colors hover:text-primary"
                   >
                     Đề thi THPT Quốc gia 9 môn →
                   </Link>
                   <Link
+                    prefetch={false}
                     href="/de-thi/dgnl"
                     className="text-muted-foreground transition-colors hover:text-primary"
                   >
                     Đề thi Đánh giá năng lực 2027 →
                   </Link>
                   <Link
+                    prefetch={false}
                     href="/de-thi/dai-hoc"
                     className="text-muted-foreground transition-colors hover:text-primary"
                   >

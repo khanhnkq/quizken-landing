@@ -362,6 +362,7 @@ export function GlobalConversionPopup() {
 
           <div className="flex shrink-0 items-center gap-2">
             <Link
+              prefetch={false}
               href="/pro-mien-phi"
               onClick={handleClose}
               className="rounded-lg bg-foreground/[0.06] px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-foreground/[0.12]"

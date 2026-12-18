@@ -202,6 +202,7 @@ export function StickySidebarAd({
           <ArrowRight className="h-3 w-3" />
         </a>
         <Link
+          prefetch={false}
           href="/pro-mien-phi"
           className="inline-flex h-8 items-center justify-center rounded-lg bg-foreground/[0.06] px-2.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.10]"
         >

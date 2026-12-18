@@ -90,11 +90,12 @@ export function ToolPageShell({
             aria-label="Breadcrumb"
             className="no-print flex flex-wrap items-center gap-1.5 text-xs font-medium text-muted-foreground sm:text-sm"
           >
-            <Link href="/" className="hover:text-foreground transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-foreground transition-colors">
               Trang chủ
             </Link>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />
             <Link
+              prefetch={false}
               href="/cong-cu"
               className="hover:text-foreground transition-colors"
             >
@@ -208,6 +209,7 @@ export function ToolPageShell({
                 </p>
               </div>
               <Link
+                prefetch={false}
                 href="/cong-cu"
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-foreground/[0.1]"
               >
@@ -218,6 +220,7 @@ export function ToolPageShell({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {relatedTools.slice(0, 3).map((item) => (
                 <Link
+                  prefetch={false}
                   key={item.slug}
                   href={`/cong-cu/${item.slug}`}
                   className="group flex flex-col justify-between rounded-2xl border border-border/70 bg-card/85 p-5 transition-colors hover:border-primary/60"
