@@ -7,7 +7,7 @@
   // Production Custom Domain (`www.quizken.com`) is attached during cutover.
   "assets": {
     "directory": "./out",
-    "html_handling": "auto-trailing-slash",
+    "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   }
 }

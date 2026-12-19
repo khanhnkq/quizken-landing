@@ -59,6 +59,31 @@ test("static export ./out directory contains all required assets, metadata, and 
   assert.match(sitemap, /<urlset\b/);
   assert.match(sitemap, /\/blog<\/loc>/);
   assert.match(sitemap, /\/privacy<\/loc>/);
+  assert.doesNotMatch(
+    sitemap,
+    /__fallback/,
+    "sitemap.xml must never contain the offline __fallback placeholder slug",
+  );
+
+  const fallbackPath = path.join(OUT_DIR, "kho-de", "__fallback.html");
+  if (existsSync(fallbackPath)) {
+    const fallbackHtml = readFileSync(fallbackPath, "utf8");
+    assert.match(
+      fallbackHtml,
+      /<meta name="robots" content="noindex,\s*nofollow"\s*\/?>/i,
+      "offline __fallback page must be marked noindex, nofollow",
+    );
+    assert.doesNotMatch(
+      fallbackHtml,
+      /\| QuizKen \| QuizKen/,
+      "offline __fallback title must not duplicate the brand suffix",
+    );
+    assert.doesNotMatch(
+      fallbackHtml,
+      /<title>Kho Đề Thi Trắc Nghiệm Cộng Đồng Có Đáp Án Miễn Phí/,
+      "offline __fallback title must be distinct from the main /kho-de page title",
+    );
+  }
 
   const robots = readFileSync(path.join(OUT_DIR, "robots.txt"), "utf8");
   assert.match(robots, /Sitemap: https:\/\/.+\/sitemap\.xml/);

@@ -42,6 +42,13 @@ export interface PublicQuizDetail extends PublicQuizSummary {
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const PUBLIC_QUIZ_PAGE_SIZE = 500;
+const MAX_PUBLIC_QUIZ_PAGES = 20;
+
+export function isValidUuid(value: string): boolean {
+  return UUID_REGEX.test(value.trim());
+}
+
 export function slugifyVietnamese(input: string): string {
   const normalized = input
     .replace(/đ/g, "d")
@@ -58,25 +65,57 @@ export function slugifyVietnamese(input: string): string {
 }
 
 export function buildQuizSlug(title: string, id: string): string {
-  return `${slugifyVietnamese(title)}--${id}`;
+  const trimmedId = id.trim().toLowerCase();
+  if (!isValidUuid(trimmedId)) {
+    throw new Error(`Invalid quiz UUID for slug generation: "${id}"`);
+  }
+  return `${slugifyVietnamese(title)}--${trimmedId}`;
 }
 
 export function extractQuizIdFromSlug(slug: string): string | null {
   if (!slug) return null;
-  const decoded = decodeURIComponent(slug).trim();
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(slug).trim();
+  } catch {
+    return null;
+  }
   const sepIndex = decoded.lastIndexOf("--");
-  const candidate = sepIndex !== -1 ? decoded.slice(sepIndex + 2) : decoded;
+  const candidate = (sepIndex !== -1 ? decoded.slice(sepIndex + 2) : decoded).trim();
 
-  if (UUID_REGEX.test(candidate)) {
-    return candidate;
+  if (isValidUuid(candidate)) {
+    return candidate.toLowerCase();
   }
   return null;
 }
 
-function getSupabaseConfig(): { url: string; anonKey: string } | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+let warnedOfflineFallback = false;
+
+function isSupabaseRequired(): boolean {
+  const flag = process.env.REQUIRE_SUPABASE_STATIC_EXPORT?.trim().toLowerCase();
+  return flag === "1" || flag === "true";
+}
+
+function getSupabaseConfig(options?: { allowMissing?: boolean }): {
+  url: string;
+  anonKey: string;
+} | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "").trim();
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
+  if (!url || !anonKey) {
+    if (!options?.allowMissing && isSupabaseRequired()) {
+      throw new Error(
+        "REQUIRE_SUPABASE_STATIC_EXPORT is enabled, but NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY is missing.",
+      );
+    }
+    if (!options?.allowMissing && !warnedOfflineFallback) {
+      warnedOfflineFallback = true;
+      console.warn(
+        "[publicQuizzes] Supabase env vars are absent; using empty offline fallback for /kho-de static export.",
+      );
+    }
+    return null;
+  }
   return { url, anonKey };
 }
 
@@ -210,8 +249,9 @@ export function sanitizePublicText(text: string): string {
 }
 
 function mapRowToDetail(row: RawSupabaseQuizRow): PublicQuizDetail | null {
-  if (!row.id || !row.title) return null;
+  if (!row.id || !row.title || !isValidUuid(row.id)) return null;
 
+  const normalizedId = row.id.trim().toLowerCase();
   const rawTitle = row.title.trim();
   const rawDescription = row.description?.trim() || "";
   if (
@@ -255,8 +295,8 @@ function mapRowToDetail(row: RawSupabaseQuizRow): PublicQuizDetail | null {
     : [];
 
   return {
-    id: row.id,
-    slug: buildQuizSlug(title, row.id),
+    id: normalizedId,
+    slug: buildQuizSlug(title, normalizedId),
     title,
     description:
       cleanedDesc ||
@@ -276,12 +316,24 @@ function mapRowToDetail(row: RawSupabaseQuizRow): PublicQuizDetail | null {
 const SELECT_COLUMNS =
   "id,title,description,category,difficulty,tags,questions,usage_count,attempts,created_at,updated_at";
 
-async function supabaseRestFetch<T>(pathAndQuery: string): Promise<T | null> {
-  const config = getSupabaseConfig();
-  if (!config) return null;
+let allDetailsPromise: Promise<PublicQuizDetail[] | null> | null = null;
+let allDetailsById: Map<string, PublicQuizDetail> | null = null;
+const byIdCache = new Map<string, Promise<PublicQuizDetail | null>>();
 
+export function resetPublicQuizzesCache(): void {
+  allDetailsPromise = null;
+  allDetailsById = null;
+  byIdCache.clear();
+  warnedOfflineFallback = false;
+}
+
+async function supabaseRestFetchStrict<T>(
+  config: { url: string; anonKey: string },
+  pathAndQuery: string,
+): Promise<T> {
+  let res: Response;
   try {
-    const res = await fetch(`${config.url}/rest/v1/${pathAndQuery}`, {
+    res = await fetch(`${config.url}/rest/v1/${pathAndQuery}`, {
       headers: {
         apikey: config.anonKey,
         Authorization: `Bearer ${config.anonKey}`,
@@ -289,44 +341,116 @@ async function supabaseRestFetch<T>(pathAndQuery: string): Promise<T | null> {
       },
       signal: AbortSignal.timeout(8000),
     });
-
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Supabase public quiz fetch failed: ${message}`);
   }
+
+  if (!res.ok) {
+    throw new Error(
+      `Supabase public quiz fetch returned HTTP ${res.status} ${res.statusText}`.trim(),
+    );
+  }
+
+  let data: unknown;
+  try {
+    data = await res.json();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Supabase public quiz JSON parse failed: ${message}`);
+  }
+
+  return data as T;
+}
+
+async function fetchAllPublicQuizDetails(): Promise<PublicQuizDetail[] | null> {
+  if (allDetailsPromise) {
+    return allDetailsPromise;
+  }
+
+  const config = getSupabaseConfig();
+  if (!config) return null;
+
+  const pending = (async () => {
+    const details: PublicQuizDetail[] = [];
+    const byId = new Map<string, PublicQuizDetail>();
+
+    for (let page = 0; page < MAX_PUBLIC_QUIZ_PAGES; page++) {
+      const offset = page * PUBLIC_QUIZ_PAGE_SIZE;
+      const query =
+        `quizzes?select=${SELECT_COLUMNS}` +
+        `&is_public=eq.true` +
+        `&status=eq.completed` +
+        `&order=updated_at.desc.nullslast,created_at.desc,id.asc` +
+        `&limit=${PUBLIC_QUIZ_PAGE_SIZE}` +
+        `&offset=${offset}`;
+
+      const rows = await supabaseRestFetchStrict<RawSupabaseQuizRow[]>(config, query);
+      if (!Array.isArray(rows)) {
+        throw new Error("Supabase public quiz response was not an array.");
+      }
+
+      for (const row of rows) {
+        const detail = mapRowToDetail(row);
+        if (!detail || byId.has(detail.id)) continue;
+        byId.set(detail.id, detail);
+        details.push(detail);
+      }
+
+      if (rows.length < PUBLIC_QUIZ_PAGE_SIZE) {
+        break;
+      }
+    }
+
+    allDetailsById = byId;
+    return details;
+  })();
+
+  allDetailsPromise = pending;
+  try {
+    return await pending;
+  } catch (error) {
+    if (allDetailsPromise === pending) {
+      allDetailsPromise = null;
+      allDetailsById = null;
+    }
+    throw error;
+  }
+}
+
+function toSummary(detail: PublicQuizDetail): PublicQuizSummary {
+  const { questions: _ignored, ...summary } = detail;
+  void _ignored;
+  return summary;
 }
 
 export async function fetchPublicQuizzes(
-  limit: number = 60
+  limit: number = 60,
 ): Promise<PublicQuizSummary[]> {
-  const safeLimit = Math.min(Math.max(limit, 1), 120);
-  const query =
-    `quizzes?select=${SELECT_COLUMNS}` +
-    `&is_public=eq.true` +
-    `&status=eq.completed` +
-    `&order=updated_at.desc.nullslast,created_at.desc` +
-    `&limit=${safeLimit}`;
-
-  const rows = await supabaseRestFetch<RawSupabaseQuizRow[]>(query);
-  if (!Array.isArray(rows)) return [];
-
-  const summaries: PublicQuizSummary[] = [];
-  for (const row of rows) {
-    const detail = mapRowToDetail(row);
-    if (!detail) continue;
-    const { questions: _ignored, ...summary } = detail;
-    void _ignored;
-    summaries.push(summary);
-  }
-  return summaries;
+  const safeLimit = Math.min(Math.max(limit, 1), 1000);
+  const allDetails = await fetchAllPublicQuizDetails();
+  if (!allDetails) return [];
+  return allDetails.slice(0, safeLimit).map(toSummary);
 }
 
 export async function fetchPublicQuizBySlug(
-  slug: string
+  slug: string,
 ): Promise<PublicQuizDetail | null> {
   const id = extractQuizIdFromSlug(slug);
   if (!id) return null;
+
+  if (allDetailsPromise) {
+    await allDetailsPromise;
+    return allDetailsById?.get(id) ?? null;
+  }
+
+  const cached = byIdCache.get(id);
+  if (cached) {
+    return cached;
+  }
+
+  const config = getSupabaseConfig();
+  if (!config) return null;
 
   const query =
     `quizzes?select=${SELECT_COLUMNS}` +
@@ -335,18 +459,69 @@ export async function fetchPublicQuizBySlug(
     `&status=eq.completed` +
     `&limit=1`;
 
-  const rows = await supabaseRestFetch<RawSupabaseQuizRow[]>(query);
-  if (!Array.isArray(rows) || rows.length === 0) return null;
+  const pending = (async () => {
+    const rows = await supabaseRestFetchStrict<RawSupabaseQuizRow[]>(config, query);
+    if (!Array.isArray(rows) || rows.length === 0) return null;
+    return mapRowToDetail(rows[0]);
+  })();
 
-  return mapRowToDetail(rows[0]);
+  byIdCache.set(id, pending);
+  try {
+    return await pending;
+  } catch (error) {
+    if (byIdCache.get(id) === pending) {
+      byIdCache.delete(id);
+    }
+    throw error;
+  }
 }
 
 export async function fetchPublicQuizSlugs(): Promise<
   { slug: string; updatedAt: string }[]
 > {
-  const quizzes = await fetchPublicQuizzes(100);
-  return quizzes.map((q) => ({
+  const allDetails = await fetchAllPublicQuizDetails();
+  if (!allDetails) return [];
+  return allDetails.map((q) => ({
     slug: q.slug,
     updatedAt: q.updatedAt,
   }));
+}
+
+export async function fetchPublicQuizzesClient(
+  limit: number = 60,
+  signal?: AbortSignal,
+): Promise<PublicQuizSummary[] | null> {
+  const config = getSupabaseConfig({ allowMissing: true });
+  if (!config) return null;
+
+  const safeLimit = Math.min(Math.max(limit, 1), 120);
+  const query =
+    `quizzes?select=${SELECT_COLUMNS}` +
+    `&is_public=eq.true` +
+    `&status=eq.completed` +
+    `&order=updated_at.desc.nullslast,created_at.desc` +
+    `&limit=${safeLimit}`;
+
+  try {
+    const res = await fetch(`${config.url}/rest/v1/${query}`, {
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${config.anonKey}`,
+        Accept: "application/json",
+      },
+      signal: signal ?? AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const rows = (await res.json()) as unknown;
+    if (!Array.isArray(rows)) return null;
+
+    const summaries: PublicQuizSummary[] = [];
+    for (const row of rows as RawSupabaseQuizRow[]) {
+      const detail = mapRowToDetail(row);
+      if (detail) summaries.push(toSummary(detail));
+    }
+    return summaries;
+  } catch {
+    return null;
+  }
 }

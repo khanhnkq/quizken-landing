@@ -1,0 +1,374 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import test from "node:test";
+import * as publicQuizzes from "../src/lib/publicQuizzes.ts";
+
+const root = new URL("../", import.meta.url);
+const read = (relativePath) =>
+  readFileSync(new URL(relativePath, root), "utf8");
+
+function makeUuid(index) {
+  const hex = index.toString(16).padStart(12, "0");
+  return `00000000-0000-4000-8000-${hex}`;
+}
+
+function makeRawQuizRow(index, overrides = {}) {
+  const id = overrides.id ?? makeUuid(index);
+  return {
+    id,
+    title: `De thi mau so ${index}`,
+    description: `Mo ta de thi mau so ${index}`,
+    category: "math",
+    difficulty: "medium",
+    tags: ["toan", "thpt"],
+    questions: Array.from({ length: 5 }, (_, qIdx) => ({
+      id: `q-${qIdx + 1}`,
+      question: `Cau hoi ${qIdx + 1} cua de ${index}?`,
+      questionType: "mcq",
+      options: ["Dap an A", "Dap an B", "Dap an C", "Dap an D"],
+      correctAnswer: 0,
+    })),
+    usage_count: 10,
+    attempts: 5,
+    created_at: "2026-12-01T00:00:00.000Z",
+    updated_at: "2026-12-10T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+async function withMockedEnvAndFetch(envOverrides, mockFetch, fn) {
+  const originalFetch = globalThis.fetch;
+  const savedEnv = {};
+  const keys = [
+    "NEXT_PUBLIC_SUPABASE_URL",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    "REQUIRE_SUPABASE_STATIC_EXPORT",
+  ];
+  for (const key of keys) {
+    savedEnv[key] = process.env[key];
+    if (key in envOverrides) {
+      if (envOverrides[key] === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = envOverrides[key];
+      }
+    }
+  }
+  if (mockFetch) {
+    globalThis.fetch = mockFetch;
+  }
+  if (typeof publicQuizzes.resetPublicQuizzesCache === "function") {
+    publicQuizzes.resetPublicQuizzesCache();
+  }
+  try {
+    return await fn();
+  } finally {
+    globalThis.fetch = originalFetch;
+    for (const key of keys) {
+      if (savedEnv[key] === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = savedEnv[key];
+      }
+    }
+    if (typeof publicQuizzes.resetPublicQuizzesCache === "function") {
+      publicQuizzes.resetPublicQuizzesCache();
+    }
+  }
+}
+
+test("[P1-1] fetchPublicQuizSlugs paginates across >100 rows without silently capping at 100", async () => {
+  const totalRows = 620;
+  const allRows = Array.from({ length: totalRows }, (_, i) => makeRawQuizRow(i + 1));
+  const requestedOffsets = [];
+
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+      REQUIRE_SUPABASE_STATIC_EXPORT: undefined,
+    },
+    async (url) => {
+      const parsed = new URL(String(url));
+      const limit = Number(parsed.searchParams.get("limit") || "0");
+      const offset = Number(parsed.searchParams.get("offset") || "0");
+      requestedOffsets.push({ limit, offset });
+      const slice = allRows.slice(offset, offset + limit);
+      return new Response(JSON.stringify(slice), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+    async () => {
+      const slugs = await publicQuizzes.fetchPublicQuizSlugs();
+      assert.equal(slugs.length, totalRows, "must fetch all rows across multiple pages");
+      assert.ok(
+        requestedOffsets.length >= 2,
+        `expected paginated requests across >= 2 pages, got ${requestedOffsets.length}`,
+      );
+      assert.equal(requestedOffsets[0].offset, 0);
+      assert.ok(requestedOffsets[1].offset > 0, "second page must advance offset");
+    },
+  );
+});
+
+test("[P1-1] throws loudly when Supabase env vars are set and upstream returns non-2xx or network error", async () => {
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+      REQUIRE_SUPABASE_STATIC_EXPORT: undefined,
+    },
+    async () => new Response("Service Unavailable", { status: 503 }),
+    async () => {
+      await assert.rejects(
+        () => publicQuizzes.fetchPublicQuizSlugs(),
+        /503|Supabase|fetch/i,
+      );
+    },
+  );
+
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+      REQUIRE_SUPABASE_STATIC_EXPORT: undefined,
+    },
+    async () => {
+      throw new Error("ECONNRESET");
+    },
+    async () => {
+      await assert.rejects(
+        () => publicQuizzes.fetchPublicQuizBySlug(`de-thi--${makeUuid(1)}`),
+        /ECONNRESET|Supabase|fetch/i,
+      );
+    },
+  );
+});
+
+test("[P1-1] throws loudly when REQUIRE_SUPABASE_STATIC_EXPORT=1 is set without credentials", async () => {
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: undefined,
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: undefined,
+      REQUIRE_SUPABASE_STATIC_EXPORT: "1",
+    },
+    async () => {
+      throw new Error("should not call fetch when credentials missing");
+    },
+    async () => {
+      await assert.rejects(
+        () => publicQuizzes.fetchPublicQuizSlugs(),
+        /REQUIRE_SUPABASE_STATIC_EXPORT|Supabase/i,
+      );
+    },
+  );
+});
+
+test("[P1-1] allows offline empty fallback only when Supabase credentials and REQUIRE flag are absent", async () => {
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: undefined,
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: undefined,
+      REQUIRE_SUPABASE_STATIC_EXPORT: undefined,
+    },
+    async () => {
+      throw new Error("should not call fetch in offline mode");
+    },
+    async () => {
+      const slugs = await publicQuizzes.fetchPublicQuizSlugs();
+      assert.deepEqual(slugs, []);
+    },
+  );
+});
+
+test("[P1-2] deduplicates build-time fetches across slugs, list, and per-slug detail lookups", async () => {
+  const rows = [makeRawQuizRow(1), makeRawQuizRow(2), makeRawQuizRow(3)];
+  let fetchCount = 0;
+
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+      REQUIRE_SUPABASE_STATIC_EXPORT: undefined,
+    },
+    async () => {
+      fetchCount += 1;
+      return new Response(JSON.stringify(rows), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+    async () => {
+      assert.equal(
+        typeof publicQuizzes.resetPublicQuizzesCache,
+        "function",
+        "must expose resetPublicQuizzesCache for deterministic build cache control",
+      );
+
+      const slugs = await publicQuizzes.fetchPublicQuizSlugs();
+      const list = await publicQuizzes.fetchPublicQuizzes(60);
+      const detailA = await publicQuizzes.fetchPublicQuizBySlug(slugs[0].slug);
+      const detailB = await publicQuizzes.fetchPublicQuizBySlug(slugs[0].slug);
+      const detailC = await publicQuizzes.fetchPublicQuizBySlug(slugs[1].slug);
+
+      assert.equal(slugs.length, 3);
+      assert.equal(list.length, 3);
+      assert.equal(detailA?.id, makeUuid(1));
+      assert.equal(detailB?.id, makeUuid(1));
+      assert.equal(detailC?.id, makeUuid(2));
+      assert.equal(
+        fetchCount,
+        1,
+        `expected exactly 1 underlying Supabase fetch across all build-time callers, got ${fetchCount}`,
+      );
+    },
+  );
+});
+
+test("[P1-2] deduplicates standalone fetchPublicQuizBySlug calls (generateMetadata + page render)", async () => {
+  const row = makeRawQuizRow(7);
+  const slug = publicQuizzes.buildQuizSlug(row.title, row.id);
+  let fetchCount = 0;
+
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+      REQUIRE_SUPABASE_STATIC_EXPORT: undefined,
+    },
+    async () => {
+      fetchCount += 1;
+      return new Response(JSON.stringify([row]), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+    async () => {
+      const [metaQuiz, pageQuiz] = await Promise.all([
+        publicQuizzes.fetchPublicQuizBySlug(slug),
+        publicQuizzes.fetchPublicQuizBySlug(slug),
+      ]);
+      assert.equal(metaQuiz?.id, row.id);
+      assert.equal(pageQuiz?.id, row.id);
+      assert.equal(
+        fetchCount,
+        1,
+        `expected 1 fetch for concurrent metadata + page calls, got ${fetchCount}`,
+      );
+    },
+  );
+});
+
+test("[P2-1] extractQuizIdFromSlug safely handles malformed percent-encoding and rejects non-UUIDs", () => {
+  assert.doesNotThrow(() => publicQuizzes.extractQuizIdFromSlug("%E0%A4%A"));
+  assert.equal(publicQuizzes.extractQuizIdFromSlug("%E0%A4%A"), null);
+  assert.equal(publicQuizzes.extractQuizIdFromSlug("foo--%ZZinvalid"), null);
+  assert.equal(publicQuizzes.extractQuizIdFromSlug("../../../etc/passwd"), null);
+  assert.equal(
+    publicQuizzes.extractQuizIdFromSlug("slug--not-a-uuid;drop-table"),
+    null,
+  );
+  assert.equal(
+    publicQuizzes.extractQuizIdFromSlug(`valid-slug--${makeUuid(42).toUpperCase()}`),
+    makeUuid(42),
+  );
+});
+
+test("[P2-1] rejects rows with non-UUID ids and produces path-safe slugs only", async () => {
+  const validRow = makeRawQuizRow(10);
+  const badIdRow = makeRawQuizRow(11, { id: "../../evil/path" });
+
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+      REQUIRE_SUPABASE_STATIC_EXPORT: undefined,
+    },
+    async () =>
+      new Response(JSON.stringify([validRow, badIdRow]), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    async () => {
+      const slugs = await publicQuizzes.fetchPublicQuizSlugs();
+      assert.equal(slugs.length, 1);
+      assert.match(
+        slugs[0].slug,
+        /^[a-z0-9-]+--[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
+      );
+    },
+  );
+});
+
+test("[P2-2] /kho-de/[slug] omits __fallback when slugs exist and marks offline __fallback noindex with distinct title", () => {
+  const detailSource = read("src/app/kho-de/[slug]/page.tsx");
+  assert.match(detailSource, /slug === FALLBACK_STATIC_SLUG/);
+  assert.match(detailSource, /noIndex:\s*true/);
+  assert.match(
+    detailSource,
+    /if\s*\(\s*slug === FALLBACK_STATIC_SLUG\s*\)[\s\S]{0,250}buildMetadata\(/,
+    "generateMetadata must handle FALLBACK_STATIC_SLUG explicitly without fetching or reusing main title",
+  );
+  assert.doesNotMatch(
+    detailSource,
+    /Kho Đề Thi Trắc Nghiệm Cộng Đồng Có Đáp Án Miễn Phí/,
+    "__fallback must not duplicate the main /kho-de page title",
+  );
+});
+
+test("[P2-4] /kho-de renders static quizzes immediately and hydrates fresh quizzes on mount via client wrapper", () => {
+  const pageSource = read("src/app/kho-de/page.tsx");
+  const liveComponentPath = "src/components/kho-de/KhoDeLiveExplorer.tsx";
+  assert.equal(
+    existsSync(new URL(liveComponentPath, root)),
+    true,
+    "KhoDeLiveExplorer.tsx client wrapper must exist",
+  );
+  assert.match(pageSource, /KhoDeLiveExplorer/);
+
+  const liveSource = read(liveComponentPath);
+  assert.match(liveSource, /^["']use client["'];/m);
+  assert.match(liveSource, /useEffect/);
+  assert.match(liveSource, /fetchPublicQuizzesClient/);
+  assert.match(liveSource, /KhoDeExplorer/);
+  assert.equal(
+    typeof publicQuizzes.fetchPublicQuizzesClient,
+    "function",
+    "publicQuizzes must export fetchPublicQuizzesClient for safe browser refresh",
+  );
+});
+
+test("[P2-4] fetchPublicQuizzesClient returns fresh quizzes on 200 and falls back to null silently on error", async () => {
+  const row = makeRawQuizRow(99);
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+    },
+    async () =>
+      new Response(JSON.stringify([row]), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    async () => {
+      const fresh = await publicQuizzes.fetchPublicQuizzesClient(60);
+      assert.equal(fresh?.length, 1);
+      assert.equal(fresh?.[0].id, row.id);
+    },
+  );
+
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+    },
+    async () => {
+      throw new Error("offline");
+    },
+    async () => {
+      const fresh = await publicQuizzes.fetchPublicQuizzesClient(60);
+      assert.equal(fresh, null);
+    },
+  );
+});

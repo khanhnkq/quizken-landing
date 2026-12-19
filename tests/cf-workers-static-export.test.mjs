@@ -166,7 +166,7 @@ test("wrangler.jsonc configures pure Cloudflare Workers Static Assets with zero 
 
   assert.ok(config.assets && typeof config.assets === "object", "assets config is required");
   assert.equal(config.assets.directory, "./out");
-  assert.equal(config.assets.html_handling, "auto-trailing-slash");
+  assert.equal(config.assets.html_handling, "drop-trailing-slash");
   assert.equal(config.assets.not_found_handling, "404-page");
   assert.equal(config.assets.run_worker_first, undefined);
 });
@@ -257,19 +257,39 @@ test("public/_redirects preserves permanent privacy alias redirect with valid Cl
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith("#"));
 
+  const redirectMap = new Map();
   assert.ok(lines.length >= 1, "public/_redirects must define at least one redirect");
   for (const line of lines) {
     assert.ok(line.length <= 1000, `redirect line exceeds 1,000-char limit: ${line}`);
     const parts = line.split(/\s+/);
     assert.ok(parts.length === 2 || parts.length === 3, `invalid redirect syntax: ${line}`);
-    if (parts[2]) {
-      assert.match(parts[2], /^(301|302|303|307|308|200)$/);
+    const [source, destination, status] = parts;
+    assert.notEqual(source, destination, `self-redirect loop detected: ${line}`);
+    if (status) {
+      assert.match(status, /^(301|302|303|307|308|200)$/);
     }
+    redirectMap.set(source, destination);
+  }
+
+  for (const [source, destination] of redirectMap.entries()) {
+    assert.equal(
+      redirectMap.has(destination),
+      false,
+      `redirect chain/loop detected: ${source} -> ${destination} -> ${redirectMap.get(destination)}`,
+    );
   }
 
   assert.ok(
     lines.includes("/chinh-sach-bao-mat /privacy 308"),
     "public/_redirects must permanently redirect /chinh-sach-bao-mat to /privacy",
+  );
+  assert.ok(
+    lines.includes("/blog/ /blog 308"),
+    "public/_redirects must permanently redirect /blog/ to /blog",
+  );
+  assert.ok(
+    lines.includes("/kho-de/ /kho-de 308"),
+    "public/_redirects must permanently redirect /kho-de/ to /kho-de",
   );
 });
 

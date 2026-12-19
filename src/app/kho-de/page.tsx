@@ -12,7 +12,7 @@ import {
 } from "@/lib/seo";
 import { buildConversionUrl } from "@/lib/conversion";
 import { fetchPublicQuizzes } from "@/lib/publicQuizzes";
-import { KhoDeExplorer } from "@/components/kho-de/KhoDeExplorer";
+import { KhoDeLiveExplorer } from "@/components/kho-de/KhoDeLiveExplorer";
 
 const PAGE_TITLE = "Kho Đề Thi Trắc Nghiệm Cộng Đồng Có Đáp Án Miễn Phí";
 const PAGE_DESCRIPTION =
@@ -133,7 +133,7 @@ export default async function KhoDePage() {
           </header>
 
           {/* Explorer */}
-          <KhoDeExplorer quizzes={quizzes} />
+          <KhoDeLiveExplorer initialQuizzes={quizzes} />
         </Container>
       </section>
     </>

@@ -1,3 +1,14 @@
 # Permanent redirects for Cloudflare Workers Static Assets
 /chinh-sach-bao-mat /privacy 308
 /chinh-sach-bao-mat/ /privacy 308
+/blog/ /blog 308
+/kho-de/ /kho-de 308
+/de-thi/ /de-thi 308
+/cong-cu/ /cong-cu 308
+/tools/ /tools 308
+/faq/ /faq 308
+/privacy/ /privacy 308
+/meo/ /meo 308
+/howtouse/ /howtouse 308
+/pro-mien-phi/ /pro-mien-phi 308
+/stats/ /stats 308

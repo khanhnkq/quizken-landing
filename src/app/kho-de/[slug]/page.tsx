@@ -42,6 +42,18 @@ export async function generateMetadata(props: {
   params: Promise<RouteParams>;
 }): Promise<Metadata> {
   const { slug } = await props.params;
+  if (slug === FALLBACK_STATIC_SLUG) {
+    return {
+      ...buildMetadata({
+        title: "Đang chuyển hướng Kho Đề Cộng Đồng",
+        description:
+          "Đang chuyển hướng về danh sách đề thi trắc nghiệm cộng đồng trên QuizKen.",
+        path: `/kho-de/${FALLBACK_STATIC_SLUG}`,
+        noIndex: true,
+      }),
+      title: { absolute: "Đang chuyển hướng Kho Đề Cộng Đồng | QuizKen" },
+    };
+  }
   const quiz = await fetchPublicQuizBySlug(slug);
 
   if (!quiz) {
