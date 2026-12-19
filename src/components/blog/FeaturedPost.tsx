@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, Clock, FileText, Sparkles } from "lucide-react";
 import type { Post } from "@/lib/blog";
+import { formatVietnameseDate } from "@/lib/formatDate";
 import { Badge } from "@/components/ui/Badge";
 
 export function FeaturedPost({ post }: { post: Post }) {
@@ -61,11 +62,7 @@ export function FeaturedPost({ post }: { post: Post }) {
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-4 w-4 text-muted-foreground" />
                 <time dateTime={frontmatter.date}>
-                  {new Date(frontmatter.date).toLocaleDateString("vi-VN", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                  {formatVietnameseDate(frontmatter.date, "long")}
                 </time>
               </span>
               <span className="inline-flex items-center gap-1.5">

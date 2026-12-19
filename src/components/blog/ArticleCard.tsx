@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import type { Post } from "@/lib/blog";
+import { formatVietnameseDate } from "@/lib/formatDate";
 
 export function ArticleCard({ post }: { post: Post }) {
   const { frontmatter } = post;
@@ -49,11 +50,7 @@ export function ArticleCard({ post }: { post: Post }) {
             <span className="inline-flex items-center gap-1">
               <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
               <time dateTime={frontmatter.date}>
-                {new Date(frontmatter.date).toLocaleDateString("vi-VN", {
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                })}
+                {formatVietnameseDate(frontmatter.date, "short")}
               </time>
             </span>
             <span className="inline-flex items-center gap-1">

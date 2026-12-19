@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:link-prefetch": "node scripts/check-link-prefetch.mjs",
-    "test": "node --test tests/contact-email.test.mjs tests/doccleaner-popup.test.mjs tests/privacy-page.test.mjs tests/cf-workers-static-export.test.mjs tests/public-quizzes.test.mjs",
+    "test": "node --test tests/contact-email.test.mjs tests/doccleaner-popup.test.mjs tests/privacy-page.test.mjs tests/cf-workers-static-export.test.mjs tests/public-quizzes.test.mjs tests/format-date.test.mjs",
     "test:build-output": "node --test tests/cf-build-output.test.mjs",
     "preview:cf": "wrangler dev --local --port 8789",
     "deploy:cf": "wrangler deploy",

@@ -3,6 +3,7 @@ import path from "node:path";
 import { cache } from "react";
 import matter from "gray-matter";
 import type readingTimeType from "reading-time";
+import { normalizeIsoDate } from "@/lib/formatDate";
 
 type ReadingTimeResult = ReturnType<typeof readingTimeType>;
 
@@ -58,8 +59,8 @@ export function getPost(slug: string): Post | null {
     frontmatter: {
       title: data.title || "Untitled",
       description: data.description || "",
-      date: data.date || "2026-01-01",
-      updated: data.updated || undefined,
+      date: normalizeIsoDate(data.date) || "2026-01-01",
+      updated: normalizeIsoDate(data.updated),
       slug,
       tags: (data.tags || []).map(String),
       category: data.category || undefined,

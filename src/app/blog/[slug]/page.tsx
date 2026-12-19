@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { ArrowLeft, Calendar, Clock, RefreshCw } from "lucide-react";
 import { getAllSlugs, getPost, extractHeadings, getRelatedPosts, extractFaqs } from "@/lib/blog";
+import { formatVietnameseDate } from "@/lib/formatDate";
 import { buildMetadata, articleSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { buildAbsoluteUrl } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
@@ -138,11 +139,7 @@ export default async function BlogPostPage({
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-4 w-4 text-muted-foreground" />
                 <time dateTime={publishedDateTime}>
-                  {new Date(post.frontmatter.date).toLocaleDateString("vi-VN", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                  {formatVietnameseDate(post.frontmatter.date, "long")}
                 </time>
               </span>
               {updatedDateTime && post.frontmatter.updated && (
@@ -151,11 +148,7 @@ export default async function BlogPostPage({
                   <span>
                     Cập nhật:{" "}
                     <time dateTime={updatedDateTime}>
-                      {new Date(post.frontmatter.updated).toLocaleDateString("vi-VN", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
+                      {formatVietnameseDate(post.frontmatter.updated, "long")}
                     </time>
                   </span>
                 </span>

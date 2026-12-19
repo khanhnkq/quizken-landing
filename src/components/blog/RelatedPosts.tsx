@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Post } from "@/lib/blog";
+import { formatVietnameseDate } from "@/lib/formatDate";
 import { Badge } from "@/components/ui/Badge";
 
 export function RelatedPosts({ posts }: { posts: Post[] }) {
@@ -44,11 +45,7 @@ export function RelatedPosts({ posts }: { posts: Post[] }) {
               dateTime={post.frontmatter.date}
               className="mt-auto pt-3 text-xs font-medium text-muted-foreground"
             >
-              {new Date(post.frontmatter.date).toLocaleDateString("vi-VN", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
+              {formatVietnameseDate(post.frontmatter.date, "long")}
             </time>
           </Link>
         ))}

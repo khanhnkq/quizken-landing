@@ -18,6 +18,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { formatVietnamUtc7DateTime } from "@/lib/formatDate";
 import { cn } from "@/lib/utils";
 import {
   base64ToUtf8,
@@ -67,18 +68,7 @@ const CLAIM_LABELS: Record<string, string> = {
 };
 
 function formatVietnamDateTime(unixSeconds: number): string {
-  if (!Number.isFinite(unixSeconds)) return "Không hợp lệ";
-  try {
-    const date = new Date(unixSeconds * 1000);
-    return new Intl.DateTimeFormat("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      dateStyle: "medium",
-      timeStyle: "medium",
-      hour12: false,
-    }).format(date);
-  } catch {
-    return new Date(unixSeconds * 1000).toISOString();
-  }
+  return formatVietnamUtc7DateTime(unixSeconds);
 }
 
 function formatDurationSeconds(diffSec: number): string {
