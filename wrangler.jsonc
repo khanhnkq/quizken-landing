@@ -4,7 +4,12 @@
   "compatibility_date": "2026-12-19",
   // Pure Static Assets deployment (no `main` Worker script) so all static
   // requests are served free & unlimited with 0 Worker invocations and 0 ISR Reads.
-  // Production Custom Domain (`www.quizken.com`) is attached during cutover.
+  "routes": [
+    {
+      "pattern": "www.quizken.com/*",
+      "zone_id": "2a1b273cb1c32bbb380d85b596b61736"
+    }
+  ],
   "assets": {
     "directory": "./out",
     "html_handling": "drop-trailing-slash",

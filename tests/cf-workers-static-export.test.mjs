@@ -153,15 +153,24 @@ test("metadata and dynamic routes are configured cleanly for static export", () 
   );
 });
 
-test("wrangler.jsonc configures pure Cloudflare Workers Static Assets with zero Worker script invocations", () => {
+test("wrangler.jsonc configures pure Cloudflare Workers Static Assets with production www route and zero Worker script invocations", () => {
   assert.equal(exists("wrangler.jsonc"), true, "wrangler.jsonc must exist");
   const config = parseJsonc(read("wrangler.jsonc"));
 
   assert.equal(config.name, "quizken-landing");
   assert.match(config.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(config.main, undefined, "main must be omitted so static hits incur 0 Worker invocations");
-  assert.equal(config.routes, undefined, "production custom domain routes must not be hardcoded pre-cutover");
-  assert.equal(config.route, undefined, "production custom domain route must not be hardcoded pre-cutover");
+  assert.equal(config.route, undefined, "use routes array instead of singular route");
+  assert.deepEqual(
+    config.routes,
+    [
+      {
+        pattern: "www.quizken.com/*",
+        zone_id: "2a1b273cb1c32bbb380d85b596b61736",
+      },
+    ],
+    "wrangler.jsonc must declare the production www.quizken.com/* route with its Cloudflare zone_id",
+  );
   assert.equal(config.account_id, undefined, "account_id must not be hardcoded");
 
   assert.ok(config.assets && typeof config.assets === "object", "assets config is required");
