@@ -1,27 +1,36 @@
-# Cache headers for Vercel/Netlify deployment
-# Flashcard background images - cache aggressively
-/image/flashcard-background/*
+# Security and cache headers for Cloudflare Workers Static Assets
+# Note: Cloudflare applies matching rules in UTF-8 byte order and joins duplicate
+# headers unless detached with `! Header-Name`.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://picsum.photos https://fastly.picsum.photos https://images.unsplash.com https://res.cloudinary.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.clarity.ms https://app.quizken.com https://www.quizken.com; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Cache-Control: public, max-age=0, must-revalidate
+
+/_next/static/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-/image/flashcard-back-background/*
-  Cache-Control: public, max-age=31536000, immutable
+/blog/rss.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=86400
 
-# Other images
-/image/*
-  Cache-Control: public, max-age=86400
-
-# Fonts
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-
-# Static assets
 /favicon/*
-  Cache-Control: public, max-age=604800
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-# HTML files - no cache
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
-# Service Worker
-/sw.js
-  Cache-Control: public, max-age=0, must-revalidate
+/image/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

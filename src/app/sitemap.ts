@@ -8,7 +8,7 @@ import { EN_TOOLS_CATALOG } from "@/components/tools/en/EnToolShell";
 import { getExtendedPseoPaths } from "@/lib/pseoExtended";
 import { fetchPublicQuizSlugs } from "@/lib/publicQuizzes";
 
-export const revalidate = 86400;
+export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

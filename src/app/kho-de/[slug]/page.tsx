@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ChevronRight,
   Sparkles,
@@ -19,14 +19,19 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { buildAbsoluteUrl } from "@/lib/site";
 import { buildConversionUrl } from "@/lib/conversion";
-import { fetchPublicQuizBySlug } from "@/lib/publicQuizzes";
+import { fetchPublicQuizBySlug, fetchPublicQuizSlugs } from "@/lib/publicQuizzes";
 import { PublicQuizPreview } from "@/components/kho-de/PublicQuizPreview";
 
-export const revalidate = 86400;
-export const dynamicParams = true;
+const FALLBACK_STATIC_SLUG = "__fallback";
 
-export function generateStaticParams() {
-  return [];
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const slugs = await fetchPublicQuizSlugs();
+  if (slugs.length === 0) {
+    return [{ slug: FALLBACK_STATIC_SLUG }];
+  }
+  return slugs.map(({ slug }) => ({ slug }));
 }
 
 type RouteParams = {
@@ -69,6 +74,9 @@ export default async function PublicQuizDetailPage(props: {
   params: Promise<RouteParams>;
 }) {
   const { slug } = await props.params;
+  if (slug === FALLBACK_STATIC_SLUG) {
+    redirect("/kho-de");
+  }
   const quiz = await fetchPublicQuizBySlug(slug);
 
   if (!quiz) {

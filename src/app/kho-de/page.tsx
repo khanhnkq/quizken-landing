@@ -14,8 +14,6 @@ import { buildConversionUrl } from "@/lib/conversion";
 import { fetchPublicQuizzes } from "@/lib/publicQuizzes";
 import { KhoDeExplorer } from "@/components/kho-de/KhoDeExplorer";
 
-export const revalidate = 86400;
-
 const PAGE_TITLE = "Kho Đề Thi Trắc Nghiệm Cộng Đồng Có Đáp Án Miễn Phí";
 const PAGE_DESCRIPTION =
   "Khám phá kho đề thi trắc nghiệm cộng đồng từ giáo viên và học sinh trên QuizKen: tìm kiếm đề theo môn học, làm thử trực tiếp, chấm điểm tức thì và luyện phòng thi đếm ngược miễn phí.";
