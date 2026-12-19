@@ -433,14 +433,22 @@ export async function fetchPublicQuizzes(
   return allDetails.slice(0, safeLimit).map(toSummary);
 }
 
+function isProductionBuild(): boolean {
+  return (
+    process.env.NEXT_PHASE === "phase-production-build" ||
+    process.env.NODE_ENV === "production"
+  );
+}
+
 export async function fetchPublicQuizBySlug(
   slug: string,
 ): Promise<PublicQuizDetail | null> {
   const id = extractQuizIdFromSlug(slug);
   if (!id) return null;
 
-  if (allDetailsPromise) {
-    await allDetailsPromise;
+  if (allDetailsPromise || isProductionBuild()) {
+    const allDetails = await fetchAllPublicQuizDetails();
+    if (!allDetails) return null;
     return allDetailsById?.get(id) ?? null;
   }
 

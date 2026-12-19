@@ -43,6 +43,8 @@ async function withMockedEnvAndFetch(envOverrides, mockFetch, fn) {
     "NEXT_PUBLIC_SUPABASE_URL",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY",
     "REQUIRE_SUPABASE_STATIC_EXPORT",
+    "NEXT_PHASE",
+    "NODE_ENV",
   ];
   for (const key of keys) {
     savedEnv[key] = process.env[key];
@@ -255,6 +257,52 @@ test("[P1-2] deduplicates standalone fetchPublicQuizBySlug calls (generateMetada
         fetchCount,
         1,
         `expected 1 fetch for concurrent metadata + page calls, got ${fetchCount}`,
+      );
+    },
+  );
+});
+
+test("[P2-R2] fresh Next.js build worker eagerly batches fetchPublicQuizBySlug across multiple slugs into 1 list fetch", async () => {
+  const rows = [makeRawQuizRow(101), makeRawQuizRow(102), makeRawQuizRow(103)];
+  const slugs = rows.map((row) => publicQuizzes.buildQuizSlug(row.title, row.id));
+  const requestedUrls = [];
+
+  await withMockedEnvAndFetch(
+    {
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
+      REQUIRE_SUPABASE_STATIC_EXPORT: undefined,
+      NEXT_PHASE: "phase-production-build",
+      NODE_ENV: "production",
+    },
+    async (url) => {
+      requestedUrls.push(String(url));
+      return new Response(JSON.stringify(rows), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+    async () => {
+      const [quiz1, quiz2, quiz3, missing] = await Promise.all([
+        publicQuizzes.fetchPublicQuizBySlug(slugs[0]),
+        publicQuizzes.fetchPublicQuizBySlug(slugs[1]),
+        publicQuizzes.fetchPublicQuizBySlug(slugs[2]),
+        publicQuizzes.fetchPublicQuizBySlug(`khong-ton-tai--${makeUuid(999)}`),
+      ]);
+
+      assert.equal(quiz1?.id, rows[0].id);
+      assert.equal(quiz2?.id, rows[1].id);
+      assert.equal(quiz3?.id, rows[2].id);
+      assert.equal(missing, null);
+      assert.equal(
+        requestedUrls.length,
+        1,
+        `expected exactly 1 batched list fetch in a fresh build worker, got ${requestedUrls.length}`,
+      );
+      assert.doesNotMatch(
+        requestedUrls[0],
+        /&id=eq\./,
+        "fresh build worker must fire a paginated batch query, not per-slug id=eq queries",
       );
     },
   );
