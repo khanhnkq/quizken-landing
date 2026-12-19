@@ -42,8 +42,13 @@ export interface PublicQuizDetail extends PublicQuizSummary {
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const PUBLIC_QUIZ_PAGE_SIZE = 500;
-const MAX_PUBLIC_QUIZ_PAGES = 20;
+const PUBLIC_QUIZ_PAGE_SIZE = 200;
+const MAX_PUBLIC_QUIZ_PAGES = 50;
+const SUPABASE_FETCH_MAX_ATTEMPTS = 3;
+const SUPABASE_FETCH_TIMEOUT_MS = 15000;
+const SUPABASE_RETRY_BASE_MS = 150;
+const BUILD_CACHE_TTL_MS = 5 * 60 * 1000;
+const BUILD_CACHE_VERSION = 1;
 
 export function isValidUuid(value: string): boolean {
   return UUID_REGEX.test(value.trim());
@@ -327,40 +332,234 @@ export function resetPublicQuizzesCache(): void {
   warnedOfflineFallback = false;
 }
 
+type NodeBuildCacheModules = {
+  fs: typeof import("node:fs");
+  path: typeof import("node:path");
+  crypto: typeof import("node:crypto");
+};
+
+interface BuildDiskCachePayload {
+  version: number;
+  createdAt: number;
+  buildStamp: number | null;
+  supabaseUrlHash: string;
+  details: PublicQuizDetail[];
+}
+
+function getNodeBuildCacheModules(): NodeBuildCacheModules | null {
+  if (typeof window !== "undefined" || typeof process === "undefined") {
+    return null;
+  }
+  const getBuiltin = (
+    process as unknown as {
+      getBuiltinModule?: (id: string) => unknown;
+    }
+  ).getBuiltinModule;
+  if (typeof getBuiltin !== "function") return null;
+
+  try {
+    const fs = getBuiltin("node:fs") as typeof import("node:fs") | undefined;
+    const path = getBuiltin("node:path") as typeof import("node:path") | undefined;
+    const crypto = getBuiltin("node:crypto") as typeof import("node:crypto") | undefined;
+    if (!fs || !path || !crypto) return null;
+    return { fs, path, crypto };
+  } catch {
+    return null;
+  }
+}
+
+function getBuildCachePath(node: NodeBuildCacheModules): {
+  cachePath: string;
+  isDefaultPath: boolean;
+} {
+  const customPath = process.env.PUBLIC_QUIZZES_BUILD_CACHE_PATH?.trim();
+  if (customPath) {
+    return { cachePath: customPath, isDefaultPath: false };
+  }
+  return {
+    cachePath: node.path.join(
+      process.cwd(),
+      ".next",
+      "cache",
+      "public-quizzes-build-cache.json",
+    ),
+    isDefaultPath: true,
+  };
+}
+
+function readCurrentBuildStamp(
+  node: NodeBuildCacheModules,
+  isDefaultPath: boolean,
+): number | null {
+  if (!isDefaultPath) return null;
+  try {
+    const manifestPath = node.path.join(
+      process.cwd(),
+      ".next",
+      "server",
+      "app-paths-manifest.json",
+    );
+    return Math.trunc(node.fs.statSync(manifestPath).mtimeMs);
+  } catch {
+    return null;
+  }
+}
+
+function hashSupabaseUrl(node: NodeBuildCacheModules, url: string): string {
+  return node.crypto.createHash("sha256").update(url).digest("hex");
+}
+
+function clearStaleDiskCacheIfNeeded(): void {
+  if (isProductionBuild()) return;
+  const node = getNodeBuildCacheModules();
+  if (!node) return;
+  const { cachePath, isDefaultPath } = getBuildCachePath(node);
+  if (!isDefaultPath) return;
+  try {
+    if (node.fs.existsSync(cachePath)) {
+      node.fs.unlinkSync(cachePath);
+    }
+  } catch {
+    // Ignore non-critical cleanup errors outside production builds.
+  }
+}
+
+function readBuildDiskCache(supabaseUrl: string): PublicQuizDetail[] | null {
+  if (!isProductionBuild()) return null;
+  const node = getNodeBuildCacheModules();
+  if (!node) return null;
+
+  const { cachePath, isDefaultPath } = getBuildCachePath(node);
+  try {
+    if (!node.fs.existsSync(cachePath)) return null;
+    const raw = node.fs.readFileSync(cachePath, "utf8");
+    const payload = JSON.parse(raw) as Partial<BuildDiskCachePayload>;
+    if (!payload || typeof payload !== "object") return null;
+    if (payload.version !== BUILD_CACHE_VERSION) return null;
+    if (typeof payload.createdAt !== "number" || !Number.isFinite(payload.createdAt)) {
+      return null;
+    }
+
+    const now = Date.now();
+    if (now - payload.createdAt > BUILD_CACHE_TTL_MS || payload.createdAt > now + 60_000) {
+      return null;
+    }
+
+    const expectedHash = hashSupabaseUrl(node, supabaseUrl);
+    if (payload.supabaseUrlHash !== expectedHash) return null;
+
+    const currentStamp = readCurrentBuildStamp(node, isDefaultPath);
+    if (currentStamp !== null && payload.buildStamp !== currentStamp) {
+      return null;
+    }
+
+    if (!Array.isArray(payload.details)) return null;
+    for (const item of payload.details) {
+      if (!item || typeof item.id !== "string" || typeof item.slug !== "string") {
+        return null;
+      }
+    }
+    return payload.details;
+  } catch {
+    return null;
+  }
+}
+
+function writeBuildDiskCache(supabaseUrl: string, details: PublicQuizDetail[]): void {
+  if (!isProductionBuild()) return;
+  const node = getNodeBuildCacheModules();
+  if (!node) return;
+
+  const { cachePath, isDefaultPath } = getBuildCachePath(node);
+  const tmpPath = `${cachePath}.tmp.${process.pid}.${Date.now()}.${Math.random()
+    .toString(36)
+    .slice(2, 8)}`;
+
+  try {
+    node.fs.mkdirSync(node.path.dirname(cachePath), { recursive: true });
+    const payload: BuildDiskCachePayload = {
+      version: BUILD_CACHE_VERSION,
+      createdAt: Date.now(),
+      buildStamp: readCurrentBuildStamp(node, isDefaultPath),
+      supabaseUrlHash: hashSupabaseUrl(node, supabaseUrl),
+      details,
+    };
+    node.fs.writeFileSync(tmpPath, JSON.stringify(payload), "utf8");
+    node.fs.renameSync(tmpPath, cachePath);
+  } catch {
+    try {
+      if (node.fs.existsSync(tmpPath)) {
+        node.fs.unlinkSync(tmpPath);
+      }
+    } catch {
+      // Ignore cleanup failure for temp file.
+    }
+  }
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRetryableHttpStatus(status: number): boolean {
+  return status === 408 || status === 429 || status >= 500;
+}
+
 async function supabaseRestFetchStrict<T>(
   config: { url: string; anonKey: string },
   pathAndQuery: string,
 ): Promise<T> {
-  let res: Response;
-  try {
-    res = await fetch(`${config.url}/rest/v1/${pathAndQuery}`, {
-      headers: {
-        apikey: config.anonKey,
-        Authorization: `Bearer ${config.anonKey}`,
-        Accept: "application/json",
-      },
-      signal: AbortSignal.timeout(8000),
-    });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Supabase public quiz fetch failed: ${message}`);
+  let lastError: Error | null = null;
+
+  for (let attempt = 1; attempt <= SUPABASE_FETCH_MAX_ATTEMPTS; attempt++) {
+    let res: Response;
+    try {
+      res = await fetch(`${config.url}/rest/v1/${pathAndQuery}`, {
+        headers: {
+          apikey: config.anonKey,
+          Authorization: `Bearer ${config.anonKey}`,
+          Accept: "application/json",
+        },
+        signal: AbortSignal.timeout(SUPABASE_FETCH_TIMEOUT_MS),
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      lastError = new Error(`Supabase public quiz fetch failed: ${message}`);
+      const isInvalidUrl = message.includes("Failed to parse URL") || message.includes("Invalid URL");
+      if (isInvalidUrl || attempt === SUPABASE_FETCH_MAX_ATTEMPTS) {
+        throw lastError;
+      }
+      const delayMs =
+        SUPABASE_RETRY_BASE_MS * 2 ** (attempt - 1) + Math.floor(Math.random() * 100);
+      await sleep(delayMs);
+      continue;
+    }
+
+    if (!res.ok) {
+      lastError = new Error(
+        `Supabase public quiz fetch returned HTTP ${res.status} ${res.statusText}`.trim(),
+      );
+      if (!isRetryableHttpStatus(res.status) || attempt === SUPABASE_FETCH_MAX_ATTEMPTS) {
+        throw lastError;
+      }
+      const delayMs =
+        SUPABASE_RETRY_BASE_MS * 2 ** (attempt - 1) + Math.floor(Math.random() * 100);
+      await sleep(delayMs);
+      continue;
+    }
+
+    let data: unknown;
+    try {
+      data = await res.json();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(`Supabase public quiz JSON parse failed: ${message}`);
+    }
+
+    return data as T;
   }
 
-  if (!res.ok) {
-    throw new Error(
-      `Supabase public quiz fetch returned HTTP ${res.status} ${res.statusText}`.trim(),
-    );
-  }
-
-  let data: unknown;
-  try {
-    data = await res.json();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Supabase public quiz JSON parse failed: ${message}`);
-  }
-
-  return data as T;
+  throw lastError ?? new Error("Supabase public quiz fetch failed.");
 }
 
 async function fetchAllPublicQuizDetails(): Promise<PublicQuizDetail[] | null> {
@@ -370,6 +569,19 @@ async function fetchAllPublicQuizDetails(): Promise<PublicQuizDetail[] | null> {
 
   const config = getSupabaseConfig();
   if (!config) return null;
+
+  clearStaleDiskCacheIfNeeded();
+
+  const cachedFromDisk = readBuildDiskCache(config.url);
+  if (cachedFromDisk) {
+    const byId = new Map<string, PublicQuizDetail>();
+    for (const detail of cachedFromDisk) {
+      byId.set(detail.id, detail);
+    }
+    allDetailsById = byId;
+    allDetailsPromise = Promise.resolve(cachedFromDisk);
+    return cachedFromDisk;
+  }
 
   const pending = (async () => {
     const details: PublicQuizDetail[] = [];
@@ -403,6 +615,7 @@ async function fetchAllPublicQuizDetails(): Promise<PublicQuizDetail[] | null> {
     }
 
     allDetailsById = byId;
+    writeBuildDiskCache(config.url, details);
     return details;
   })();
 
