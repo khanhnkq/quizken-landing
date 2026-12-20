@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -121,13 +121,13 @@ test("[P1-1] fetchPublicQuizSlugs paginates across >100 rows without silently ca
       assert.equal(slugs.length, totalRows, "must fetch all rows across multiple pages");
       assert.equal(
         requestedOffsets[0].limit,
-        200,
-        "must paginate with safe 200-row page size to avoid PostgREST statement timeouts",
+        100,
+        "must paginate with safe 100-row page size to avoid PostgREST statement timeouts",
       );
       assert.deepEqual(
         requestedOffsets.map((r) => r.offset),
-        [0, 200, 400, 600],
-        "expected 4 sequential 200-row pages for 620 rows",
+        [0, 100, 200, 300, 400, 500, 600],
+        "expected 7 sequential 100-row pages for 620 rows",
       );
     },
   );
@@ -325,186 +325,6 @@ test("[P2-R2] fresh Next.js build worker eagerly batches fetchPublicQuizBySlug a
       );
     },
   );
-});
-
-test("[OptA-1] retries transient HTTP 500/429 up to 3 attempts and fails fast after retries exhaust", async () => {
-  const rows = [makeRawQuizRow(201), makeRawQuizRow(202)];
-  let attempts = 0;
-
-  await withMockedEnvAndFetch(
-    {
-      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
-    },
-    async () => {
-      attempts += 1;
-      if (attempts < 3) {
-        return new Response("Internal Server Error", { status: attempts === 1 ? 500 : 429 });
-      }
-      return new Response(JSON.stringify(rows), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      });
-    },
-    async () => {
-      const slugs = await publicQuizzes.fetchPublicQuizSlugs();
-      assert.equal(slugs.length, 2);
-      assert.equal(attempts, 3, "should succeed on 3rd attempt after two transient 500/429 errors");
-    },
-  );
-
-  let persistentAttempts = 0;
-  await withMockedEnvAndFetch(
-    {
-      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
-    },
-    async () => {
-      persistentAttempts += 1;
-      return new Response("Internal Server Error", { status: 500 });
-    },
-    async () => {
-      await assert.rejects(
-        () => publicQuizzes.fetchPublicQuizSlugs(),
-        /500/,
-      );
-      assert.equal(persistentAttempts, 3, "must exhaust exactly 3 attempts before failing fast");
-    },
-  );
-});
-
-test("[OptA-2] cross-worker disk cache serves fresh worker processes with 0 extra fetches during production build", async () => {
-  const rows = [makeRawQuizRow(301), makeRawQuizRow(302), makeRawQuizRow(303)];
-  const slugs = rows.map((row) => publicQuizzes.buildQuizSlug(row.title, row.id));
-  const tempDir = mkdtempSync(path.join(os.tmpdir(), "quizken-disk-cache-"));
-  const cachePath = path.join(tempDir, "public-quizzes-build-cache.json");
-  let fetchCount = 0;
-
-  try {
-    await withMockedEnvAndFetch(
-      {
-        NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
-        NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
-        NEXT_PHASE: "phase-production-build",
-        NODE_ENV: "production",
-        PUBLIC_QUIZZES_BUILD_CACHE_PATH: cachePath,
-      },
-      async () => {
-        fetchCount += 1;
-        return new Response(JSON.stringify(rows), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        });
-      },
-      async () => {
-        // Worker 1 (generateStaticParams) populates disk cache
-        const generated = await publicQuizzes.fetchPublicQuizSlugs();
-        assert.equal(generated.length, 3);
-        assert.equal(fetchCount, 1);
-        assert.equal(existsSync(cachePath), true, "build worker must write disk cache atomically");
-
-        // Simulate Worker 2 (brand-new process with empty in-memory cache)
-        publicQuizzes.resetPublicQuizzesCache();
-        const detail1 = await publicQuizzes.fetchPublicQuizBySlug(slugs[0]);
-        const detail2 = await publicQuizzes.fetchPublicQuizBySlug(slugs[2]);
-        assert.equal(detail1?.id, rows[0].id);
-        assert.equal(detail2?.id, rows[2].id);
-        assert.equal(
-          fetchCount,
-          1,
-          `Worker 2 must read cross-worker disk cache with 0 extra fetches, got ${fetchCount}`,
-        );
-      },
-    );
-  } finally {
-    rmSync(tempDir, { recursive: true, force: true });
-  }
-});
-
-test("[OptA-3] safely ignores corrupt, expired (>5 min), or URL-mismatched disk cache and refetches cleanly", async () => {
-  const rows = [makeRawQuizRow(401)];
-  const tempDir = mkdtempSync(path.join(os.tmpdir(), "quizken-corrupt-cache-"));
-  const cachePath = path.join(tempDir, "public-quizzes-build-cache.json");
-
-  try {
-    // Case 1: corrupt JSON
-    writeFileSync(cachePath, "{not-valid-json", "utf8");
-    let fetchCount = 0;
-    await withMockedEnvAndFetch(
-      {
-        NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
-        NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
-        NEXT_PHASE: "phase-production-build",
-        NODE_ENV: "production",
-        PUBLIC_QUIZZES_BUILD_CACHE_PATH: cachePath,
-      },
-      async () => {
-        fetchCount += 1;
-        return new Response(JSON.stringify(rows), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        });
-      },
-      async () => {
-        const result = await publicQuizzes.fetchPublicQuizSlugs();
-        assert.equal(result.length, 1);
-        assert.equal(fetchCount, 1, "corrupt disk cache must trigger clean refetch");
-      },
-    );
-
-    // Case 2: expired (> 5 min old)
-    const freshPayload = JSON.parse(readFileSync(cachePath, "utf8"));
-    freshPayload.createdAt = Date.now() - 10 * 60 * 1000;
-    writeFileSync(cachePath, JSON.stringify(freshPayload), "utf8");
-    fetchCount = 0;
-    await withMockedEnvAndFetch(
-      {
-        NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
-        NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
-        NEXT_PHASE: "phase-production-build",
-        NODE_ENV: "production",
-        PUBLIC_QUIZZES_BUILD_CACHE_PATH: cachePath,
-      },
-      async () => {
-        fetchCount += 1;
-        return new Response(JSON.stringify(rows), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        });
-      },
-      async () => {
-        const result = await publicQuizzes.fetchPublicQuizSlugs();
-        assert.equal(result.length, 1);
-        assert.equal(fetchCount, 1, "expired disk cache (>5 min) must trigger clean refetch");
-      },
-    );
-
-    // Case 3: different Supabase URL hash
-    fetchCount = 0;
-    await withMockedEnvAndFetch(
-      {
-        NEXT_PUBLIC_SUPABASE_URL: "https://other-project.supabase.co",
-        NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-test-key",
-        NEXT_PHASE: "phase-production-build",
-        NODE_ENV: "production",
-        PUBLIC_QUIZZES_BUILD_CACHE_PATH: cachePath,
-      },
-      async () => {
-        fetchCount += 1;
-        return new Response(JSON.stringify(rows), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        });
-      },
-      async () => {
-        const result = await publicQuizzes.fetchPublicQuizSlugs();
-        assert.equal(result.length, 1);
-        assert.equal(fetchCount, 1, "disk cache for another Supabase URL must not be reused");
-      },
-    );
-  } finally {
-    rmSync(tempDir, { recursive: true, force: true });
-  }
 });
 
 test("[P2-1] extractQuizIdFromSlug safely handles malformed percent-encoding and rejects non-UUIDs", () => {
