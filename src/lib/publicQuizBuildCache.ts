@@ -3,8 +3,10 @@ import type { PublicQuizDetail } from "./publicQuizParser.ts";
 const BUILD_CACHE_TTL_MS = 5 * 60 * 1000;
 const BUILD_CACHE_VERSION = 2;
 const LOCK_STALE_MS = 60 * 1000;
+const LOCK_UNPARSEABLE_GRACE_MS = 2 * 1000;
 const LOCK_POLL_MS = 50;
 const LOCK_WAIT_TIMEOUT_MS = 65 * 1000;
+const MAX_STALE_EVICT_FAILURES = 3;
 
 type NodeBuildCacheModules = {
   fs: typeof import("node:fs");
@@ -19,6 +21,30 @@ interface BuildDiskCachePayload {
   supabaseUrlHash: string;
   details: PublicQuizDetail[];
 }
+
+export interface LockOwnership {
+  pid: number;
+  token: string;
+  createdAt: number;
+  dev: number;
+  ino: number;
+}
+
+export type LockAcquireResult =
+  | { status: "acquired"; ownership: LockOwnership }
+  | { status: "busy" }
+  | { status: "unavailable" };
+
+export interface ObservedLockIdentity {
+  token: string | null;
+  raw: string | null;
+  dev: number;
+  ino: number;
+}
+
+export type LockInspectResult =
+  | { stale: false; exists: boolean }
+  | { stale: true; exists: true; observed: ObservedLockIdentity };
 
 export function isProductionBuild(): boolean {
   return (
@@ -105,53 +131,192 @@ function isProcessAlive(pid: number): boolean {
   }
 }
 
-function isLockStale(node: NodeBuildCacheModules, lockPath: string): boolean {
+function safeUnlink(node: NodeBuildCacheModules, filePath: string): boolean {
   try {
-    const stat = node.fs.statSync(lockPath);
-    if (Date.now() - stat.mtimeMs > LOCK_STALE_MS) {
-      return true;
-    }
-    const raw = node.fs.readFileSync(lockPath, "utf8");
-    const parsed = JSON.parse(raw) as { pid?: number; createdAt?: number };
-    if (typeof parsed.createdAt === "number" && Date.now() - parsed.createdAt > LOCK_STALE_MS) {
-      return true;
-    }
-    if (typeof parsed.pid === "number" && !isProcessAlive(parsed.pid)) {
-      return true;
-    }
+    node.fs.unlinkSync(filePath);
+    return true;
+  } catch {
     return false;
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException)?.code;
-    return code !== "ENOENT";
   }
 }
 
-function tryAcquireLock(node: NodeBuildCacheModules, lockPath: string): boolean {
+function verifyLockIdentity(
+  node: NodeBuildCacheModules,
+  lockPath: string,
+  expected: { token: string | null; raw?: string | null; dev: number; ino: number },
+): boolean {
   try {
-    node.fs.mkdirSync(node.path.dirname(lockPath), { recursive: true });
-    const fd = node.fs.openSync(lockPath, "wx");
-    try {
-      node.fs.writeSync(
-        fd,
-        JSON.stringify({ pid: process.pid, createdAt: Date.now() }),
-      );
-    } finally {
-      node.fs.closeSync(fd);
+    const currentStat = node.fs.statSync(lockPath);
+    if (currentStat.dev !== expected.dev || currentStat.ino !== expected.ino) {
+      return false;
+    }
+    if (expected.token !== null) {
+      const raw = node.fs.readFileSync(lockPath, "utf8");
+      const parsed = JSON.parse(raw) as { token?: unknown };
+      return parsed?.token === expected.token;
+    }
+    if (expected.raw !== undefined && expected.raw !== null) {
+      const raw = node.fs.readFileSync(lockPath, "utf8");
+      return raw === expected.raw;
     }
     return true;
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException)?.code;
-    if (code === "EEXIST") return false;
+  } catch {
     return false;
   }
 }
 
-function releaseLock(node: NodeBuildCacheModules, lockPath: string): void {
+export function inspectBuildCacheLock(lockPath: string): LockInspectResult {
+  const node = getNodeBuildCacheModules();
+  if (!node) return { stale: false, exists: false };
+
+  let stat: import("node:fs").Stats;
   try {
-    node.fs.unlinkSync(lockPath);
+    stat = node.fs.statSync(lockPath);
   } catch {
-    // Ignore already-removed lockfile.
+    return { stale: false, exists: false };
   }
+
+  const now = Date.now();
+  const ageMs = now - stat.mtimeMs;
+
+  if (stat.isDirectory()) {
+    if (ageMs >= LOCK_UNPARSEABLE_GRACE_MS) {
+      return {
+        stale: true,
+        exists: true,
+        observed: { token: null, raw: null, dev: stat.dev, ino: stat.ino },
+      };
+    }
+    return { stale: false, exists: true };
+  }
+
+  let raw: string;
+  try {
+    raw = node.fs.readFileSync(lockPath, "utf8");
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException)?.code;
+    if (code === "ENOENT") return { stale: false, exists: false };
+    if (ageMs >= LOCK_UNPARSEABLE_GRACE_MS) {
+      return {
+        stale: true,
+        exists: true,
+        observed: { token: null, raw: null, dev: stat.dev, ino: stat.ino },
+      };
+    }
+    return { stale: false, exists: true };
+  }
+
+  let parsed: { pid?: unknown; token?: unknown; createdAt?: unknown } | null = null;
+  try {
+    const candidate = JSON.parse(raw);
+    if (candidate && typeof candidate === "object") {
+      parsed = candidate as { pid?: unknown; token?: unknown; createdAt?: unknown };
+    }
+  } catch {
+    parsed = null;
+  }
+
+  const hasValidPid = typeof parsed?.pid === "number" && Number.isInteger(parsed.pid);
+  const hasValidCreatedAt =
+    typeof parsed?.createdAt === "number" && Number.isFinite(parsed.createdAt);
+  const token = typeof parsed?.token === "string" && parsed.token.length > 0 ? parsed.token : null;
+
+  if (!parsed || (!hasValidPid && !hasValidCreatedAt)) {
+    if (ageMs < LOCK_UNPARSEABLE_GRACE_MS) {
+      return { stale: false, exists: true };
+    }
+    return {
+      stale: true,
+      exists: true,
+      observed: { token: null, raw, dev: stat.dev, ino: stat.ino },
+    };
+  }
+
+  if (
+    ageMs > LOCK_STALE_MS ||
+    (hasValidCreatedAt && now - (parsed.createdAt as number) > LOCK_STALE_MS) ||
+    (hasValidPid && !isProcessAlive(parsed.pid as number))
+  ) {
+    return {
+      stale: true,
+      exists: true,
+      observed: { token, raw, dev: stat.dev, ino: stat.ino },
+    };
+  }
+
+  return { stale: false, exists: true };
+}
+
+export function tryAcquireBuildCacheLock(lockPath: string): LockAcquireResult {
+  const node = getNodeBuildCacheModules();
+  if (!node) return { status: "unavailable" };
+
+  const token = node.crypto.randomUUID();
+  const createdAt = Date.now();
+  const tmpPath = `${lockPath}.tmp.${process.pid}.${token}`;
+
+  try {
+    node.fs.mkdirSync(node.path.dirname(lockPath), { recursive: true });
+    node.fs.writeFileSync(
+      tmpPath,
+      JSON.stringify({ pid: process.pid, token, createdAt }),
+      { encoding: "utf8", mode: 0o600 },
+    );
+  } catch {
+    safeUnlink(node, tmpPath);
+    return { status: "unavailable" };
+  }
+
+  try {
+    node.fs.linkSync(tmpPath, lockPath);
+    const stat = node.fs.statSync(tmpPath);
+    return {
+      status: "acquired",
+      ownership: {
+        pid: process.pid,
+        token,
+        createdAt,
+        dev: stat.dev,
+        ino: stat.ino,
+      },
+    };
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException)?.code;
+    if (code === "EEXIST") return { status: "busy" };
+    return { status: "unavailable" };
+  } finally {
+    safeUnlink(node, tmpPath);
+  }
+}
+
+export function releaseBuildCacheLock(
+  lockPath: string,
+  ownership: LockOwnership,
+): boolean {
+  const node = getNodeBuildCacheModules();
+  if (!node) return false;
+  if (
+    !verifyLockIdentity(node, lockPath, {
+      token: ownership.token,
+      dev: ownership.dev,
+      ino: ownership.ino,
+    })
+  ) {
+    return false;
+  }
+  return safeUnlink(node, lockPath);
+}
+
+export function evictStaleBuildCacheLock(
+  lockPath: string,
+  observed: ObservedLockIdentity,
+): boolean {
+  const node = getNodeBuildCacheModules();
+  if (!node) return false;
+  if (!verifyLockIdentity(node, lockPath, observed)) {
+    return false;
+  }
+  return safeUnlink(node, lockPath);
 }
 
 export function clearStaleDiskCacheIfNeeded(): void {
@@ -160,13 +325,7 @@ export function clearStaleDiskCacheIfNeeded(): void {
   if (!node) return;
   const { cachePath, isDefaultPath } = getBuildCachePath(node);
   if (!isDefaultPath) return;
-  try {
-    if (node.fs.existsSync(cachePath)) {
-      node.fs.unlinkSync(cachePath);
-    }
-  } catch {
-    // Ignore non-critical cleanup errors outside production builds.
-  }
+  safeUnlink(node, cachePath);
 }
 
 export function readBuildDiskCache(supabaseUrl: string): PublicQuizDetail[] | null {
@@ -235,13 +394,7 @@ export function writeBuildDiskCache(
     node.fs.writeFileSync(tmpPath, JSON.stringify(payload), "utf8");
     node.fs.renameSync(tmpPath, cachePath);
   } catch {
-    try {
-      if (node.fs.existsSync(tmpPath)) {
-        node.fs.unlinkSync(tmpPath);
-      }
-    } catch {
-      // Ignore cleanup failure for temp file.
-    }
+    safeUnlink(node, tmpPath);
   }
 }
 
@@ -260,12 +413,20 @@ export async function withBuildCacheLock(
   const { cachePath } = getBuildCachePath(node);
   const lockPath = `${cachePath}.lock`;
   const deadline = Date.now() + LOCK_WAIT_TIMEOUT_MS;
+  let consecutiveEvictFailures = 0;
 
   while (Date.now() < deadline) {
     const cached = readBuildDiskCache(supabaseUrl);
     if (cached) return cached;
 
-    if (tryAcquireLock(node, lockPath)) {
+    const acquired = tryAcquireBuildCacheLock(lockPath);
+    if (acquired.status === "unavailable") {
+      const details = await loader();
+      writeBuildDiskCache(supabaseUrl, details);
+      return details;
+    }
+
+    if (acquired.status === "acquired") {
       try {
         const rechecked = readBuildDiskCache(supabaseUrl);
         if (rechecked) return rechecked;
@@ -273,15 +434,30 @@ export async function withBuildCacheLock(
         writeBuildDiskCache(supabaseUrl, details);
         return details;
       } finally {
-        releaseLock(node, lockPath);
+        releaseBuildCacheLock(lockPath, acquired.ownership);
       }
     }
 
-    if (isLockStale(node, lockPath)) {
-      releaseLock(node, lockPath);
-      continue;
+    const inspected = inspectBuildCacheLock(lockPath);
+    if (inspected.stale) {
+      const evicted = evictStaleBuildCacheLock(lockPath, inspected.observed);
+      if (evicted) {
+        consecutiveEvictFailures = 0;
+        await sleep(10);
+        continue;
+      }
+      const recheck = inspectBuildCacheLock(lockPath);
+      if (recheck.stale) {
+        consecutiveEvictFailures += 1;
+        await sleep(LOCK_POLL_MS * consecutiveEvictFailures);
+        if (consecutiveEvictFailures >= MAX_STALE_EVICT_FAILURES) {
+          break;
+        }
+        continue;
+      }
     }
 
+    consecutiveEvictFailures = 0;
     await sleep(LOCK_POLL_MS);
   }
 
