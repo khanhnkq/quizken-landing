@@ -2,7 +2,7 @@
 title: "Làm đề trắc nghiệm online không cần đăng nhập, tự lưu điểm"
 description: "Làm đề trắc nghiệm online không cần đăng nhập, thử đề ba phần GDPT 2018 rồi chuyển điểm và câu sai vào tài khoản, xem rõ tiến độ và tiếp tục ôn luyện."
 date: 2026-12-06
-updated: 2026-12-18
+updated: 2026-12-20
 slug: lam-de-thi-thu-thpt-online-khong-can-dang-nhap-tu-luu-diem
 category: huong-dan
 cover: /images/blog/cover_thpt2026.png
@@ -78,7 +78,7 @@ Nếu chuẩn bị luyện THPT, nên xem cấu trúc câu hỏi và phạm vi k
 
 Đề ứng dụng có thể tổ chức ba phần gồm trắc nghiệm nhiều lựa chọn, đúng/sai và trả lời ngắn theo cấu hình hỗ trợ (hoặc 2 phần 28 câu đối với môn như GDKT&PL — xem thêm [hướng dẫn ôn thi trắc nghiệm GDKT&PL THPT cấu trúc mới 28 câu](/blog/on-thi-trac-nghiem-gdkt-pl-thpt-cau-truc-moi-ai) và [ngân hàng đề GDKT&PL](/de-thi/gdkt-pl)). Khi dùng để ôn tập, hãy cân bằng dạng câu hỏi với thời gian làm bài; sau khi chấm, dành thời gian xem giải thích và ghi lại chủ đề sai nhiều.
 
-Với sĩ tử 2027 chọn môn Vật lý, bạn có thể kết hợp luồng làm đề khách với [hướng dẫn phân tích đề Vật lý 2026 và luyện 3 phần bằng AI](/blog/on-thi-vat-ly-thpt-2027-phan-tich-de-2026-luyen-3-phan-ai) để biến mỗi lượt thi thử thành một vòng chẩn đoán lỗi cụ thể. Nếu chọn Sinh học, hãy áp dụng cùng vòng lặp đó với [phân tích đề Sinh học THPT 2026 và luyện 3 phần bằng AI](/blog/on-thi-sinh-hoc-thpt-2027-phan-tich-de-2026-luyen-3-phan-ai).
+Với sĩ tử 2027 chọn môn Vật lý, bạn có thể kết hợp luồng làm đề khách với [hướng dẫn phân tích đề Vật lý 2026 và luyện 3 phần bằng AI](/blog/on-thi-vat-ly-thpt-2027-phan-tich-de-2026-luyen-3-phan-ai) để biến mỗi lượt thi thử thành một vòng chẩn đoán lỗi cụ thể. Nếu chọn Sinh học, hãy áp dụng cùng vòng lặp đó với [phân tích đề Sinh học THPT 2026 và luyện 3 phần bằng AI](/blog/on-thi-sinh-hoc-thpt-2027-phan-tich-de-2026-luyen-3-phan-ai); nếu chọn Hóa học, xem [phân tích đề Hóa học THPT 2026 và lộ trình luyện 3 phần bằng AI](/blog/on-thi-hoa-hoc-thpt-2027-phan-tich-de-2026-luyen-3-phan-ai).
 
 👉 [Chọn đề công khai để luyện ngay](https://app.quizken.com/?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=lam-de-thi-thu-thpt-online-khong-can-dang-nhap-tu-luu-diem). Xem thêm [kho đề QuizKen](/kho-de), [hướng dẫn sử dụng](/howtouse), [cập nhật mới về QuizKen](/blog/quizken-cap-nhat-moi) và [quy trình tạo đề từ PDF](/blog/xu-ly-pdf-giao-trinh-dai-tao-de-trac-nghiem-va-mindmap-ai).
 
