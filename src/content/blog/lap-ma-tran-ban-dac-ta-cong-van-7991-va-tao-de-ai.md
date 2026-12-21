@@ -2,7 +2,7 @@
 title: "Lập Ma trận & Bản đặc tả Công văn 7991 (70-30) và tạo đề AI chuẩn GDPT 2018"
 description: "Hướng dẫn lập ma trận và bản đặc tả đề kiểm tra định kỳ 70-30 theo Công văn 7991/BGDĐT-GDTrH, xuất file .docx và tạo đề 3 phần bằng QuizKen AI trong vài phút."
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-21
 slug: lap-ma-tran-ban-dac-ta-cong-van-7991-va-tao-de-ai
 category: huong-dan
 cover: /images/blog/cover_lesson_plan_ai.png
@@ -72,7 +72,7 @@ Thêm các chương/chuyên đề kèm trọng số (tổng 100%). Công cụ t�
 Nhấn xuất `.docx` để tải một file Word định dạng Times New Roman gồm **I. Ma trận đề kiểm tra** và **II. Bản đặc tả đề kiểm tra**. Thầy cô chỉ cần dán *Yêu cầu cần đạt* của tổ bộ môn vào cột tương ứng.
 
 ### Bước 4: Đẩy prompt sang QuizKen AI tạo đề nháp
-Hệ thống tự ghép câu lệnh theo đúng số câu và chuyên đề vừa lập. Mở [QuizKen AI Generator](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=lap-ma-tran-ban-dac-ta-cong-van-7991-va-tao-de-ai) để AI sinh bộ câu hỏi kèm giải thích chi tiết. Nếu có sẵn ngân hàng 4 lựa chọn cũ, bạn có thể kết hợp quy trình [chuyển đề cũ sang chuẩn 7991 bằng AI Co-Editor](/blog/chuyen-de-cu-4-lua-chon-sang-chuan-cong-van-7991-bang-ai).
+Hệ thống tự ghép câu lệnh theo đúng số câu và chuyên đề vừa lập. Mở [QuizKen AI Generator](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=lap-ma-tran-ban-dac-ta-cong-van-7991-va-tao-de-ai) để AI sinh bộ câu hỏi kèm giải thích chi tiết. Nếu có sẵn ngân hàng 4 lựa chọn cũ, bạn có thể kết hợp quy trình [chuyển đề cũ sang chuẩn 7991 bằng AI Co-Editor](/blog/chuyen-de-cu-4-lua-chon-sang-chuan-cong-van-7991-bang-ai). Với môn KHTN tích hợp, bạn cũng có thể bắt đầu từ một mạch nhỏ như [phần Vật lý KHTN 7 chuẩn Công văn 7991](/blog/tao-de-khtn-7-phan-mon-vat-ly-cong-van-7991-ai).
 
 ### Bước 5: Rà đáp án và in phiếu trả lời
 Sau khi kiểm tra ngữ liệu, công thức và đáp số Phần III, thầy cô có thể in kèm [phiếu trả lời trắc nghiệm 2027](/cong-cu/tao-phieu-tra-loi-trac-nghiem-2027). Tham khảo thêm bài [so sánh phần mềm tạo đề thi trắc nghiệm](/blog/phan-mem-tao-de-thi-trac-nghiem) và hướng dẫn [tạo đề Đúng/Sai & Trả lời ngắn bằng AI](/blog/tao-de-trac-nghiem-dung-sai-tra-loi-ngan-ai-2026).
