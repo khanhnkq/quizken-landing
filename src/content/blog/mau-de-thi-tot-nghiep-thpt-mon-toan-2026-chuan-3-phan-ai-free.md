@@ -2,6 +2,7 @@
 title: "Mẫu Đề Thi Tốt Nghiệp THPT Môn Toán 2026 Chuẩn 3 Phần Kèm Giải Chi Tiết AI Free"
 description: "Tải trọn bộ mẫu đề thi tốt nghiệp THPT môn Toán 2026 chuẩn cấu trúc 3 phần mới của Bộ GD&ĐT, kèm phân tích ma trận và hướng dẫn giải bằng AI miễn phí (free)."
 date: 2026-09-20
+updated: 2026-12-23
 slug: mau-de-thi-tot-nghiep-thpt-mon-toan-2026-chuan-3-phan-ai-free
 category: meo-hoc-tap
 cover: /images/blog/mau-de-thi-tot-nghiep-thpt-mon-toan-2026-chuan-3-phan-ai-free.png
@@ -32,6 +33,8 @@ pie title Ma trận điểm số môn Toán THPT 2026 (Thang điểm 10)
 * **Phần I (12 câu - 3.0 điểm):** Kiểm tra kiến thức nền tảng thuộc mức độ *Nhận biết* và *Thông hiểu*. Thí sinh chỉ cần chọn 1 trong 4 phương án $A, B, C, D$. Mỗi câu đúng được $0,25$ điểm.
 * **Phần II (4 câu - 4.0 điểm):** Dạng thức trắc nghiệm Đúng/Sai. Mỗi câu hỏi gắn liền với một mô hình toán học hoặc bài toán thực tế kèm 4 ý hỏi $a, b, c, d$. Áp dụng quy tắc tính điểm lũy tiến (đúng 1 ý được 0,1đ; đúng 2 ý được 0,25đ; đúng 3 ý được 0,5đ; đúng 4 ý được 1,0đ).
 * **Phần III (6 câu - 3.0 điểm):** Dạng thức trắc nghiệm trả lời ngắn. Thí sinh phải tự tính ra kết quả số cụ thể và điền vào khung trả lời. Mỗi câu đúng được $0,5$ điểm, không có xác suất đoán mò.
+
+Để biến đề mẫu thành lộ trình luyện tập theo lỗi sai, hãy đọc thêm [phân tích đề Toán THPT 2026 và cách luyện 3 phần bằng AI](/blog/on-thi-toan-thpt-2027-phan-tich-de-2026-luyen-3-phan-ai).
 
 ---
 
