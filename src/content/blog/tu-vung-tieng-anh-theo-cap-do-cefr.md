@@ -2,7 +2,7 @@
 title: "Các Cấp Độ Từ Vựng Tiếng Anh Chuẩn CEFR Từ A1 Đến C2 [2026] - Test Miễn Phí"
 description: "Bảng phân loại các cấp độ từ vựng tiếng Anh chuẩn CEFR & VSTEP từ A1 đến C2 mới nhất 2026. Hướng dẫn test trình độ và lộ trình học từ vựng AI miễn phí (free)."
 date: 2026-06-25
-updated: 2026-12-19
+updated: 2026-12-23
 slug: tu-vung-tieng-anh-theo-cap-do-cefr
 category: tieng-anh
 cover: /images/blog/cover_english.png
@@ -77,7 +77,7 @@ graph LR
 
 * **Bước 1: Không học từ riêng lẻ:** Luôn học từ vựng trong câu hoàn chỉnh để nắm vững ngữ cảnh sử dụng (Collocations) và cụm động từ đa nghĩa. Bạn có thể tự tạo bài tập điền từ theo ngữ cảnh bằng [công cụ tạo Cloze Test Tiếng Anh](/cong-cu/tao-bai-tap-dien-tu-cloze-test-tieng-anh), luyện [cách tạo bài tập cụm động từ (phrasal verbs) bằng AI chuẩn CEFR](/blog/cach-tao-bai-tap-cum-dong-tu-phrasal-verbs-bang-ai), hoặc ôn phát âm chuẩn tại [bảng tra cứu động từ bất quy tắc & IPA](/cong-cu/tra-cuu-dong-tu-bat-quy-tac-phat-am-ipa).
 * **Bước 2: Gợi nhớ chủ động (Active Recall):** Khi nhìn thấy từ tiếng Anh trên Flashcard, hãy cố gắng tự nhớ lại nghĩa tiếng Việt và đặt 1 câu ví dụ trước khi lật thẻ. Nếu thích ôn tập trên giấy, bạn có thể dùng [công cụ in Flashcard 2 mặt A4](/cong-cu/in-flashcard-2-mat-a4) trong [bộ công cụ học tập miễn phí của QuizKen](/cong-cu).
-* **Bước 3: Luyện tập tương tác & quy đổi mục tiêu thi cử:** Tham gia làm bài tập phản xạ trên QuizKen và theo dõi điểm mục tiêu qua [công cụ tính điểm thi VSTEP B1–B2–C1](/cong-cu/tinh-diem-thi-vstep-b1-b2-c1) hoặc [công cụ tính điểm TOEIC](/cong-cu/tinh-diem-toeic-listening-reading).
+* **Bước 3: Luyện tập tương tác & quy đổi mục tiêu thi cử:** Tham gia làm bài tập phản xạ trên QuizKen và theo dõi điểm mục tiêu qua [công cụ tính điểm thi VSTEP B1–B2–C1](/cong-cu/tinh-diem-thi-vstep-b1-b2-c1) hoặc [công cụ tính điểm TOEIC](/cong-cu/tinh-diem-toeic-listening-reading). Khi đã có vốn từ, áp dụng [lộ trình ôn thi Tiếng Anh THPT 2027 trong 6 tháng](/blog/on-thi-tieng-anh-thpt-2027-lo-trinh-luyen-40-cau-50-phut-ai) để luyện đúng 40 câu trong 50 phút.
 
 👉 **Tạo và thử quiz CEFR ngay:** [Mở QuizKen English Hub](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab) rồi đọc thêm [prompt đọc hiểu A1–C2](/blog/cach-viet-prompt-tao-de-tieng-anh-cefr-doc-hieu-bang-ai), [cách tạo bài tập cụm động từ tiếng Anh AI](/blog/cach-tao-bai-tap-cum-dong-tu-phrasal-verbs-bang-ai), [tạo đề đọc điền thông báo & sắp xếp đoạn văn AI](/blog/tao-de-doc-dien-thong-bao-sap-xep-doan-van-tieng-anh-ai) và [quiz tiếng Anh, Hàn, Nhật, Trung](/blog/tao-de-trac-nghiem-song-ngu-da-ngon-ngu-ai-anh-han-nhat-trung).
 
