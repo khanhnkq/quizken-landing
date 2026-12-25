@@ -2,7 +2,7 @@
 title: "10 Ý Tưởng Trò Chơi Kiểm Tra Đầu Giờ (Warm-up Quiz) Giúp Lớp Học Sôi Nổi"
 description: "Tổng hợp 10 ý tưởng trò chơi kiểm tra kiến thức đầu giờ thú vị, giúp giáo viên khởi động tiết học hào hứng và nâng cao tinh thần học tập của học sinh."
 date: 2026-07-19
-updated: 2026-12-20
+updated: 2026-12-25
 slug: 10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz
 category: huong-dan
 cover: /images/blog/seo_10_y_tuong_warm_up_quiz.png
@@ -20,6 +20,8 @@ author: QuizKen Team
 👉 **Biến một ý tưởng thành Warm-up Quiz trong 30 giây:** [Mở QuizKen và ghép prompt](https://app.quizken.com/?scrollTo=generator&utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz) bằng Prompt Builder, chọn preset **Kiểm tra 15 phút** rồi rút gọn còn 5–10 câu. Xem thêm [cách mở Live Game không cần đăng nhập](/blog/to-chuc-quiz-game-lop-hoc-khong-can-dang-nhap-muot-60fps) và [15 prompt mini-game theo môn](/blog/15-mau-prompt-tao-mini-game-kiem-tra-dau-gio-bang-ai).
 
 Khởi động tiết học bằng một trò chơi tương tác ngắn không chỉ giúp học sinh ôn lại kiến thức bài trước mà còn tạo tâm lý thoải mái, sẵn sàng tiếp thu bài mới.
+
+Nếu muốn một biến thể nhẹ thiết bị vừa ôn thuật ngữ vừa giữ nhịp cả lớp, xem thêm [trò chơi Bingo ôn tập lớp học bằng Quiz AI](/blog/tro-choi-bingo-on-tap-lop-hoc-quiz-ai) với bảng 4x4, prompt tạo câu hỏi và luật chơi 10 phút.
 
 ## Top 10 trò chơi Warm-up Quiz hấp dẫn nhất 2026
 
