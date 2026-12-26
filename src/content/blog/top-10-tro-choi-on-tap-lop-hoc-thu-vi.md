@@ -2,7 +2,7 @@
 title: "Top 10 trò chơi ôn tập lớp học thú vị kích thích học sinh"
 description: "Tổng hợp các trò chơi ôn tập lớp học tương tác, vui nhộn và kích thích học sinh tham gia học tập tích cực, áp dụng hiệu quả gamification."
 date: 2026-07-14
-updated: 2026-12-25
+updated: 2026-12-26
 slug: top-10-tro-choi-on-tap-lop-hoc-thu-vi
 category: meo-hoc-tap
 cover: /images/blog/classroom_games.png
@@ -35,7 +35,7 @@ Các nghiên cứu giáo dục cho thấy học sinh ghi nhớ đến 90% kiến
 9. **Tiếp sức bảng đen:** Chia nhóm chạy tiếp sức viết đáp án lên bảng.
 10. **Hộp quà bí mật:** Trả lời đúng để nhận quyền mở hộp quà may mắn/xui xẻo.
 
-Nếu lớp cần ôn thuật ngữ theo một chủ đề chặt chẽ hơn, hãy thử [trò chơi ô chữ ôn tập lớp học bằng Quiz AI](/blog/tro-choi-o-chu-on-tap-lop-hoc-quiz-ai) với từ khóa bí mật, câu kiểm chứng và luật chơi 7–10 phút.
+Nếu lớp cần ôn thuật ngữ theo một chủ đề chặt chẽ hơn, hãy thử [trò chơi ô chữ ôn tập lớp học bằng Quiz AI](/blog/tro-choi-o-chu-on-tap-lop-hoc-quiz-ai) với từ khóa bí mật, câu kiểm chứng và luật chơi 7–10 phút. Nếu muốn cả lớp cùng đặt cược điểm số cho từng câu hỏi, xem thêm [trò chơi đấu giá kiến thức ôn tập lớp học bằng Quiz AI](/blog/tro-choi-dau-gia-kien-thuc-on-tap-lop-hoc-quiz-ai) với luật chơi công bằng và kịch bản 15 phút.
 
 ## 🙋 Câu hỏi thường gặp (FAQs)
 
