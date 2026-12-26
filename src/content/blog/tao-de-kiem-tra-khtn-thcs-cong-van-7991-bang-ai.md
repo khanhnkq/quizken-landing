@@ -2,7 +2,7 @@
 title: "Tạo đề kiểm tra KHTN THCS chuẩn Công văn 7991 bằng AI (70-30 Lý – Hóa – Sinh)"
 description: "Hướng dẫn giáo viên THCS lập ma trận KHTN tích hợp Lý, Hóa, Sinh theo tỷ lệ số tiết và dùng QuizKen AI tạo đề 70-30 chuẩn Công văn 7991 chỉ trong vài phút."
 date: 2026-12-13
-updated: 2026-12-21
+updated: 2026-12-25
 slug: tao-de-kiem-tra-khtn-thcs-cong-van-7991-bang-ai
 category: huong-dan
 cover: /images/blog/cover_ai_edu.png
@@ -65,7 +65,7 @@ Không nên gộp cả 3 phân môn vào một prompt duy nhất vì AI dễ thi
 | **Hóa học** | Cân bằng PTHH, mol, nồng độ, pH | *"Tạo 4 câu MCQ acid-base KHTN 8, 2 câu Trả lời ngắn tính kết tủa và 1 bài Tự luận chuỗi phản ứng"* | Dùng [cân bằng phương trình hóa học](/cong-cu/can-bang-phuong-trinh-hoa-hoc) |
 | **Sinh học** | Bảng số liệu thí nghiệm, sinh lý | *"Tạo 4 câu MCQ hệ tuần hoàn KHTN 8 và 1 câu Đúng/Sai 4 ý dựa trên bảng nhịp tim trước và sau vận động"* | Soát tính thực tế số liệu |
 
-Nếu đã có kho câu hỏi 4 lựa chọn cũ, bạn có thể xem hướng dẫn [tạo đề Đúng/Sai & Trả lời ngắn bằng AI](/blog/tao-de-trac-nghiem-dung-sai-tra-loi-ngan-ai-2026) để nâng cấp nhanh sang dạng 4 mệnh đề. Khi cần đi sâu riêng mạch Năng lượng lớp 7, tham khảo thêm [cách tạo đề KHTN 7 phân môn Vật lý chuẩn Công văn 7991 bằng AI](/blog/tao-de-khtn-7-phan-mon-vat-ly-cong-van-7991-ai).
+Nếu đã có kho câu hỏi 4 lựa chọn cũ, bạn có thể xem hướng dẫn [tạo đề Đúng/Sai & Trả lời ngắn bằng AI](/blog/tao-de-trac-nghiem-dung-sai-tra-loi-ngan-ai-2026) để nâng cấp nhanh sang dạng 4 mệnh đề. Khi cần đi sâu riêng mạch Năng lượng lớp 7, tham khảo thêm [cách tạo đề KHTN 7 phân môn Vật lý chuẩn Công văn 7991 bằng AI](/blog/tao-de-khtn-7-phan-mon-vat-ly-cong-van-7991-ai); với lớp 9 cuối cấp, xem [cách tạo đề KHTN 9 phân môn Vật lý chuẩn Công văn 7991 bằng AI](/blog/tao-de-khtn-9-phan-mon-vat-ly-cong-van-7991-ai).
 
 ### Bước 4: Rà công thức, hệ số phản ứng và đáp số Phần III
 
