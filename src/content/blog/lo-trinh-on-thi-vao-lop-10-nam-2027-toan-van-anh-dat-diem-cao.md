@@ -2,7 +2,7 @@
 title: "Lộ Trình Ôn Thi Vào Lớp 10 Năm 2027 (Toán, Văn, Anh & Môn Thứ 3)"
 description: "Lộ trình ôn thi vào lớp 10 năm 2027 cho học sinh lớp 9: mục tiêu điểm chuẩn, thời khóa biểu A4, tạo quiz từ ảnh đề cương và Sổ tay câu sai AI trên QuizKen."
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-27
 slug: lo-trinh-on-thi-vao-lop-10-nam-2027-toan-van-anh-dat-diem-cao
 category: meo-hoc-tap
 cover: /images/blog/cover_math10.png
@@ -47,7 +47,7 @@ Công cụ chạy trực tiếp trên trình duyệt, hỗ trợ cách tính the
 2. Nhập điểm từng môn theo bài khảo sát gần nhất để biết khoảng cách hiện tại.
 3. Đối chiếu điểm chuẩn 2-3 năm gần đây của trường mục tiêu, rồi đặt hai ngưỡng: mục tiêu an toàn và mục tiêu phấn đấu.
 
-Sai lầm phổ biến là đặt mục tiêu sát điểm chuẩn năm trước. Điểm chuẩn biến động theo phổ điểm và chỉ tiêu, nên ngưỡng an toàn cần cao hơn mức tham chiếu một khoảng đủ để không phụ thuộc vào may mắn.
+Sai lầm phổ biến là đặt mục tiêu sát điểm chuẩn năm trước. Điểm chuẩn biến động theo phổ điểm và chỉ tiêu, nên ngưỡng an toàn cần cao hơn mức tham chiếu một khoảng đủ để không phụ thuộc vào may mắn. Khi đã có mục tiêu, bài hướng dẫn [ôn thi vào lớp 10 môn Toán 2027 bằng AI](/blog/on-thi-vao-lop-10-mon-toan-2027-bang-ai) đi sâu vào 5 nhóm chuyên đề và quy trình tạo đề từ ảnh đề cương.
 
 ## 3. Thời khóa biểu tuần in A4 và đếm ngược ngày thi
 
