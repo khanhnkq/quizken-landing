@@ -2,7 +2,7 @@
 title: "Các Cấp Độ Từ Vựng Tiếng Anh Chuẩn CEFR Từ A1 Đến C2 [2026] - Test Miễn Phí"
 description: "Bảng phân loại các cấp độ từ vựng tiếng Anh chuẩn CEFR & VSTEP từ A1 đến C2 mới nhất 2026. Hướng dẫn test trình độ và lộ trình học từ vựng AI miễn phí (free)."
 date: 2026-06-25
-updated: 2026-12-26
+updated: 2026-12-29
 slug: tu-vung-tieng-anh-theo-cap-do-cefr
 category: tieng-anh
 cover: /images/blog/cover_english.png
@@ -45,6 +45,8 @@ Khung CEFR phân chia người học thành 3 nhóm lớn tương ứng với 6 
 | **C2 (Thành thạo)** | Bậc 6 | **10.000+ từ** | Năng lực tương đương người bản xứ; diễn đạt tinh tế, sắc sảo | *serendipity, esoteric, ephemeral, idiosyncratic* |
 
 👉 **Kiểm tra nhanh trình độ ngay:** Nếu bạn chưa biết mình đang ở bậc A2, B1 hay B2, hãy mở [QuizKen English Hub để test từ vựng CEFR & học Flashcard AI miễn phí](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab) hoặc luyện trước với [kho đề thi thử Tiếng Anh](/de-thi/tieng-anh) và [đề thi thử VSTEP B1–B2](/de-thi/chung-chi/vstep-b1-b2).
+
+Với giáo viên đang dạy tiểu học, có thể tham khảo thêm [cách tạo đề kiểm tra tiếng Anh tiểu học theo CEFR bằng AI](/blog/tao-de-tieng-anh-tieu-hoc-theo-cefr-bang-ai) để chọn câu hỏi Pre-A1/A1 vừa sức cho lớp 3–5.
 
 > **Tạo quiz theo trình độ của bạn:** [Mở QuizKen English Hub để làm bài và tạo đề CEFR](https://app.quizken.com/english?utm_source=quizken_landing&utm_medium=blog_inline_link&utm_campaign=cefr_vocab). Xem [cách viết prompt đọc hiểu CEFR bằng AI](/blog/cach-viet-prompt-tao-de-tieng-anh-cefr-doc-hieu-bang-ai) và [hướng dẫn tạo đề song ngữ, đa ngôn ngữ](/blog/tao-de-trac-nghiem-song-ngu-da-ngon-ngu-ai-anh-han-nhat-trung).
 
