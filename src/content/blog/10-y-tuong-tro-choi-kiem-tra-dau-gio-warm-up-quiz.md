@@ -2,7 +2,7 @@
 title: "10 Ý Tưởng Trò Chơi Kiểm Tra Đầu Giờ (Warm-up Quiz) Giúp Lớp Học Sôi Nổi"
 description: "Tổng hợp 10 ý tưởng trò chơi kiểm tra kiến thức đầu giờ thú vị, giúp giáo viên khởi động tiết học hào hứng và nâng cao tinh thần học tập của học sinh."
 date: 2026-07-19
-updated: 2026-12-26
+updated: 2026-12-31
 slug: 10-y-tuong-tro-choi-kiem-tra-dau-gio-warm-up-quiz
 category: huong-dan
 cover: /images/blog/seo_10_y_tuong_warm_up_quiz.png
@@ -44,7 +44,7 @@ Nếu muốn một biến thể nhẹ thiết bị vừa ôn thuật ngữ vừa
 - **Cách chơi:** Đưa ra 5 phát biểu nhanh liên tiếp về bài cũ. Học sinh đưa bảng Đúng/Sai hoặc chọn trên ứng dụng.
 
 ### 6. Trò Chơi Đồng Đội (Team Quiz Battle)
-- **Cách chơi:** Chia lớp thành 4 tổ thi đấu tiếp sức trắc nghiệm trên màn hình tương tác.
+- **Cách chơi:** Chia lớp thành 4 tổ thi đấu tiếp sức trắc nghiệm trên màn hình tương tác. Xem hướng dẫn chi tiết [trò chơi tiếp sức ôn tập lớp học bằng Quiz AI](/blog/tro-choi-tiep-suc-on-tap-lop-hoc-quiz-ai) để có luật chơi, kịch bản 15 phút và prompt câu hỏi.
 
 ### 7. Truy Tìm Mật Mã (Escape Room Mini)
 - **Cách chơi:** Học sinh phải trả lời đúng 3 câu hỏi trắc nghiệm liên tiếp để tìm ra mật mã 3 chữ số mở khóa phần thưởng của tiết học.
