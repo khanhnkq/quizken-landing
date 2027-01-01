@@ -2,7 +2,7 @@
 title: "Cách dùng AI tạo đề kiểm tra tiếng Anh chuẩn theo format minh họa mới"
 description: "Hướng dẫn chi tiết cách ứng dụng trí tuệ nhân tạo để thiết kế các đề thi tiếng Anh bám sát cấu trúc đề minh họa mới nhất của Bộ Giáo dục."
 date: 2026-07-14
-updated: 2026-12-29
+updated: 2027-01-01
 slug: ai-tao-de-tieng-anh-format-moi
 category: tieng-anh
 cover: /images/blog/english_test_format.png
@@ -25,6 +25,7 @@ author: QuizKen Team
 - **Word formation trong ngữ cảnh:** Khi cần rèn kỹ năng chọn đúng từ loại và sắc thái nghĩa, xem [cách tạo bài tập word formation tiếng Anh bằng AI theo CEFR](/blog/cach-tao-bai-tap-word-formation-tieng-anh-bang-ai) để thiết kế ngữ cảnh, nhiễu cùng word family và lời giải rõ lý do.
 - **Viết lại câu & paraphrase:** Khi muốn kiểm tra năng lực chuyển đổi cấu trúc mà giữ nguyên nghĩa, xem [cách tạo bài tập viết lại câu tiếng Anh bằng AI chuẩn CEFR](/blog/cach-tao-bai-tap-viet-lai-cau-tieng-anh-bang-ai) để có đủ câu gốc, từ gợi ý và lời giải.
 - **Đề kiểm tra cho học sinh tiểu học (Pre-A1/A1):** Khi cần soạn đề vừa sức cho lớp 3–5, xem [cách tạo đề kiểm tra tiếng Anh tiểu học theo CEFR bằng AI](/blog/tao-de-tieng-anh-tieu-hoc-theo-cefr-bang-ai) để khóa chủ đề, danh sách từ và độ dài câu.
+- **Đề kiểm tra THCS theo CEFR (A2–B1):** Khi cần soạn đề cho lớp 6–9 bám mức A2 và làm quen B1, xem [cách tạo đề kiểm tra tiếng Anh THCS theo CEFR bằng AI](/blog/tao-de-tieng-anh-thcs-theo-cefr-bang-ai) để khóa mức bậc, chọn ngữ liệu và kiểm soát đáp án nhiễu.
 
 ## Cách tạo đề tiếng Anh nhanh trên QuizKen
 1. Truy cập QuizKen AI, nhập câu lệnh: *"Tạo đề kiểm tra tiếng Anh 15 phút chủ đề Technology, từ vựng chuẩn độ khó B2, gồm 10 câu trắc nghiệm"*.
